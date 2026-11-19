@@ -1,194 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E</title>
-<meta name="description" content="E 站点入口">
-<style>
-  :root{
-    --bg-0:#05060c;
-    --bg-1:#0b0f1e;
-    --fg:#eef1f8;
-    --fg-dim:#98a1bd;
-    --card:rgba(255,255,255,.045);
-    --card-border:rgba(255,255,255,.10);
-  }
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--fg);
-    background:radial-gradient(1200px 800px at 50% -10%,#141a33 0%,var(--bg-1) 45%,var(--bg-0) 100%);
-    min-height:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:48px 24px;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* 背景流动光斑 */
-  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;filter:blur(60px);opacity:.55}
-  .bg span{position:absolute;border-radius:50%;display:block}
-  .bg span:nth-child(1){width:480px;height:480px;left:-10%;top:-12%;background:#2f6bff;animation:float1 18s ease-in-out infinite}
-  .bg span:nth-child(2){width:420px;height:420px;right:-8%;top:-6%;background:#8b3dff;animation:float2 22s ease-in-out infinite}
-  .bg span:nth-child(3){width:520px;height:520px;left:20%;bottom:-22%;background:#00c2a8;animation:float3 26s ease-in-out infinite}
-  @keyframes float1{50%{transform:translate(120px,80px) scale(1.15)}}
-  @keyframes float2{50%{transform:translate(-140px,60px) scale(1.1)}}
-  @keyframes float3{50%{transform:translate(80px,-90px) scale(1.08)}}
-
-  main{position:relative;z-index:1;width:100%;max-width:1040px}
-
-  header{text-align:center;margin-bottom:40px}
-
-  .logo{
-    font-size:clamp(88px,16vw,150px);
-    font-weight:800;
-    line-height:.9;
-    letter-spacing:-.05em;
-    background:linear-gradient(150deg,#ffffff 0%,#a8c2ff 45%,#c9a8ff 100%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 12px 40px rgba(96,140,255,.35));
-    animation:rise .7s both;
-  }
-  header p{margin-top:14px;color:var(--fg-dim);font-size:14px;letter-spacing:.06em;animation:rise .7s .1s both}
-
-  .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-
-  .card{
-    position:relative;
-    display:flex;flex-direction:column;gap:10px;
-    min-height:150px;
-    padding:22px;
-    border-radius:18px;
-    text-decoration:none;color:inherit;
-    background:var(--card);
-    border:1px solid var(--card-border);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    overflow:hidden;
-    transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,background .28s;
-    animation:rise .6s both;
-  }
-  .card::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(420px 220px at var(--x,25%) var(--y,0%),var(--accent),transparent 72%);
-    opacity:0;transition:opacity .35s;
-  }
-  .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:rgba(255,255,255,.07)}
-  .card:hover::before{opacity:.16}
-  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-  .card .label{
-    position:relative;
-    font-size:13px;color:var(--fg-dim);letter-spacing:.04em;
-  }
-  .card .name{
-    position:relative;
-    margin-top:auto;
-    font-size:clamp(20px,2.4vw,26px);
-    font-weight:700;
-    letter-spacing:-.01em;
-    line-height:1.15;
-    word-break:break-word;
-  }
-  .card .name .ehl{color:var(--accent)}
-
-  .card .arrow{
-    position:absolute;top:20px;right:20px;
-    color:var(--fg-dim);
-    transition:transform .28s,color .28s;
-  }
-  .card:hover .arrow{transform:translate(3px,-3px);color:var(--accent)}
-
-  .card:nth-child(1){animation-delay:.16s}
-  .card:nth-child(2){animation-delay:.22s}
-  .card:nth-child(3){animation-delay:.28s}
-  .card:nth-child(4){animation-delay:.34s}
-  .card:nth-child(5){animation-delay:.40s}
-  .card:nth-child(6){animation-delay:.46s}
-
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-  /* 手机端:纵向往下放 */
-  @media (max-width:720px){
-    body{padding:36px 18px;align-items:flex-start}
-    header{margin:24px 0 30px}
-    .sites{grid-template-columns:1fr;gap:14px}
-    .card{min-height:120px;padding:18px}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="illudew 的学习、物理与科研网站入口。">
+  <title>E · illudew 的知识入口</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b12;--panel:rgba(20,24,37,.78);--line:rgba(255,255,255,.12);--text:#f2f3f7;--muted:#a0a8bc;--soft:#747e98;--accent:#9db8ff;--accent-2:#74e1d0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;background:radial-gradient(900px 560px at 8% -8%,#1c2d57 0,transparent 65%),radial-gradient(720px 520px at 96% 8%,#35204f 0,transparent 65%),var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}.shell{width:min(1160px,calc(100% - 40px));margin:0 auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 0 20px;color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:.03em;text-transform:none}
+    .mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(157,184,255,.65);border-radius:10px;color:var(--accent);font-size:17px;box-shadow:0 0 30px rgba(103,143,255,.2)}
+    .topbar a:last-child{text-decoration:none}.topbar a:last-child:hover{color:var(--text)}
+    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:56px;align-items:end;padding:72px 0 86px}
+    .eyebrow{margin:0 0 18px;color:var(--accent-2);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+    h1{max-width:720px;margin:0;font-size:clamp(48px,8vw,94px);line-height:.98;letter-spacing:-.07em;font-weight:750}h1 em{font-style:normal;color:var(--accent)}
+    .lede{max-width:600px;margin:28px 0 0;color:var(--muted);font-size:clamp(17px,2vw,20px)}
+    .hero-note{border-left:1px solid var(--accent);padding:4px 0 4px 22px;color:var(--muted);font-size:14px}.hero-note strong{display:block;margin-bottom:10px;color:var(--text);font-size:16px}.hero-note p{margin:0}
+    .section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}h2{margin:0;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em}.section-head p{max-width:430px;margin:0;color:var(--soft);font-size:14px;text-align:right}
+    .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:86px}
+    .card{position:relative;display:flex;flex-direction:column;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));text-decoration:none;overflow:hidden;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+    .card::after{content:"";position:absolute;width:180px;height:180px;right:-90px;bottom:-100px;border-radius:50%;background:var(--card-accent);filter:blur(15px);opacity:.14;transition:opacity .25s ease}
+    .card:hover,.card:focus-visible{transform:translateY(-5px);border-color:color-mix(in srgb,var(--card-accent) 65%,white 5%);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035))}.card:hover::after{opacity:.32}.card:focus-visible{outline:2px solid var(--card-accent);outline-offset:3px}
+    .card-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .status{padding:4px 8px;border:1px solid color-mix(in srgb,var(--card-accent) 50%,transparent);border-radius:999px;color:var(--card-accent);font-size:11px;letter-spacing:.04em;text-transform:none}.status.soon{color:#c4cad8;border-color:rgba(255,255,255,.16)}
+    .card h3{position:relative;z-index:1;margin:auto 0 8px;font-size:24px;line-height:1.08;letter-spacing:-.04em}.card p{position:relative;z-index:1;margin:0;color:var(--muted);font-size:14px;line-height:1.55}.card .go{position:relative;z-index:1;display:block;margin-top:20px;color:var(--card-accent);font-size:13px}.card .go::after{content:" ↗"}
+    .footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 42px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}.footer a{text-decoration:none}.footer a:hover{color:var(--text)}
+    @media (max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:52px 0 62px}.hero-note{max-width:520px}.sites{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:8px;text-align:left}}
+    @media (max-width:520px){.shell{width:min(100% - 28px,1160px)}.topbar{padding-top:20px}.topbar a:last-child{display:none}.hero{padding-top:42px}h1{font-size:54px}.sites{grid-template-columns:1fr;padding-bottom:60px}.card{min-height:170px}.footer{display:block}.footer span,.footer a{display:block;margin-top:8px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+  </style>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <main>
-    <header>
-      <h1 class="logo">E</h1>
-      <p>选择要进入的站点</p>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回首页"><span class="mark">E</span><span>illudew / knowledge system</span></a>
+      <a href="#sites">进入站点目录 ↓</a>
     </header>
-
-    <nav class="sites" aria-label="站点导航">
-      <!-- 第一列 -->
-      <a class="card" href="https://illudew.github.io/exam/" style="--accent:#ffa53d">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">中高考物理</span>
-        <span class="name"><span class="ehl">E</span>xam</span>
-      </a>
-
-      <!-- 第二列 -->
-      <a class="card" href="https://illudew.github.io/Equimophysics/" style="--accent:#a06bff">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">南开物院生存指南</span>
-        <span class="name"><span class="ehl">E</span>quimophysics</span>
-      </a>
-
-      <!-- 第三列 -->
-      <a class="card" href="https://illudew.github.io/vocabulary/" style="--accent:#ff5c8a">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">背单词</span>
-        <span class="name"><span class="ehl">E</span>nglish</span>
-      </a>
-
-      <!-- 第一列下 -->
-      <a class="card" href="https://illudew.github.io/physics/" style="--accent:#4f8cff">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">物理</span>
-        <span class="name">tru<span class="ehl">E</span>physics</span>
-      </a>
-
-      <!-- 第二列下 -->
-      <a class="card" href="https://illudew.github.io/science/" style="--accent:#2fe0c0">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">科研</span>
-        <span class="name">sci-<span class="ehl">E</span>-nce</span>
-      </a>
-
-      <!-- 第三列下 -->
-      <a class="card" href="https://illudew.github.io/ultra/" style="--accent:#a3e635">
-        <span class="arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </span>
-        <span class="label">世界</span>
-        <span class="name">th<span class="ehl">E</span> world</span>
-      </a>
-    </nav>
-  </main>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div><p class="eyebrow">A small web of learning</p><h1 id="hero-title">从一个问题，<br><em>走到更远。</em></h1><p class="lede">这里是 illudew 的总入口。不同分支负责不同的学习场景：打基础、学物理、练方法、做研究，也可以慢慢找到自己的路径。</p></div>
+        <div class="hero-note"><strong>先从这里开始</strong><p>不确定去哪里时，先看「基础训练」或「物理知识」。已有明确目标，可以直接进入对应工具站。所有入口都在下面，内容会持续更新。</p></div>
+      </section>
+      <section id="sites" aria-labelledby="sites-title">
+        <div class="section-head"><h2 id="sites-title">选择一个方向</h2><p>每张卡片对应一个独立的 GitHub Pages 分支网站。已上线内容会直接打开，筹备中的站点也保留在路线里。</p></div>
+        <nav class="sites" aria-label="分支网站目录">
+          <a class="card" href="/basic/" style="--card-accent:#f5b86a"><span class="card-top"><span>01 / 基础</span><span class="status">已上线</span></span><h3>Basic · 底层思维训练室</h3><p>从概念、判断和表达开始，把学习变成可以反复练习的基本功。</p><span class="go">进入 Basic</span></a>
+          <a class="card" href="/air/" style="--card-accent:#ff8a78"><span class="card-top"><span>02 / 题库</span><span class="status">已上线</span></span><h3>Air · 物理题库</h3><p>面向中考与高考的物理题库，按章节和题型组织练习。</p><span class="go">进入 Air</span></a>
+          <a class="card" href="/Equimophysics/" style="--card-accent:#b691ff"><span class="card-top"><span>03 / 体系</span><span class="status">已上线</span></span><h3>Equimophysics · 物理知识体系</h3><p>从基础物理到现代方向的知识地图，适合查阅、串联和继续深入。</p><span class="go">进入 Equimophysics</span></a>
+          <a class="card" href="/plus/" style="--card-accent:#77c8ff"><span class="card-top"><span>04 / 复习</span><span class="status">已上线</span></span><h3>Plus · 期末复习系统</h3><p>把物理课程中的重点整理成更集中、更适合复习的入口。</p><span class="go">进入 Plus</span></a>
+          <a class="card" href="/global/" style="--card-accent:#ff7fa8"><span class="card-top"><span>05 / 词汇</span><span class="status">已上线</span></span><h3>Global · VOCABULARY</h3><p>主动回忆与间隔重复驱动的离线词汇系统，支持搜索、统计和学习记录。</p><span class="go">进入 Global</span></a>
+          <a class="card" href="/ultra/" style="--card-accent:#b3e46d"><span class="card-top"><span>06 / 方法</span><span class="status">已上线</span></span><h3>Ultra · 研途</h3><p>从选题、文献到记录、分析和写作，把科研方法落实成可检查的产物。</p><span class="go">进入 Ultra</span></a>
+          <a class="card" href="/promax/" style="--card-accent:#6de0ca"><span class="card-top"><span>07 / 连接</span><span class="status">已上线</span></span><h3>Pro Max · Research Connections</h3><p>从熟悉的物理概念出发，连接模型、观测证据和真实研究问题。</p><span class="go">进入 Pro Max</span></a>
+          <a class="card" href="/pro/" style="--card-accent:#7eabff"><span class="card-top"><span>08 / 深入</span><span class="status soon">筹备中</span></span><h3>Pro · 深入教程</h3><p>面向更系统的英文物理学习与专题阅读，路线正在搭建。</p><span class="go">查看 Pro</span></a>
+          <a class="card" href="/neo/" style="--card-accent:#d39bff"><span class="card-top"><span>09 / 数学</span><span class="status soon">筹备中</span></span><h3>Neo · 数学工具</h3><p>为物理和科研准备的数学工具箱，未来将连接到更多专题内容。</p><span class="go">查看 Neo</span></a>
+          <a class="card" href="/mini/" style="--card-accent:#f5d26e"><span class="card-top"><span>10 / 轻量工具</span><span class="status soon">筹备中</span></span><h3>Mini · 小而快的工具</h3><p>面向单一任务的轻量页面，让一次练习或一次查询更快完成。</p><span class="go">查看 Mini</span></a>
+          <a class="card" href="/" style="--card-accent:#9db8ff"><span class="card-top"><span>11 / 总入口</span><span class="status">当前页面</span></span><h3>illudew.github.io · E</h3><p>回到总入口，重新选择你的学习方向。</p><span class="go">回到首页</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer"><span>ILLUDEW / LEARN, CONNECT, CONTINUE</span><a href="https://github.com/illudew">GitHub ↗</a></footer>
+  </div>
 </body>
 </html>
