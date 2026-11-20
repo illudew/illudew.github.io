@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090b12">
   <meta name="description" content="illudew 的学习、物理与科研网站入口。">
-  <title>E · illudew 的知识入口</title>
+  <title>E · 一生的物理学习与思考</title>
   <style>
     :root{color-scheme:dark;--bg:#090b12;--panel:rgba(20,24,37,.78);--line:rgba(255,255,255,.12);--text:#f2f3f7;--muted:#a0a8bc;--soft:#747e98;--accent:#9db8ff;--accent-2:#74e1d0}
     *{box-sizing:border-box}
@@ -33,6 +33,7 @@
     @media (max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:52px 0 62px}.hero-note{max-width:520px}.sites{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:8px;text-align:left}}
     @media (max-width:520px){.shell{width:min(100% - 28px,1160px)}.topbar{padding-top:20px}.topbar a:last-child{display:none}.hero{padding-top:42px}h1{font-size:54px}.sites{grid-template-columns:1fr;padding-bottom:60px}.card{min-height:170px}.footer{display:block}.footer span,.footer a{display:block;margin-top:8px}}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+    .blueprint{padding:38px 0;border-top:1px solid var(--line);scroll-margin-top:24px}.blueprint>p{max-width:820px;color:var(--muted);font-size:17px}.blueprint h3{margin:0 0 12px;font-size:21px}.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}.plan-grid article{padding:25px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.plan-grid p,.blueprint li{color:var(--muted)}.plan-grid p:last-child{margin-bottom:0}.contents{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}.contents a{padding:8px 14px;border:1px solid var(--line);border-radius:24px;text-decoration:none}.blueprint a{color:var(--accent)}.blueprint strong{color:var(--text)}.blueprint li{margin-bottom:12px}.note{border-left:3px solid var(--accent-2);padding:12px 20px}.blueprint ol{padding-left:24px}.blueprint:target{border-top-color:var(--accent)}@media(max-width:650px){.plan-grid{grid-template-columns:1fr}.blueprint{padding:30px 0}}
   </style>
 </head>
 <body>
@@ -46,19 +47,63 @@
         <div><p class="eyebrow">A small web of learning</p><h1 id="hero-title">从一个问题，<br><em>走到更远。</em></h1><p class="lede">这里是 illudew 的总入口。不同分支负责不同的学习场景：打基础、学物理、练方法、做研究，也可以慢慢找到自己的路径。</p></div>
         <div class="hero-note"><strong>先从这里开始</strong><p>不确定去哪里时，先看「基础训练」或「物理知识」。已有明确目标，可以直接进入对应工具站。所有入口都在下面，内容会持续更新。</p></div>
       </section>
+      <nav class="contents" aria-label="建设蓝图目录"><a href="#vision">建设理念</a><a href="#journey">一生的路径</a><a href="#method">如何高效学习</a><a href="#ideas">物理思想</a><a href="#life">物理与人生</a><a href="#architecture">网站分工</a><a href="#roadmap">落地计划</a><a href="#sites">站点入口</a></nav>
+      <section class="blueprint" id="vision">
+        <p class="eyebrow">01 / 建设蓝图 · 持续修订</p><h2>让物理成为一生理解世界的方式。</h2>
+        <p>我们要建设的，是一个可以反复回来的学习家园：小时候保留好奇，求学时打牢基础，工作后仍能读懂技术与证据，走得更远时也能坦然面对未知。全面意味着知识、方法、实践与反思彼此连接；高效意味着能独立解释、预测与检验，而不仅是看完更多页面。</p>
+        <p class="note">这是一份基于现有各站内容的建设提案。下面的统一知识图谱、跨站学习档案、诊断推荐和协作评审均属规划；已有资源通过具体页面入口提供。先完成一条真正可走通的路径，再扩大覆盖范围。</p>
+        <div class="plan-grid"><article><h3>以问题为起点，以证据为终点</h3><p>每个主题都回答：现象是什么？为什么值得问？怎样建模？怎样知道模型对不对？错在哪里？学完能做什么？让公式带着来历、条件与用途出现。</p></article><article><h3>让学习留下可检查的作品</h3><p>一幅受力图、一段推导、一张数据图、一份实验记录、一页解释，都比“我看懂了”更能显示进步。评价以能力变化与作品修订为中心，不用时长、打卡或排名替代理解。</p></article></div>
+      </section>
+      <section class="blueprint" id="journey"><p class="eyebrow">02 / 可以重返的学习路径</p><h2>按准备程度选择入口，不按年龄设限。</h2>
+        <div class="plan-grid">
+          <article><h3>好奇与观察</h3><p>从影子、声音、冷热、运动出发，先画图、猜结果、比较差异，再学测量与单位。用低风险生活观察培养“我怎样知道”的习惯。</p><p><strong>完成标志：</strong>能把一个好奇问题改写成可观察、可比较的问题。当前可从 <a href="/basic/">Basic 的思维训练</a>开始；儿童实验路线待建设。</p></article>
+          <article><h3>中学建模与解题</h3><p>建立受力、能量、电路、光路等基本模型，连接文字、图像与方程。题目按误解和模型组织，练习后解释为什么这样选，而不只核对答案。</p><p><strong>完成标志：</strong>在陌生情境中选对模型，并检查单位和极限。已有 <a href="/air/gaokao/bank/">高考题库</a>与 <a href="/air/zhongkao/bank/">中考章节入口</a>；内容深度需逐章核验。</p></article>
+          <article><h3>大学体系与数学语言</h3><p>以力学、电磁学、热学、波动、量子为主干；微积分、线性代数、概率与数值方法随问题进入。串联解析推导、实验和计算，逐步走向相对论、凝聚态及其他方向。</p><p><strong>完成标志：</strong>能推导一个结论、求解一个例子并解释假设。由 <a href="/Equimophysics/">知识体系</a>与 <a href="/plus/">复习资源</a>承接。</p></article>
+          <article><h3>研究、工作与终身重返</h3><p>从复现一个已知结果开始，学习不确定度、文献、研究伦理和表达。工作后可以用小项目重返物理；退休后仍可观察、阅读、讲授与记录。中断学习的人应有补基础和短路线。</p><p><strong>完成标志：</strong>他人能理解并复查你的过程。入口：<a href="/promax/">研究关联专题</a>、<a href="/ultra/">科研方法</a>。职业与公众专题另行建设。</p></article>
+        </div>
+      </section>
+      <section class="blueprint" id="method"><p class="eyebrow">03 / 学习引擎</p><h2>预测 → 建模 → 检验 → 解释 → 迁移。</h2>
+        <p>一次学习围绕一个能闭合的小问题展开。先不看答案写预测，找出已知与未知；用图、语言和方程构造模型；用题目、数据或计算检验；合上材料解释；换一个条件再试。若失败，定位到概念、数学、建模或操作环节，再回到对应先修内容。</p>
+        <div class="plan-grid"><article><h3>每个知识单元的统一结构</h3><p>问题与目标 → 先修自测 → 直觉图景 → 推导与适用条件 → 示例 → 分层练习与提示 → 实验或计算 → 常见误解 → 自我解释 → 下一步。提供速览和深入两种阅读层次，同一知识只维护一个主版本。</p></article><article><h3>一个可执行的学习节奏</h3><p>15 分钟：回忆一个概念并检验一个例子。45 分钟：预测 5 分钟、学习推导 15 分钟、独立练习 15 分钟、解释与记录 10 分钟。较长时间用于完整实验或计算项目；节奏可以按个人情况调整。</p></article><article><h3>记忆服务于理解</h3><p>概念定义、量纲和关键条件适合间隔回忆；复杂推导要重建逻辑，迁移能力要靠变式任务。复习安排依据实际错误与遗忘调整。Global 的词汇回忆机制可作参考，但物理能力不能简单换算为记忆分数。</p></article><article><h3>让反馈真正有用</h3><p>提示分层展开：先问方向，再给图示，最后给完整解法。错题保留当时的理由和后来修订，不只存标准答案。计划中的掌握状态需要延迟回忆和新情境任务支持，不能由点击“完成”自动判定。</p></article></div>
+        <p class="note"><strong>先走通一个真实例子：</strong>从“摆长改变，周期如何变化？”写预测，阅读 <a href="/ultra/case/pendulum.html">单摆案例</a>，复现其明确标注的合成数据拟合，解释残差与不确定度。再讨论阻尼、振幅和计时偏差。之后可阅读 <a href="/promax/topics/trapped-ion.html">从简谐振子到离子阱</a>，辨认同一模型跨尺度使用时保留和改变了什么。真实测量与合成数据必须分别标注。</p>
+      </section>
+      <section class="blueprint" id="ideas"><p class="eyebrow">04 / 贯穿学科的思想线索</p><h2>学会几种能反复使用的思考方式。</h2><div class="plan-grid">
+        <article><h3>尺度、单位与数量级</h3><p>先估计再计算；知道哪些量重要、哪些效应可忽略。从步行、摆动到原子尺度，追问近似何时失效。每个专题都加入量纲检查和数量级估算。</p></article>
+        <article><h3>系统、相互作用与守恒</h3><p>先划清研究对象和边界，再讨论能量、动量或电荷怎样交换。区分系统内部变化与外部输入，避免在开放系统里误用守恒结论。</p></article>
+        <article><h3>对称、变化与统一</h3><p>从空间与时间中的不变性理解定律；从振动、波动到量子态寻找数学结构的联系。形式相似不意味着物理对象相同，迁移时必须核对假设。</p></article>
+        <article><h3>统计、涌现与不确定性</h3><p>理解个体与整体、微观与宏观的不同描述。区分随机波动、测量误差、模型偏差与知识不足，学会报告结果的可信范围。</p></article>
+        <article><h3>模型、极限与可证伪性</h3><p>模型是带条件的工具。用极端情况、反例和独立测量检验它；记录什么证据会让自己改变判断。每个结论都有适用范围和未解问题。</p></article>
+        <article><h3>计算、实验与理论互相检查</h3><p>理论给预测，实验提供约束，计算探索复杂情形。模拟结果需要收敛与基准检验，漂亮曲线需要数据来源和可复现过程。</p></article></div></section>
+      <section class="blueprint" id="life"><p class="eyebrow">05 / 学物理，也学会思考人生</p><h2>对世界保持好奇，对判断保留修订的空间。</h2>
+        <p>物理学习可以培养耐心、诚实和面对未知的勇气。我们可以练习把事实、推断、类比与价值选择分开：证据帮助判断会发生什么，人生目标还需要情感、责任、文化与个人选择。物理定律不能直接决定一个人应该怎样生活。</p>
+        <div class="plan-grid"><article><h3>一本贯穿一生的问题簿</h3><p>每月选一个真正关心的问题，记下原来的看法、证据来源、改变的部分和仍不知道的部分。一年后重读，看到思想如何变化。计划支持个人笔记导出和自主删除，而不是公开排名。</p></article><article><h3>把反思变成具体问题</h3><p>我把什么当成了事实？忽略了什么边界条件？什么证据能改变我的看法？这次失败说明能力不足，还是方法和条件需要调整？哪些决定涉及价值取舍，不能仅靠计算回答？</p></article><article><h3>物理史与社会责任</h3><p>用原始问题、争论、实验和修正呈现科学史，避免只讲天才故事。能源、气候、核技术和信息技术专题应同时讨论物理机制、证据强度、工程约束及社会影响。</p></article><article><h3>保持类比的边界</h3><p>可以借学习中的反馈与修正反思生活，但“熵增决定人生”“量子效应解释一切”等说法不能冒充科学结论。哲学讨论要标明论证前提，允许合理分歧。</p></article></div>
+      </section>
+      <section class="blueprint" id="architecture"><p class="eyebrow">06 / 一个体系，十个子站</p><h2>让每个站有明确职责，也能相互抵达。</h2>
+        <p>主站负责总地图、选路、建设进展与跨主题连接。Basic 训练思考，Air 承接中学练习，Equimophysics 组织知识，Plus 服务复习，Global 支持语言，Pro Max 连接研究问题，Ultra 落实研究过程。Pro、Neo、Mini 的定位应通过小规模内容试点验证。</p>
+        <ol><li><strong>当前可用资源：</strong>已有知识页面、题库、复习材料和词汇工具；Ultra 有四个方法单元、五份模板及单摆案例；Pro Max 有离子阱、Fourier 光谱、SSH 和 Ising 四篇专题。资源存在不等于所有路线都已完整。</li><li><strong>当前需要修复：</strong>Air 内部仍有指向旧 /exam/ 路径的导航；题库说明与实际题目状态需要对齐。Pro、Neo 仅有 README，Mini 尚无页面，首页不应把目录列表的 HTTP 200 当作网站已经可用。</li><li><strong>规划中的三个补位：</strong>Neo 做按物理问题索引的数学桥梁；Pro 做有先修要求的深入阅读与英文教程；Mini 做每次解决一个问题的小实验或估算工具。先各完成一个高质量样例，再扩展。</li><li><strong>统一连接方式：</strong>给概念、题目和作品稳定编号，标注先修、目标、难度、预计投入、来源和审核日期。跨站连接到具体内容，而不止首页；维护失效链接检查和重定向清单。</li></ol>
+      </section>
+      <section class="blueprint" id="roadmap"><p class="eyebrow">07 / 实施顺序与完成标准</p><h2>先证明学得会，再证明做得大。</h2><div class="plan-grid">
+        <article><h3>第一阶段 · 清点与修路</h3><p>逐页列出完整、部分、占位和待核验状态；修复导航、缺失资源与说明偏差；统一首页介绍和来源标注。</p><p><strong>验收：</strong>推荐路线每一跳到达真实内容，空站不伪装上线，手机和键盘能完成导航。以实际页面内容核验，不能只看状态码。</p></article>
+        <article><h3>第二阶段 · 打通一条学习链</h3><p>先建设“运动—受力—能量—振动—单摆数据—研究关联”路线，数学先修随需链接。每节配置目标、自测、分层提示和一个独立产物。</p><p><strong>验收：</strong>邀请不同基础的学习者试走；记录卡点，检查延迟解释和陌生题迁移。依据结果改进，不把阅读量当学习效果。</p></article>
+        <article><h3>第三阶段 · 覆盖主干与个人档案</h3><p>把经过验证的单元结构扩展到电磁、热学、波动和量子。再建设跨站搜索、先修地图、错误归因和复习计划；个人档案优先本地保存、可导出，账号同步另行设计。</p><p><strong>验收：</strong>跨站记录规则一致，恢复与导出可用；每条推荐说明原因，学习者可以自行选择，不被单一路线锁定。</p></article>
+        <article><h3>第四阶段 · 长期共建</h3><p>增加真实项目、公众科学、职业专题与学科史；开放纠错与投稿，建立作者、审阅者和维护责任。优先维护高频路线，定期复查低质量页面。</p><p><strong>验收：</strong>关键结论可追溯，修订有记录；内容维护成本可承担。里程碑按质量推进，未承诺固定上线日期。</p></article>
+        </div>
+        <h3>贯穿所有阶段的底线</h3><ul><li><strong>准确与可复查：</strong>区分教材共识、近似模型、前沿争论和个人观点；保留出处、版本与纠错入口。转载和下载资源核对授权与来源。</li><li><strong>实验与计算：</strong>优先低风险教学活动；涉及电源、激光、化学品等内容必须说明条件与监督要求。数据注明真实、模拟或合成，代码与环境可复现。</li><li><strong>可及与长期保存：</strong>正文静态可读、手机可用、键盘可操作，图表有文字说明，支持减少动画；优先轻量页面与可下载材料。</li><li><strong>AI 作为助教：</strong>计划用于分层提示、解释比较与定位先修；答案需可核查，不能编造来源或代替独立作业。学习者应能关闭建议，不依赖 AI 才能阅读。</li><li><strong>可持续维护：</strong>每次扩展说明目标读者、负责人、验证方式与维护成本。先修内容与反馈机制比新增空栏目更值得投入；捐助或收费如有引入，应透明说明且不影响基础知识可读。</li></ul>
+        <p class="note">今天可以做的一步：选一个问题，写下预测，完成一次检验，再用自己的话解释结果。这个网站最终的价值，是帮助你一次次独立走完这个过程。</p>
+      </section>
       <section id="sites" aria-labelledby="sites-title">
-        <div class="section-head"><h2 id="sites-title">选择一个方向</h2><p>每张卡片对应一个独立的 GitHub Pages 分支网站。已上线内容会直接打开，筹备中的站点也保留在路线里。</p></div>
+        <div class="section-head"><h2 id="sites-title">选择一个方向</h2><p>已有内容的站点提供页面入口；Pro、Neo、Mini 尚无内容页面，暂时链接到对应仓库。</p></div>
         <nav class="sites" aria-label="分支网站目录">
-          <a class="card" href="/basic/" style="--card-accent:#f5b86a"><span class="card-top"><span>01 / 基础</span><span class="status">已上线</span></span><h3>Basic · 底层思维训练室</h3><p>从概念、判断和表达开始，把学习变成可以反复练习的基本功。</p><span class="go">进入 Basic</span></a>
-          <a class="card" href="/air/" style="--card-accent:#ff8a78"><span class="card-top"><span>02 / 题库</span><span class="status">已上线</span></span><h3>Air · 物理题库</h3><p>面向中考与高考的物理题库，按章节和题型组织练习。</p><span class="go">进入 Air</span></a>
-          <a class="card" href="/Equimophysics/" style="--card-accent:#b691ff"><span class="card-top"><span>03 / 体系</span><span class="status">已上线</span></span><h3>Equimophysics · 物理知识体系</h3><p>从基础物理到现代方向的知识地图，适合查阅、串联和继续深入。</p><span class="go">进入 Equimophysics</span></a>
-          <a class="card" href="/plus/" style="--card-accent:#77c8ff"><span class="card-top"><span>04 / 复习</span><span class="status">已上线</span></span><h3>Plus · 期末复习系统</h3><p>把物理课程中的重点整理成更集中、更适合复习的入口。</p><span class="go">进入 Plus</span></a>
-          <a class="card" href="/global/" style="--card-accent:#ff7fa8"><span class="card-top"><span>05 / 词汇</span><span class="status">已上线</span></span><h3>Global · VOCABULARY</h3><p>主动回忆与间隔重复驱动的离线词汇系统，支持搜索、统计和学习记录。</p><span class="go">进入 Global</span></a>
-          <a class="card" href="/ultra/" style="--card-accent:#b3e46d"><span class="card-top"><span>06 / 方法</span><span class="status">已上线</span></span><h3>Ultra · 研途</h3><p>从选题、文献到记录、分析和写作，把科研方法落实成可检查的产物。</p><span class="go">进入 Ultra</span></a>
-          <a class="card" href="/promax/" style="--card-accent:#6de0ca"><span class="card-top"><span>07 / 连接</span><span class="status">已上线</span></span><h3>Pro Max · Research Connections</h3><p>从熟悉的物理概念出发，连接模型、观测证据和真实研究问题。</p><span class="go">进入 Pro Max</span></a>
-          <a class="card" href="/pro/" style="--card-accent:#7eabff"><span class="card-top"><span>08 / 深入</span><span class="status soon">筹备中</span></span><h3>Pro · 深入教程</h3><p>面向更系统的英文物理学习与专题阅读，路线正在搭建。</p><span class="go">查看 Pro</span></a>
-          <a class="card" href="/neo/" style="--card-accent:#d39bff"><span class="card-top"><span>09 / 数学</span><span class="status soon">筹备中</span></span><h3>Neo · 数学工具</h3><p>为物理和科研准备的数学工具箱，未来将连接到更多专题内容。</p><span class="go">查看 Neo</span></a>
-          <a class="card" href="/mini/" style="--card-accent:#f5d26e"><span class="card-top"><span>10 / 轻量工具</span><span class="status soon">筹备中</span></span><h3>Mini · 小而快的工具</h3><p>面向单一任务的轻量页面，让一次练习或一次查询更快完成。</p><span class="go">查看 Mini</span></a>
+          <a class="card" href="/basic/" style="--card-accent:#f5b86a"><span class="card-top"><span>01 / 基础</span><span class="status">已有内容</span></span><h3>Basic · 底层思维训练室</h3><p>从概念、判断和表达开始，把学习变成可以反复练习的基本功。</p><span class="go">进入 Basic</span></a>
+          <a class="card" href="/air/" style="--card-accent:#ff8a78"><span class="card-top"><span>02 / 题库</span><span class="status">已有内容</span></span><h3>Air · 物理题库</h3><p>面向中考与高考的物理题库，按章节和题型组织练习。</p><span class="go">进入 Air</span></a>
+          <a class="card" href="/Equimophysics/" style="--card-accent:#b691ff"><span class="card-top"><span>03 / 体系</span><span class="status">已有内容</span></span><h3>Equimophysics · 物理知识体系</h3><p>从基础物理到现代方向的知识地图，适合查阅、串联和继续深入。</p><span class="go">进入 Equimophysics</span></a>
+          <a class="card" href="/plus/" style="--card-accent:#77c8ff"><span class="card-top"><span>04 / 复习</span><span class="status">已有内容</span></span><h3>Plus · 期末复习系统</h3><p>把物理课程中的重点整理成更集中、更适合复习的入口。</p><span class="go">进入 Plus</span></a>
+          <a class="card" href="/global/" style="--card-accent:#ff7fa8"><span class="card-top"><span>05 / 词汇</span><span class="status">已有内容</span></span><h3>Global · VOCABULARY</h3><p>主动回忆与间隔重复驱动的离线词汇系统，支持搜索、统计和学习记录。</p><span class="go">进入 Global</span></a>
+          <a class="card" href="/ultra/" style="--card-accent:#b3e46d"><span class="card-top"><span>06 / 方法</span><span class="status">已有内容</span></span><h3>Ultra · 研途</h3><p>从选题、文献到记录、分析和写作，把科研方法落实成可检查的产物。</p><span class="go">进入 Ultra</span></a>
+          <a class="card" href="/promax/" style="--card-accent:#6de0ca"><span class="card-top"><span>07 / 连接</span><span class="status">已有内容</span></span><h3>Pro Max · Research Connections</h3><p>从熟悉的物理概念出发，连接模型、观测证据和真实研究问题。</p><span class="go">进入 Pro Max</span></a>
+          <a class="card" href="https://github.com/illudew/pro" style="--card-accent:#7eabff"><span class="card-top"><span>08 / 深入</span><span class="status soon">筹备中</span></span><h3>Pro · 深入教程</h3><p>面向更系统的英文物理学习与专题阅读，路线正在搭建。</p><span class="go">查看 Pro 仓库</span></a>
+          <a class="card" href="https://github.com/illudew/neo" style="--card-accent:#d39bff"><span class="card-top"><span>09 / 数学</span><span class="status soon">筹备中</span></span><h3>Neo · 数学工具</h3><p>为物理和科研准备的数学工具箱，未来将连接到更多专题内容。</p><span class="go">查看 Neo 仓库</span></a>
+          <a class="card" href="https://github.com/illudew/mini" style="--card-accent:#f5d26e"><span class="card-top"><span>10 / 轻量工具</span><span class="status soon">筹备中</span></span><h3>Mini · 小而快的工具</h3><p>面向单一任务的轻量页面，让一次练习或一次查询更快完成。</p><span class="go">查看 Mini 仓库</span></a>
           <a class="card" href="/" style="--card-accent:#9db8ff"><span class="card-top"><span>11 / 总入口</span><span class="status">当前页面</span></span><h3>illudew.github.io · E</h3><p>回到总入口，重新选择你的学习方向。</p><span class="go">回到首页</span></a>
         </nav>
       </section>
