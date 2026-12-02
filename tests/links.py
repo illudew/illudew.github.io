@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['index.html','learn.html','journal.html','resources.html','blueprint.html']
+PAGES = ['index.html','learn.html','journal.html','resources.html','blueprint.html','physics-map.html']
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(); self.targets=[]; self.ids=[]

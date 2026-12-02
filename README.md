@@ -7,7 +7,8 @@
 - `index.html`：学习入口和按本地记录恢复的继续学习链接。
 - `learn.html`：单摆六环节路线，包含先修自测、推导、分层提示、小角度理想模型、CSV 拟合、迁移练习与反思。
 - `journal.html`：路线草稿、自评完成、手动重返日期、问题记录编辑/删除、JSON 备份恢复及 Markdown 导出。
-- `resources.html`：十个子站的精选目录，可搜索与筛选；尚无页面的 Pro、Neo、Mini 链接到仓库。
+- `resources.html`：十个子站的精选目录，可搜索与筛选。Pro、Mini 当前链接到仓库。
+- `physics-map.html`：物理学综合思维导图。按学科浏览矩形主题，检索知识点，查看先修、共用方法与应用关系。关闭 JavaScript 时仍可展开各主题的关系列表。
 - `blueprint.html`：保留完整的终身学习建设理念和后续路线。
 
 本轮完成的是首条可用学习路线与网站基础功能；完整学科课程、跨站全文检索、统一账号同步与自动推荐尚未实现，页面如实标明。
@@ -31,6 +32,8 @@
 自评完成不是系统判定掌握。重返日期只是页面内提醒，不发送后台通知。
 
 ## 验证
+
+导图主题与关系分别写在 `data/physics-topics.txt` 和 `data/physics-relations.txt`。修改后运行 `python3 tools/build_physics_map.py`，将生成的 `physics-map.html` 一并提交。`python3 tools/build_physics_map.py --check` 可核对已提交页面是否与数据一致。
 
 ```sh
 node --test tests/core.test.mjs

@@ -28,13 +28,41 @@ try:
         page.on('pageerror', lambda e: errors.append(str(e)))
         for width in [390, 1440]:
             page.set_viewport_size({'width': width, 'height': 900})
-            for path in ['/', '/learn.html', '/journal.html', '/resources.html', '/blueprint.html']:
+            for path in ['/', '/learn.html', '/journal.html', '/resources.html', '/blueprint.html', '/physics-map.html']:
                 response = page.goto(base + path, wait_until='networkidle')
                 assert response.status == 200, path
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (width, path)
-                for href in page.locator('a[href^="#"]').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))'):
+                for href in set(page.locator('a[href^="#"]').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))')):
                     assert page.locator(href).count() == 1, href
-        print('PASS: five pages at mobile/desktop widths; fragment links and no overflow')
+        print('PASS: six pages at mobile/desktop widths; fragment links and no overflow')
+
+        page.goto(base + '/')
+        page.get_by_role('link', name='探索物理导图').click()
+        assert page.url.endswith('/physics-map.html')
+        page.locator('#map-query').fill('傅里叶')
+        assert page.locator('#topic-signals').is_visible()
+        assert not page.locator('#topic-newtonian-mechanics').is_visible()
+        page.locator('#map-group-filter').select_option('quantum')
+        assert page.locator('#map-empty').is_visible()
+        page.locator('#map-clear').click()
+        assert page.locator('[data-topic]:visible').count() == 80
+        page.locator('#topic-quantum-mechanics [data-select]').click()
+        assert page.locator('#map-selected-title').inner_text() == '量子力学'
+        page.locator('#map-relation-filter').select_option('prerequisite')
+        assert page.locator('#map-network .map-kind:not(.prerequisite)').count() == 0
+        page.locator('#map-network [data-select="linear-algebra"]').click()
+        assert page.locator('#map-selected-title').inner_text() == '线性代数'
+        page.locator('#map-query').fill('无匹配主题')
+        page.locator('.map-network-center a').click()
+        assert page.url.endswith('#topic-linear-algebra')
+        assert page.locator('#topic-linear-algebra').is_visible()
+        plain_map = browser.new_context(java_script_enabled=False, reduced_motion='reduce')
+        fallback = plain_map.new_page()
+        fallback.goto(base + '/physics-map.html#topic-oscillations')
+        fallback.locator('#topic-oscillations summary').click()
+        assert fallback.locator('#topic-oscillations a[href="#topic-quantum-optics"]').is_visible()
+        plain_map.close()
+        print('PASS: map home entry, search, filters, relationship traversal, deep links and no-JS reading')
 
         page.goto(base + '/learn.html', wait_until='networkidle')
         assert '9.809277602' in page.locator('#fit-summary').inner_text()
@@ -105,7 +133,7 @@ try:
 
         page.goto(base + '/resources.html')
         page.locator('#resource-category').select_option('planned')
-        assert page.locator('#resource-list article:visible').count() == 3
+        assert page.locator('#resource-list article:visible').count() == 2
         page.locator('#resource-query').fill('不存在的关键词')
         assert page.locator('#resource-empty').is_visible()
         page.locator('#resource-query').fill('')

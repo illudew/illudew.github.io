@@ -1,0 +1,123 @@
+# 起点|终点|类别（先修、共用方法、应用）|关系说明
+elementary-math|calculus|先修|函数与三角关系是极限、导数和积分的起点。
+calculus|advanced-math|先修|用导数与级数建立局部近似，推导 Taylor 展开。
+elementary-math|scaling|共用方法|比较幂次与比例可以估计变量变化时的响应。
+scaling|fluid-mechanics|共用方法|Reynolds 数比较惯性与黏性，帮助判断哪些项可忽略。
+calculus|newtonian-mechanics|先修|导数描述速度和加速度，积分累积冲量与功。
+calculus|mathematical-methods|先修|多元偏导与积分为场方程、变换和边值问题提供语言。
+linear-algebra|vector-analysis|先修|基底与线性映射为向量和张量分量的变换提供框架。
+linear-algebra|quantum-mechanics|先修|态、观测算符与本征值构成量子力学的线性结构。
+linear-algebra|group-theory|先修|矩阵乘法把旋转等群元素表示成线性变换。
+advanced-math|oscillations|共用方法|小角近似把单摆的非线性方程化为线性振子。
+vector-analysis|electromagnetism|先修|散度、旋度及积分定理联系 Maxwell 方程的微分式与积分式。
+vector-analysis|relativity|先修|张量与度量让时空方程可以在不同坐标系中表达。
+mathematical-methods|special-functions|共用方法|分离变量后，柱对称产生 Bessel 型方程，球对称涉及球谐函数。
+special-functions|atomic-physics|应用|球谐函数描述中心势问题的角向本征模式。
+mathematical-methods|signals|应用|离散 Fourier 变换把采样序列分解到频率栅格。
+mathematical-methods|optics|共用方法|在适当的远场近似下，孔径与衍射振幅可用 Fourier 变换联系。
+mathematical-methods|transport|共用方法|扩散方程可用边界条件允许的空间模式与其衰减率求解。
+probability-statistics|measurement|先修|分布、估计和相关性决定如何描述观测不确定度。
+probability-statistics|statistical-mechanics|先修|期望值和分布用来计算系综平均与涨落。
+probability-statistics|complex-systems|共用方法|用随机过程与分布刻画随机驱动和集体现象。
+basic-physics-lab|measurement|应用|用重复测量和校准记录分别判断离散程度、仪器偏差与传播误差。
+basic-physics-lab|modern-physics-lab|先修|校准、背景与对照检查延伸到光谱、衍射和辐射测量。
+measurement|research|应用|把误差预算、排除规则和残差写进可复查的分析记录。
+computational-physics|research|应用|记录离散化、基准、依赖环境和复现步骤，区分实现与模型误差。
+scaling|computational-physics|共用方法|无量纲化使网格、时间步和不同参数组的结果便于比较。
+computational-physics|cfd|应用|把时空方程离散到网格，检查稳定性和网格收敛。
+computational-physics|phase-transitions|应用|Monte Carlo 和有限尺寸标度可用于考察临界行为。
+signals|radiation-processes|应用|采样和频谱分析帮助识别谱线，但辨认跃迁还需仪器与物理模型。
+signals|gravitational-waves|应用|滤波与波形匹配用于从仪器噪声中识别候选引力波。
+newtonian-mechanics|theoretical-mechanics|先修|用约束和广义坐标重写固定质点体系的运动方程。
+newtonian-mechanics|oscillations|应用|由恢复力、惯性和阻尼建立振子的运动模型。
+newtonian-mechanics|solid-mechanics|先修|把受力平衡从物体整体扩展到连续介质的局部单元。
+newtonian-mechanics|fluid-mechanics|先修|对连续介质应用质量和动量守恒，并引入压力与黏性。
+theoretical-mechanics|quantum-mechanics|共用方法|经典 Hamilton 量提供量子模型的出发点，量子化仍需算符与对易规则。
+theoretical-mechanics|quantum-field-theory|共用方法|把作用量和正则形式从少数自由度推广到场。
+oscillations|acoustics|共用方法|耦合振子的正常模是理解介质传播和驻波的入门模型。
+oscillations|quantum-optics|应用|离子阱中的近谐束缚把振子模型用于量子运动能级。
+oscillations|circuits|共用方法|RLC 与线性受迫振子具有类似方程，能量存储元件的物理含义各异。
+oscillations|complex-systems|共用方法|稳定性、分岔和耦合动力学解释部分集体现象。
+fluid-mechanics|cfd|应用|给定控制方程、边界与闭合模型后进行流场计算。
+fluid-mechanics|atmosphere-ocean|应用|地球尺度流体还需考虑旋转、分层与边界条件。
+fluid-mechanics|transport|共用方法|黏性流动体现动量输运，温度和浓度场还会发生扩散。
+solid-mechanics|geophysics|应用|用弹性波在介质中的传播反演地球内部结构。
+acoustics|medical-physics|应用|声阻抗差和传播时间是超声回波成像的基础。
+thermal-physics|statistical-mechanics|共用方法|微观系综给出配分函数，并在适用条件下连接宏观自由能。
+thermal-physics|transport|共用方法|平衡与局域平衡概念为解释热流和温度梯度提供起点。
+thermal-physics|low-temperature-physics|应用|制冷循环、热接触和热漏决定低温实验的运行条件。
+thermal-physics|atmosphere-ocean|应用|辐射与能量收支约束气候，但环流与反馈还需要动力学。
+statistical-mechanics|phase-transitions|先修|借助配分函数、热力学极限和涨落刻画相变。
+statistical-mechanics|soft-matter|应用|熵、热涨落与相互作用共同影响聚合物和胶体结构。
+statistical-mechanics|low-temperature-physics|应用|在热波长不可忽略时，量子统计可解释简并现象。
+phase-transitions|conformal-field-theory|共用方法|在特定临界系统中，适当条件下的尺度不变性可对应共形描述。
+phase-transitions|superconductivity|共用方法|序参量与自由能描述超导转变附近的宏观行为。
+transport|semiconductor-physics|应用|漂移、扩散与复合决定载流子分布和器件电流。
+transport|biophysics|应用|扩散、主动运输与流动共同塑造细胞内的物质分布。
+electromagnetism|electrodynamics|先修|从静态和准静态特例扩展到时变场、传播与辐射。
+electromagnetism|circuits|应用|在集总近似下，用电压、电流与元件参数近似描述电磁系统。
+electromagnetism|plasma-physics|应用|带电粒子的 Lorentz 力与自洽电磁场描述等离子体集体运动。
+electrodynamics|optics|先修|自由空间 Maxwell 方程给出电磁波，介质与边界引入折射和反射。
+electrodynamics|relativity|共用方法|将电、磁场合写为张量，便于理解不同惯性观察者的分解差异。
+electrodynamics|radiation-processes|先修|加速电荷与时变电流产生辐射，为谱和辐射转移提供机制。
+optics|engineering-optics|应用|几何光学、衍射和干涉约束成像与测量精度。
+engineering-optics|optical-design|应用|用成像模型和公差分配设计满足视场及分辨率要求的系统。
+optics|laser-principles|共用方法|干涉和反射决定谐振腔允许的模式。
+optics|nonlinear-optics|先修|先建立线性波传播和极化响应，再加入高阶响应。
+laser-principles|nonlinear-optics|应用|激光可提供高场强以观测倍频等效应，转换效率还受相位匹配限制。
+radiation-processes|astrophysics|应用|依靠辐射转移与谱线模型从光推断温度、成分和速度。
+radiation-processes|luminescence|共用方法|比较发射、吸收与非辐射通道，区分谱形和发光效率。
+radiation-processes|molecular-physics|应用|用转动、振动和电子跃迁的多种谱线识别分子状态。
+quantum-mechanics|atomic-physics|先修|用中心势、自旋和角动量解读原子能级与跃迁。
+quantum-mechanics|molecular-physics|先修|分子电子结构与振动态来自量子模型及其近似。
+quantum-mechanics|quantum-information|先修|叠加、测量与复合系统的张量积定义信息任务。
+quantum-mechanics|solid-state-physics|先修|周期势中的量子态用来理解能带和电子运动。
+quantum-mechanics|nuclear-physics|先修|束缚态、角动量和隧穿是描述多类核过程的基本工具。
+quantum-mechanics|quantum-field-theory|先修|量子态、算符与散射概念扩展到具有可变粒子数的场论描述。
+atomic-physics|quantum-optics|应用|可分辨能级及受控跃迁使原子成为研究光与量子态的系统。
+atomic-physics|laser-principles|应用|受激跃迁和反转机制给出增益的微观解释。
+quantum-information|quantum-computing|应用|通过量子门、线路和误差校正实现受控信息处理。
+quantum-optics|quantum-computing|应用|光子、离子等平台将抽象量子操作落实为制备与测量。
+group-theory|atomic-physics|应用|旋转与宇称约束角动量分类和部分跃迁选择定则。
+group-theory|solid-state-physics|应用|晶体空间群约束能带简并、选择定则及允许的结构。
+group-theory|gauge-theory|先修|用群及其表示理解局域场变换和协变导数。
+solid-state-physics|materials-physics|先修|晶格、缺陷和电子结构帮助解释材料宏观性质。
+solid-state-physics|semiconductor-physics|先修|能带和态密度决定平衡载流子的基本行为。
+solid-state-physics|superconductivity|先修|正常相中的电子及晶格模型是多种超导机制的出发点。
+solid-state-physics|topological-matter|先修|周期系统的 Bloch 能带可携带拓扑不变量。
+solid-state-physics|nanophysics|应用|缩小结构尺度使界面与量子限域效应突出。
+nanophysics|2d-materials|应用|原子层厚度和界面可改变色散、屏蔽及激子行为。
+materials-physics|materials-preparation|应用|通过工艺改变缺陷、组织和界面，调控材料性质。
+materials-physics|materials-characterization|应用|从衍射、显微与谱信号反推结构和成分，并检查反演限制。
+materials-preparation|semiconductor-process|共用方法|薄膜沉积和材料控制延伸到微纳图形与器件制造。
+materials-characterization|2d-materials|应用|光谱和显微测量用于判断层数、应变和缺陷。
+semiconductor-physics|semiconductor-materials|应用|结合带隙、界面和迁移率比较不同材料体系。
+semiconductor-physics|semiconductor-devices|先修|通过势垒、电场和载流子输运解释二极管及晶体管。
+semiconductor-materials|luminescence|应用|带隙、缺陷与激子影响发光颜色和效率。
+semiconductor-process|integrated-circuits|应用|制造约束、互连寄生和工艺偏差进入集成电路设计。
+semiconductor-devices|integrated-circuits|先修|从单个器件的行为走向组合逻辑、时序和版图。
+circuits|analog-electronics|先修|阻抗、网络响应与反馈为放大和滤波设计提供工具。
+circuits|digital-electronics|应用|电路实现逻辑门，传播时延与噪声容限影响实际数字信号。
+digital-electronics|integrated-circuits|先修|组合和时序设计扩展到芯片的系统实现。
+analog-electronics|signals|应用|前端放大、滤波和噪声性能限制数字信号可提取的信息。
+nuclear-physics|particle-physics|共用方法|散射与探测帮助推断尺度更小的结构，但描述自由度可以不同。
+nuclear-physics|fusion-physics|共用方法|核反应能量学与反应率决定需考虑的聚变过程。
+nuclear-physics|medical-physics|应用|衰变与辐射相互作用为核医学成像及剂量测量提供基础。
+plasma-physics|fusion-physics|先修|需要理解等离子体约束、输运与不稳定性，才能解释聚变研究中的能量损失。
+plasma-physics|astrophysics|应用|磁化等离子体描述多类天体环境中的激波、喷流与粒子输运。
+relativity|black-hole-physics|先修|黑洞视界和时空结构由广义相对论解描述。
+relativity|cosmology|先修|在均匀与各向同性假设下，Einstein 方程给出背景演化。
+relativity|gravitational-waves|先修|弱场时空扰动提供引力波传播的基础描述。
+black-hole-physics|gravitational-waves|应用|双黑洞并合波形连接时空模型与观测检验。
+astrophysics|cosmology|共用方法|星系和超新星等观测为宇宙膨胀与结构形成提供证据。
+black-hole-physics|quantum-gravity|共用方法|黑洞熵和信息问题把经典引力、量子理论与统计联系起来。
+quantum-field-theory|particle-physics|应用|用场和相互作用计算粒子散射，并与探测器结果比较。
+quantum-field-theory|gauge-theory|先修|量子化与重整化方法支持量子规范理论；经典规范理论也可另行入门。
+quantum-field-theory|conformal-field-theory|共用方法|场论的重整化群不动点在适当情形下可具有共形对称。
+gauge-theory|tqft|共用方法|某些规范作用量给出依赖拓扑的理论，如 Chern–Simons 理论。
+tqft|topological-matter|应用|部分低能拓扑相可由有效拓扑场论描述，并与边缘态及任意子联系。
+conformal-field-theory|string-theory|共用方法|二维共形场论是描述弦传播世界面的重要工具。
+string-theory|quantum-gravity|应用|弦理论提供量子引力的候选框架，具体方案仍需检验与发展。
+soft-matter|biophysics|应用|膜、胶体与高分子模型帮助解释部分细胞结构和材料行为。
+geophysics|atmosphere-ocean|共用方法|地球自转、地形与地球内部提供部分背景约束，遥感和反演可共用。
+measurement|medical-physics|应用|成像质量和剂量结果都依赖仪器校准与不确定度预算。

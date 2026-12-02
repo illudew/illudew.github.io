@@ -1,0 +1,94 @@
+# 分区: @标识|标题|颜色|简介
+# 节点: 标识|标题|概念与关键词|阅读链接（= 指向同名 Equimophysics 专题）
+@foundations|数学与建模|jade|把现象写成可计算的关系，检查近似何时成立。
+elementary-math|初等数学|比例、指数与对数、三角函数、复数、单位换算|=
+calculus|微积分|极限、导数、积分、级数、多元微积分|=
+advanced-math|高等数学与近似|Taylor 展开、渐近估计、常微分方程；与微积分有先修重叠|=
+linear-algebra|线性代数|向量空间、内积、矩阵、谱分解、特征值|=
+vector-analysis|矢量与张量分析|梯度、散度、旋度、积分定理、坐标变换、度量|=
+probability-statistics|概率与数理统计|随机变量、分布、期望、估计、置信区间、相关性|=
+mathematical-methods|数学物理方法|Fourier、Laplace 变换、偏微分方程、边值问题、Green 函数|=
+special-functions|特殊函数|Bessel 函数、Legendre 多项式、球谐函数、正交展开|=
+group-theory|群论与对称性|旋转、群表示、Lie 群、选择定则|=
+scaling|量纲、尺度与模型|量纲分析、无量纲数、数量级、有效模型、极限|/neo/#dimensions
+@tools|实验、测量与计算|teal|从数据和可复现计算回到对模型的检验。
+basic-physics-lab|基础物理实验|校准、重复测量、控制变量、实验记录、数据作图|=
+modern-physics-lab|近代物理实验|光电效应、电子衍射、光谱、核辐射测量|=
+measurement|测量与不确定度|随机误差、系统偏差、误差传播、残差、可辨识性|/ultra/methods/uncertainty.html
+signals|信号与数据处理|采样、混叠、离散 Fourier 变换、频谱、滤波、噪声、信噪比|/neo/methods.html#fourier
+computational-physics|计算物理|差分与离散化、误差与收敛、Monte Carlo、分子动力学|=
+research|复现与科研方法|研究设计、证据矩阵、数据管理、基准验证、结果报告|/ultra/workflow.html
+@mechanics|经典力学与连续介质|blue|从质点、刚体到固体和流体的共同动力学。
+newtonian-mechanics|牛顿力学|运动学、受力、动量、功与能、角动量、刚体、万有引力|=
+theoretical-mechanics|理论力学|广义坐标、约束、作用量、Lagrange 与 Hamilton 方程、相空间|=
+oscillations|振动与非线性动力学|单摆、简谐振子、阻尼、共振、耦合模、稳定性、混沌|learn.html
+solid-mechanics|固体力学|应力、应变、弹性、塑性、断裂与失稳|=
+fluid-mechanics|流体力学|连续性、Bernoulli、Navier–Stokes、边界层、湍流|=
+cfd|计算流体力学|网格、有限体积、通量、CFL 条件、湍流模型、验证|=
+acoustics|机械波与声学|波动方程、声速、驻波、声阻抗、Doppler 效应、声场|=
+@thermal|热学与统计物理|amber|宏观定律、微观统计以及远离平衡的输运。
+thermal-physics|热学与热力学|状态方程、热力学定律、熵、热机、自由能、相平衡|=
+statistical-mechanics|统计物理|微观状态、系综、配分函数、Boltzmann、Bose 与 Fermi 统计|=
+phase-transitions|相变与临界现象|序参量、涨落、关联长度、临界指数、Ising 模型、有限尺寸|/promax/topics/ising-scaling.html
+transport|输运与非平衡|扩散、热传导、黏性、响应函数、涨落耗散、Boltzmann 方程|/neo/methods.html#pde
+low-temperature-physics|低温物理|制冷、低温测量、量子简并、超流、Bose–Einstein 凝聚|=
+@fields|电磁、波动与光学|blue|由电荷和场出发，走向传播、成像与光和物质相互作用。
+electromagnetism|电磁学|静电、边界条件、电介质、磁场、电磁感应、Maxwell 方程|=
+electrodynamics|电动力学|规范势、传播与辐射、Poynting 矢量、延迟势、协变形式|=
+optics|光学|几何光学、干涉、衍射、偏振、相干、Fourier 光学|=
+engineering-optics|工程光学|成像质量、分辨率、光学测量、散射与像差|=
+optical-design|光学系统设计|光线追迹、孔径、视场、像差平衡、公差|=
+laser-principles|激光原理|受激辐射、粒子数反转、谐振腔、模式与线宽|=
+nonlinear-optics|非线性光学|非线性极化、倍频、相位匹配、Kerr 效应与非线性传播|=
+radiation-processes|辐射过程与光谱|热辐射、谱线、散射、辐射转移、吸收与发射|=
+@quantum|量子基础、原子与量子信息|violet|量子态怎样演化、怎样被测量、怎样编码信息。
+quantum-mechanics|量子力学|态与算符、Schrödinger 方程、测量、角动量、自旋、近似方法|=
+atomic-physics|原子物理|氢原子、能级与精细结构、原子跃迁、多电子原子|=
+molecular-physics|分子物理与物理化学|分子轨道、Born–Oppenheimer 近似、转动和振动谱、分子反应|
+quantum-optics|量子光学|光场量子化、相干态、光子统计、原子光耦合、离子阱|/promax/topics/trapped-ion.html
+quantum-information|量子信息|量子比特、纠缠、密度矩阵、量子信道、量子通信|=
+quantum-computing|量子计算|量子门、量子线路、算法、误差模型与量子纠错|=
+@matter|凝聚态与材料|rose|从晶体和集体行为，到材料制备、测试及低维物态。
+solid-state-physics|固体物理|晶格、倒易空间、衍射、声子、能带、电子与磁性|=
+materials-physics|材料物理|缺陷、扩散、相结构、畴、力热电磁响应|=
+soft-matter|软物质|胶体、聚合物、液晶、界面、布朗运动、流变|
+superconductivity|超导物理|零电阻、Meissner 效应、Cooper 对、BCS、Josephson 效应|=
+topological-matter|拓扑物态|Berry 相位、拓扑不变量、体边对应、SSH 模型、量子 Hall 效应|=
+nanophysics|纳米物理|量子限域、表面效应、低维输运、纳米结构|=
+2d-materials|二维材料|石墨烯、过渡金属硫族化物、范德华异质结、低维激子|=
+materials-preparation|材料制备|晶体生长、沉积、烧结、薄膜、工艺与结构关系|=
+materials-characterization|材料表征|X 射线衍射、电子显微、光谱、扫描探针、数据反演|=
+luminescence|发光物理|辐射与非辐射跃迁、荧光、磷光、激子、发光效率|=
+@electronics|半导体与电子技术|rose|用能带、输运和电路解释器件的工作与限制。
+semiconductor-physics|半导体物理|能带、掺杂、载流子、漂移扩散、复合、PN 结|=
+semiconductor-materials|半导体材料|硅、化合物半导体、禁带、迁移率、异质结|=
+semiconductor-devices|半导体器件|二极管、晶体管、MOSFET、LED、光探测|=
+semiconductor-process|半导体工艺|氧化、光刻、刻蚀、掺杂、薄膜与互连|=
+circuits|电路|Kirchhoff 定律、RLC、网络等效、频率响应与功率|=
+analog-electronics|模拟电子技术|放大器、反馈、稳定性、滤波与噪声|=
+digital-electronics|数字电子技术|布尔代数、逻辑门、组合逻辑、触发器、时序|=
+integrated-circuits|集成电路|CMOS、逻辑设计、功耗、时延、版图与验证|=
+@nuclear|原子核、粒子与等离子体|violet|从核尺度实验到高能散射、集体电磁过程和聚变研究。
+nuclear-physics|原子核物理|核结构、结合能、放射性衰变、核反应、核探测|=
+particle-physics|粒子物理|基本粒子、相互作用、标准模型、散射、加速器与探测器|=
+plasma-physics|等离子体物理|Debye 屏蔽、回旋运动、集体模、磁流体和动理学|=
+fusion-physics|核聚变物理|能量约束、磁约束与惯性约束概览、聚变等离子体诊断|=
+@spacetime|引力、天体与宇宙|blue|连接时空理论、天文观测与宇宙演化。
+relativity|相对论|Lorentz 变换、四矢量、等效原理、曲率、Einstein 方程|=
+astrophysics|天体物理|恒星结构与演化、致密天体、星系、光谱、多信使观测|=
+black-hole-physics|黑洞物理|事件视界、Schwarzschild 与 Kerr 时空、吸积、黑洞热力学|=
+cosmology|宇宙学|宇宙膨胀、Friedmann 方程、宇宙微波背景、结构形成、暗物质与暗能量|=
+gravitational-waves|引力波与多信使天文学|时空扰动、致密双星、干涉测量、波形参数估计|
+@theory|场论与前沿理论|violet|由场、对称性和尺度连接相互作用与前沿模型。
+quantum-field-theory|量子场论|场量子化、传播子、散射振幅、重整化、有效场论|=
+gauge-theory|规范场论|局域对称性、协变导数、规范场、Yang–Mills、规范固定|=
+conformal-field-theory|共形场论|尺度与共形对称、算符乘积展开、二维模型与临界行为|=
+tqft|拓扑量子场论|拓扑不变量、Chern–Simons 理论、边界、任意子|=
+string-theory|弦理论|弦振动、世界面、对偶性、D 膜与额外维度|=
+quantum-gravity|量子引力|半经典引力、黑洞信息、时空量子化、多种候选理论|=
+@interdisciplinary|生命、地球与交叉应用|jade|把物理模型用于跨尺度的自然系统和测量问题。
+biophysics|生物物理|膜与扩散、分子马达、单分子测量、力学与随机过程|=
+medical-physics|医学物理|成像物理、超声、MRI、辐射剂量与测量概念|
+geophysics|地球物理|地震波、重力、地磁、地热与反演|
+atmosphere-ocean|大气、海洋与气候物理|旋转流体、环流、辐射收支、对流、波与输运|
+complex-systems|复杂系统|非线性、网络、随机过程、集体动力学与涌现|
