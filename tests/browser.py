@@ -32,37 +32,66 @@ try:
                 response = page.goto(base + path, wait_until='networkidle')
                 assert response.status == 200, path
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (width, path)
-                for href in set(page.locator('a[href^="#"]').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))')):
-                    assert page.locator(href).count() == 1, href
+                fragments = page.evaluate('''() => {
+                    const ids = Array.from(document.querySelectorAll('[id]'), node => node.id);
+                    const targets = Array.from(document.querySelectorAll('a[href^="#"]'), a => a.hash.slice(1));
+                    return [...new Set(targets)].filter(id => ids.filter(found => found === id).length !== 1);
+                }''')
+                assert not fragments, (width, path, fragments)
         print('PASS: six pages at mobile/desktop widths; fragment links and no overflow')
 
         page.goto(base + '/')
         page.get_by_role('link', name='探索物理导图').click()
         assert page.url.endswith('/physics-map.html')
-        page.locator('#map-query').fill('傅里叶')
-        assert page.locator('#topic-signals').is_visible()
-        assert not page.locator('#topic-newtonian-mechanics').is_visible()
-        page.locator('#map-group-filter').select_option('quantum')
-        assert page.locator('#map-empty').is_visible()
-        page.locator('#map-clear').click()
-        assert page.locator('[data-topic]:visible').count() == 80
-        page.locator('#topic-quantum-mechanics [data-select]').click()
-        assert page.locator('#map-selected-title').inner_text() == '量子力学'
-        page.locator('#map-relation-filter').select_option('prerequisite')
-        assert page.locator('#map-network .map-kind:not(.prerequisite)').count() == 0
-        page.locator('#map-network [data-select="linear-algebra"]').click()
-        assert page.locator('#map-selected-title').inner_text() == '线性代数'
-        page.locator('#map-query').fill('无匹配主题')
-        page.locator('.map-network-center a').click()
-        assert page.url.endswith('#topic-linear-algebra')
-        assert page.locator('#topic-linear-algebra').is_visible()
+        assert page.locator('#map-selected-title').inner_text() == '光的波长'
+        page.locator('#map-query').fill('傅里叶变换')
+        assert page.locator('#map-results button').first.get_attribute('data-select') == 'fourier-transform'
+        page.locator('#map-query').fill('L=r×p')
+        page.locator('#map-results [data-select="angular-momentum"]').click()
+        assert page.url.endswith('#concept-angular-momentum')
+        assert page.locator('#map-selected-title').inner_text() == '角动量'
+        assert page.locator('#map-inspector .map-formula').inner_text() == 'L=r×p'
+        assert '叉积' in page.locator('#map-inspector .map-explanation').inner_text()
+        page.locator('[data-mode="trace"]').click()
+        assert page.locator('#map-world [data-select="vector-axioms"]').count() == 1
+        assert page.locator('#map-world [data-select="real-completeness"]').count() == 1
+        page.locator('[data-mode="all"]').click()
+        concept_count = len(json.loads(page.locator('#map-data').text_content())['nodes'])
+        assert page.locator('#map-world .map-node').count() == concept_count
+        assert page.locator('#map-world .map-area').count() == 14
+        page.wait_for_function('parseInt(document.querySelector("#map-scale").value) < 35')
+        overview_scale = int(page.locator('#map-scale').inner_text().rstrip('%'))
+        page.locator('#map-zone').select_option('solid')
+        page.wait_for_function('(scale) => parseInt(document.querySelector("#map-scale").value) > scale', arg=overview_scale)
+        zone_scale = int(page.locator('#map-scale').inner_text().rstrip('%'))
+        page.locator('#map-in').click()
+        page.wait_for_function('(scale) => parseInt(document.querySelector("#map-scale").value) > scale', arg=zone_scale)
+        transform = page.locator('#map-world').evaluate('element => element.style.transform')
+        page.locator('#map-viewport').press('ArrowRight')
+        page.wait_for_function('(previous) => document.querySelector("#map-world").style.transform !== previous', arg=transform)
+        page.go_back()
+        assert page.url.endswith('/physics-map.html')
+        assert page.locator('#map-selected-title').inner_text() == '光的波长'
+        page.set_viewport_size({'width': 390, 'height': 844})
+        page.goto(base + '/physics-map.html#concept-wavefunction')
+        assert page.locator('#map-selected-title').inner_text() == '波函数'
+        page.locator('[data-mode="trace"]').click()
+        assert page.locator('#map-world [data-select="hilbert-state"]').count() == 1
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+        page.set_viewport_size({'width': 1440, 'height': 900})
+        page.goto(base + '/physics-map.html#topic-solid-state-physics')
+        assert '能带' in page.locator('#map-selected-title').inner_text()
+        page.locator('[data-mode="trace"]').click()
+        assert page.locator('#map-world [data-select="crystal-translation"]').count() == 1
+        assert page.locator('#map-world [data-select="group-axioms"]').count() == 1
         plain_map = browser.new_context(java_script_enabled=False, reduced_motion='reduce')
         fallback = plain_map.new_page()
-        fallback.goto(base + '/physics-map.html#topic-oscillations')
-        fallback.locator('#topic-oscillations summary').click()
-        assert fallback.locator('#topic-oscillations a[href="#topic-quantum-optics"]').is_visible()
+        fallback.goto(base + '/physics-map.html')
+        fallback.locator('#index-light > summary').click()
+        fallback.locator('#concept-double-slit summary').click()
+        assert fallback.locator('#concept-double-slit a[href="#concept-fringe-phase"]').is_visible()
         plain_map.close()
-        print('PASS: map home entry, search, filters, relationship traversal, deep links and no-JS reading')
+        print('PASS: concept map formula search, tracing, all nodes, zone zoom, pan, history, deep links and no-JS reading')
 
         page.goto(base + '/learn.html', wait_until='networkidle')
         assert '9.809277602' in page.locator('#fit-summary').inner_text()

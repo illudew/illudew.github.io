@@ -1,163 +1,197 @@
-"""Generate the public map from the editable catalog, with no build dependencies."""
+"""Build the physics concept map and its text index from the concept catalog."""
 
 import argparse
 from collections import defaultdict
+from graphlib import TopologicalSorter
 from html import escape
 import json
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-KINDS = {"先修": "prerequisite", "共用方法": "method", "应用": "application"}
-COLORS = {"jade", "teal", "blue", "amber", "violet", "rose"}
-PATHS = (
-    ("从运动到量子控制", ("newtonian-mechanics", "oscillations", "quantum-optics")),
-    ("从数学到天文观测", ("mathematical-methods", "signals", "radiation-processes", "astrophysics")),
-    ("从量子态到芯片", ("quantum-mechanics", "solid-state-physics", "semiconductor-physics", "semiconductor-devices", "integrated-circuits")),
-    ("从热学到临界现象", ("thermal-physics", "statistical-mechanics", "phase-transitions", "conformal-field-theory")),
-)
+COLORS = {
+    "jade": "#38735c", "teal": "#276f75", "blue": "#3c6391",
+    "amber": "#896215", "violet": "#71528c", "rose": "#945567",
+}
+KINDS = {
+    "axiom": "数学公理", "law": "物理定律／公设", "def": "定义",
+    "theorem": "数学定理", "model": "模型与近似", "derived": "推导结果",
+    "evidence": "实验与证据",
+}
+BASIS_LABELS = {
+    "def": "定义用到", "law": "表述用到", "model": "建模用到", "evidence": "测量用到",
+}
+EDGE_LABELS = {"application": "应用", "analogy": "类比"}
+STARTS = ("light-wavelength", "double-slit", "single-slit",
+          "angular-momentum", "wavefunction", "energy-band")
 
 
-def rows(name, size):
-    for number, line in enumerate((ROOT / "data" / name).read_text(encoding="utf-8").splitlines(), 1):
-        if not line or line.startswith("#"):
-            continue
-        fields = [field.strip() for field in line.split("|")]
-        if len(fields) != size:
-            raise ValueError(f"{name}:{number}: expected {size} fields")
-        yield fields
+def rows(name):
+    for number, raw in enumerate((ROOT / "data" / name).read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if line and not line.startswith("#"):
+            yield number, [field.strip() for field in line.split("|")]
 
 
 def read_catalog():
-    groups, topics, links, adjacency = {}, {}, {}, defaultdict(list)
-    group = None
-    for node, title, label, description in rows("physics-topics.txt", 4):
-        name = node.removeprefix("@")
-        if not re.fullmatch(r"[a-z0-9-]+", name) or not title or not label:
-            raise ValueError(f"Invalid catalog entry: {node}")
-        if node.startswith("@"):
-            if name in groups or label not in COLORS or not description:
-                raise ValueError(f"Invalid group: {node}")
-            group = name
-            groups[name] = {"id": name, "title": title, "color": label, "summary": description, "nodes": []}
+    zones, nodes, edges = {}, {}, {}
+    zone = None
+    for number, fields in rows("physics-topics.txt"):
+        if not re.fullmatch(r"@?[a-z0-9-]+", fields[0]):
+            raise ValueError(f"physics-topics.txt:{number}: invalid ID")
+        if fields[0].startswith("@"):
+            if len(fields) != 3:
+                raise ValueError(f"physics-topics.txt:{number}: expected three zone fields")
+            zone, title, color = fields[0][1:], fields[1], fields[2]
+            if zone in zones or not title or color not in COLORS:
+                raise ValueError(f"Invalid or duplicate zone: {zone}")
+            zones[zone] = {"id": zone, "title": title, "color": COLORS[color], "nodes": []}
             continue
-        if node in topics or group is None:
-            raise ValueError(f"Duplicate or ungrouped node: {node}")
-        href = f"/Equimophysics/{node}.html" if description == "=" else description
+        if len(fields) != 8:
+            raise ValueError(f"physics-topics.txt:{number}: expected eight concept fields")
+        node, kind, title, formula, proof, scope, parent_ids, href = fields
+        if node in nodes or zone is None or kind not in KINDS or not all((title, formula, proof, scope)):
+            raise ValueError(f"Invalid, duplicate, or ungrouped concept: {node}")
+        parents = parent_ids.split(",") if parent_ids else []
+        if len(parents) != len(set(parents)) or node in parents:
+            raise ValueError(f"Repeated or self-referential dependency: {node}")
+        if not parents and kind != "axiom":
+            raise ValueError(f"Expected a direct basis for {node}")
+        if kind == "axiom" and parents:
+            raise ValueError(f"A mathematical axiom must be an explicit root: {node}")
         if href and (href.startswith("//") or not re.fullmatch(r"[/a-zA-Z0-9.#_-]+", href)):
             raise ValueError(f"Invalid reading link: {href}")
-        topics[node] = {"id": node, "title": title, "terms": label, "href": href, "group": group}
-        groups[group]["nodes"].append(node)
-    for source, target, kind, note in rows("physics-relations.txt", 4):
-        if source not in topics or target not in topics or source == target or kind not in KINDS or not note:
-            raise ValueError(f"Invalid relation: {source} → {target}")
-        if (source, target) in links:
-            raise ValueError(f"Duplicate relation: {source} → {target}")
-        link = {"source": source, "target": target, "kind": KINDS[kind], "label": kind, "note": note}
-        links[source, target] = link
-        adjacency[source].append(link)
-        adjacency[target].append(link)
-    isolated = set(topics) - set(adjacency)
-    if isolated:
-        raise ValueError(f"Topics with no connections: {sorted(isolated)}")
-    return groups, topics, links, adjacency
+        nodes[node] = {"id": node, "kind": kind, "title": title, "formula": formula,
+                       "proof": proof, "scope": scope, "href": href, "zone": zone, "parents": parents}
+        zones[zone]["nodes"].append(node)
+
+    for node in nodes.values():
+        for parent in node["parents"]:
+            if parent not in nodes:
+                raise ValueError(f'{node["id"]} references unknown basis: {parent}')
+            edge = {"from": parent, "to": node["id"], "kind": "basis",
+                    "label": BASIS_LABELS.get(node["kind"], "推导依据"), "note": ""}
+            edges[parent, node["id"]] = edge
+    # A formula can only be traced back to the basis, never itself.
+    list(TopologicalSorter({node_id: node["parents"] for node_id, node in nodes.items()}).static_order())
+
+    for number, fields in rows("physics-relations.txt"):
+        if len(fields) != 4:
+            raise ValueError(f"physics-relations.txt:{number}: expected four relation fields")
+        source, target, kind, note = fields
+        if source not in nodes or target not in nodes or source == target or not note:
+            raise ValueError(f"Invalid connection: {source} → {target}")
+        pair = source, target
+        if kind == "basis" and pair in edges and edges[pair]["kind"] == "basis" and not edges[pair]["note"]:
+            edges[pair]["note"] = note
+        elif kind in EDGE_LABELS and pair not in edges:
+            edges[pair] = {"from": source, "to": target, "kind": kind, "label": EDGE_LABELS[kind], "note": note}
+        else:
+            raise ValueError(f"Duplicate connection or missing corresponding basis: {source} → {target}")
+    if not set(STARTS) <= nodes.keys() or any(not zone["nodes"] for zone in zones.values()):
+        raise ValueError("Missing starter concept or empty zone")
+    return zones, nodes, list(edges.values())
 
 
-def topic_link(topic, attributes=""):
-    return f'<a href="#topic-{topic["id"]}"{attributes}>{escape(topic["title"])}</a>'
+def concept_link(node):
+    return f'<a href="#concept-{node["id"]}">{escape(node["title"])}</a>'
 
 
-def relation(link, topics, node):
-    outgoing = link["source"] == node
-    peer = topics[link["target"] if outgoing else link["source"]]
-    arrow = '→' if outgoing else '←'
-    return (
-        '<li><div class="map-relation-title">'
-        f'<span class="map-kind {link["kind"]}">{link["label"]}</span> '
-        f'<span aria-hidden="true">{arrow}</span><span class="map-sr">{"指向" if outgoing else "来自"}</span> '
-        f'{topic_link(peer)}</div><p>{escape(link["note"])}</p></li>'
-    )
-
-
-def topic_card(topic, topics, adjacent):
-    node, title = topic["id"], escape(topic["title"])
-    href = escape(topic["href"], quote=True)
-    read = f'<a class="map-read" href="{href}">关联阅读 ↗</a>' if href else '<span class="map-scope">导图概览</span>'
-    return f'''<article class="map-topic" id="topic-{node}" data-topic="{node}">
-  <h3>{title}</h3>
-  <p class="map-terms">{escape(topic["terms"])}</p>
-  <div class="map-topic-links">{read}<button type="button" class="map-link map-js" data-select="{node}">查看关系图<span class="map-sr">：{title}</span></button></div>
-  <details><summary>关系列表 · {len(adjacent)}</summary><ul class="map-inline-relations">{''.join(relation(link, topics, node) for link in adjacent)}</ul></details>
-</article>'''
-
-
-def render_paths(topics, links):
-    cards = []
-    for title, route in PATHS:
-        steps = []
-        for i, name in enumerate(route):
-            if i:
-                link = links[route[i - 1], name]
-                steps.append(f'<span class="map-path-edge {link["kind"]}">{link["label"]}<b aria-hidden="true">→</b></span>')
-            steps.append(topic_link(topics[name], ' class="map-path-node"'))
-        cards.append(f'<article class="map-path"><h3>{title}</h3><div class="map-path-steps">{"".join(steps)}</div></article>')
-    return '\n'.join(cards)
+def render_index(zones, nodes, edges):
+    neighbors = defaultdict(list)
+    for edge in edges:
+        neighbors[edge["from"]].append((edge["to"], "→", edge))
+        neighbors[edge["to"]].append((edge["from"], "←", edge))
+    sections = []
+    for zone in zones.values():
+        articles = []
+        for node_id in zone["nodes"]:
+            node = nodes[node_id]
+            refs = ''.join(
+                f'<li>{direction} {edge["label"]} · {concept_link(nodes[other])}'
+                f'{("。"+escape(edge["note"])) if edge["note"] else ""}</li>'
+                for other, direction, edge in neighbors[node_id]
+            )
+            reading = f'<a href="{escape(node["href"], quote=True)}">课程阅读 ↗</a>' if node["href"] else ""
+            articles.append(f'''<article id="concept-{node_id}" class="concept-record">
+  <h4>{escape(node["title"])} <small>{KINDS[node["kind"]]}</small></h4>
+  <p class="map-formula">{escape(node["formula"])}</p>
+  <p>{escape(node["proof"])}</p>
+  <p class="hint">条件：{escape(node["scope"])}</p>
+  <details><summary>相连的概念</summary><ul>{refs}</ul></details>{reading}
+</article>''')
+        sections.append(f'''<details id="index-{zone["id"]}">
+  <summary>{escape(zone["title"])}（{len(articles)}）</summary>
+  <div class="concept-records">{chr(10).join(articles)}</div>
+</details>''')
+    return '\n'.join(sections)
 
 
 def render():
-    groups, topics, links, adjacent = read_catalog()
-    sections = []
-    for group in groups.values():
-        nodes = group["nodes"]
-        cards = '\n'.join(topic_card(topics[node], topics, adjacent[node]) for node in nodes)
-        sections.append(f'''<section class="map-group {group["color"]}" id="group-{group["id"]}" data-group="{group["id"]}" aria-labelledby="heading-{group["id"]}">
-  <div class="map-group-heading"><h2 id="heading-{group["id"]}">{escape(group["title"])}</h2><span>{len(nodes)} 个主题</span></div>
-  <p>{escape(group["summary"])}</p>
-  <div class="map-topics">\n{cards}\n</div>
-</section>''')
-    group_links = '\n'.join(f'<a class="{g["color"]}" href="#group-{g["id"]}">{escape(g["title"])}</a>' for g in groups.values())
-    options = '\n'.join(f'<option value="{g["id"]}">{escape(g["title"])}</option>' for g in groups.values())
-    catalog = json.dumps({"topics": topics, "links": list(links.values())}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    zones, nodes, edges = read_catalog()
+    catalog = json.dumps({"zones": zones, "nodes": nodes, "edges": edges, "kinds": KINDS},
+                         ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    starts = ''.join(f'<button type="button" class="map-chip" data-select="{key}">{escape(nodes[key]["title"])}</button>'
+                     for key in STARTS)
     return f'''<!doctype html>
-<!-- Generated by tools/build_physics_map.py. Edit the catalog in data/ and regenerate. -->
+<!-- Generated by tools/build_physics_map.py. Edit the concept and relation files in data/. -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="物理学综合思维导图，按学科分块浏览主题与先修、方法和应用联系。">
+  <meta name="description" content="可缩放的物理学概念图，从公式、定义和公设追溯物理推导。">
   <title>物理学综合思维导图 · 一生的物理</title>
   <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/physics-map.css">
-  <script src="assets/physics-map.js" defer></script>
+  <script src="assets/physics-map.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap"><a class="brand" href="./"><b>E</b><span>一生的物理<small>OBSERVE · THINK · RETURN</small></span></a>
 <nav class="nav" aria-label="主导航"><a href="./">首页</a><a href="learn.html">开始学习</a><a href="physics-map.html" aria-current="page">物理导图</a><a href="resources.html">知识与子站</a><a href="journal.html">我的问题簿</a></nav></div></header>
-<main class="map-main" id="main">
-  <section class="map-hero"><div class="wrap">
-    <div class="map-hero-copy"><h1>物理学综合思维导图</h1><p>从数学和实验方法出发，沿矩形分区走向力学、量子、引力和交叉应用。点击一个主题，查看它用到了什么，又能解释什么。</p><div class="actions"><a class="button" href="#map-index">浏览学科分区</a><a class="button secondary" href="#map-paths">看几条学习路径</a></div></div>
-    <dl class="map-stats"><div><dt>学科分区</dt><dd>{len(groups)}</dd></div><div><dt>主题节点</dt><dd>{len(topics)}</dd></div><div><dt>具体联系</dt><dd>{len(links)}</dd></div></dl>
+<main id="main">
+  <section class="map-hero"><div class="map-wrap">
+    <div><h1>物理学综合思维导图</h1><p>从波长、角动量、波函数或能带出发，沿箭头追溯每个公式的定义、定律与推导条件。</p></div>
+    <dl class="map-stats"><div><dt>分区</dt><dd>{len(zones)}</dd></div><div><dt>知识点</dt><dd>{len(nodes)}</dd></div><div><dt>连接</dt><dd>{len(edges)}</dd></div></dl>
   </div></section>
-  <div class="wrap">
-    <section class="map-section" id="map-paths" aria-labelledby="paths-title"><h2 id="paths-title">沿一条线先走一遍</h2>
-      <ul class="map-legend" aria-label="关系图例"><li><span class="map-kind prerequisite">先修</span> 建议先掌握的概念</li><li><span class="map-kind method">共用方法</span> 两个主题共用的工具或结构</li><li><span class="map-kind application">应用</span> 概念用到的另一个问题</li></ul>
-      <div class="map-paths">{render_paths(topics, links)}</div>
-      <p class="hint">箭头表示本图选定的联系方向，可沿箭头或逆向查找。学习路径列出关键连接，完整先修请查对应课程。</p>
+  <div class="map-wrap">
+    <section class="map-app" id="map-app" aria-label="物理概念画布" hidden>
+      <div class="map-toolbar">
+        <div class="map-search">
+          <label for="map-query">查找知识点</label>
+          <input id="map-query" type="search" placeholder="波长、L=r×p、薛定谔…" autocomplete="off" aria-controls="map-results">
+          <div class="map-results" id="map-results" hidden></div>
+        </div>
+        <div class="map-view-control"><span>画布视图</span>
+          <div class="map-modes" role="group" aria-label="画布视图"><button type="button" data-mode="all">全图</button><button type="button" data-mode="direct">直接相连</button><button type="button" data-mode="trace">追溯依据</button></div>
+        </div>
+        <div class="map-zone-control"><label for="map-zone">定位分区</label><select id="map-zone"><option value="">选择分区</option>{''.join(f'<option value="{zone["id"]}">{escape(zone["title"])}</option>' for zone in zones.values())}</select></div>
+      </div>
+      <div class="map-starters" aria-label="从这些概念开始">{starts}</div>
+      <div class="map-workspace">
+        <section class="map-board" aria-labelledby="map-board-title">
+          <div class="map-board-head"><h2 id="map-board-title">概念画布</h2><p id="map-graph-status" role="status"></p><button type="button" id="map-open-formula" class="map-text-button">查看公式 ↓</button></div>
+          <p class="map-sr" id="map-gestures">拖动画布移动。用加减按钮缩放。画布获焦时可用方向键移动、加减键缩放、0 键适配视图。选中概念可在说明区域浏览连接。</p>
+          <div class="map-viewport" id="map-viewport" role="region" aria-label="可拖动和缩放的矩形概念图" aria-describedby="map-gestures" tabindex="0">
+            <canvas id="map-edges" aria-hidden="true"></canvas><div id="map-world"></div>
+          </div>
+          <div class="map-board-foot">
+            <div class="map-legend" aria-label="连线图例"><span class="basis">直接依据</span><span class="application">应用</span><span class="analogy">类比</span></div>
+            <div class="map-zoom" role="group" aria-label="画布缩放"><button type="button" id="map-out" aria-label="缩小">−</button><output id="map-scale">100%</output><button type="button" id="map-in" aria-label="放大">+</button><button type="button" id="map-fit">适配</button></div>
+          </div>
+        </section>
+        <aside class="map-inspector" aria-labelledby="map-selected-title">
+          <div class="map-inspector-body" id="map-inspector"></div>
+        </aside>
+      </div>
+      <p class="map-hint">拖动画布，点矩形查看公式。「追溯依据」逐级展开公式用到的定义和结论，箭头由依据指向结果。物理定律或公设是独立前提，其入线说明表述用了哪些量。</p>
     </section>
-    <section class="map-section map-inspector map-js" id="map-inspector" aria-labelledby="map-selected-title">
-      <div class="map-inspector-head"><div><p class="eyebrow">主题关系</p><h2 id="map-selected-title" tabindex="-1">量子力学</h2></div><div><label for="map-relation-filter">关系类型</label><select id="map-relation-filter"><option value="all">全部关系</option><option value="prerequisite">先修</option><option value="method">共用方法</option><option value="application">应用</option></select></div></div>
-      <p class="hint">点关系中的矩形，可切换到相连的主题。箭头与标签说明关系的方向和类型。</p>
-      <div class="map-network" id="map-network"></div><p class="map-sr" id="map-relation-status" role="status"></p>
+    <section class="map-index" id="map-index" aria-labelledby="map-index-title">
+      <h2 id="map-index-title">文字索引</h2>
+      <p>按分区展开每个概念的公式、依据和适用条件。地图覆盖主干知识与代表性例子。</p>
+      {render_index(zones, nodes, edges)}
     </section>
-    <section class="map-section" id="map-index" aria-labelledby="map-index-title"><h2 id="map-index-title">学科分区与知识点</h2>
-      <p class="muted">导图收录站内专题与常见交叉方向。带「关联阅读」的矩形可打开对应材料。标有「导图概览」的主题提供概念索引与上下游联系。范围以主干知识与代表性方向为主，便于逐层展开。</p>
-      <nav class="map-group-nav" aria-label="跳到学科分区">{group_links}</nav>
-      <div class="map-controls map-js"><div><label for="map-query">查找主题或知识点</label><input id="map-query" type="search" placeholder="例如：傅里叶、能带、Maxwell、输运"></div><div><label for="map-group-filter">学科分区</label><select id="map-group-filter"><option value="all">全部分区</option>{options}</select></div><button type="button" class="secondary" id="map-clear">清除筛选</button></div>
-      <p id="map-count" class="hint map-js" role="status">显示 {len(topics)} 个主题</p><p id="map-empty" class="notice" hidden>没有匹配的知识点。试试更短的关键词，或清除分区筛选。</p>
-    </section>
-    <div class="map-groups">{chr(10).join(sections)}</div>
   </div>
 </main>
-<footer><div class="wrap"><p>物理学综合思维导图</p><a href="https://github.com/illudew/illudew.github.io/issues">补充知识点或修正联系 ↗</a></div></footer>
+<footer><div class="wrap"><p>公式使用节点中标明的符号约定与条件。</p><a href="https://github.com/illudew/illudew.github.io/issues">补充或修正概念 ↗</a></div></footer>
 <script type="application/json" id="map-data">{catalog}</script>
 </body></html>
 '''
@@ -165,7 +199,7 @@ def render():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="verify the published HTML matches the catalog")
+    parser.add_argument("--check", action="store_true", help="verify that the current HTML matches the catalog")
     args = parser.parse_args()
     output = ROOT / "physics-map.html"
     html = render()

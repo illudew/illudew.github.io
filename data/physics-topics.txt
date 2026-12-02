@@ -1,94 +1,334 @@
-# 分区: @标识|标题|颜色|简介
-# 节点: 标识|标题|概念与关键词|阅读链接（= 指向同名 Equimophysics 专题）
-@foundations|数学与建模|jade|把现象写成可计算的关系，检查近似何时成立。
-elementary-math|初等数学|比例、指数与对数、三角函数、复数、单位换算|=
-calculus|微积分|极限、导数、积分、级数、多元微积分|=
-advanced-math|高等数学与近似|Taylor 展开、渐近估计、常微分方程；与微积分有先修重叠|=
-linear-algebra|线性代数|向量空间、内积、矩阵、谱分解、特征值|=
-vector-analysis|矢量与张量分析|梯度、散度、旋度、积分定理、坐标变换、度量|=
-probability-statistics|概率与数理统计|随机变量、分布、期望、估计、置信区间、相关性|=
-mathematical-methods|数学物理方法|Fourier、Laplace 变换、偏微分方程、边值问题、Green 函数|=
-special-functions|特殊函数|Bessel 函数、Legendre 多项式、球谐函数、正交展开|=
-group-theory|群论与对称性|旋转、群表示、Lie 群、选择定则|=
-scaling|量纲、尺度与模型|量纲分析、无量纲数、数量级、有效模型、极限|/neo/#dimensions
-@tools|实验、测量与计算|teal|从数据和可复现计算回到对模型的检验。
-basic-physics-lab|基础物理实验|校准、重复测量、控制变量、实验记录、数据作图|=
-modern-physics-lab|近代物理实验|光电效应、电子衍射、光谱、核辐射测量|=
-measurement|测量与不确定度|随机误差、系统偏差、误差传播、残差、可辨识性|/ultra/methods/uncertainty.html
-signals|信号与数据处理|采样、混叠、离散 Fourier 变换、频谱、滤波、噪声、信噪比|/neo/methods.html#fourier
-computational-physics|计算物理|差分与离散化、误差与收敛、Monte Carlo、分子动力学|=
-research|复现与科研方法|研究设计、证据矩阵、数据管理、基准验证、结果报告|/ultra/workflow.html
-@mechanics|经典力学与连续介质|blue|从质点、刚体到固体和流体的共同动力学。
-newtonian-mechanics|牛顿力学|运动学、受力、动量、功与能、角动量、刚体、万有引力|=
-theoretical-mechanics|理论力学|广义坐标、约束、作用量、Lagrange 与 Hamilton 方程、相空间|=
-oscillations|振动与非线性动力学|单摆、简谐振子、阻尼、共振、耦合模、稳定性、混沌|learn.html
-solid-mechanics|固体力学|应力、应变、弹性、塑性、断裂与失稳|=
-fluid-mechanics|流体力学|连续性、Bernoulli、Navier–Stokes、边界层、湍流|=
-cfd|计算流体力学|网格、有限体积、通量、CFL 条件、湍流模型、验证|=
-acoustics|机械波与声学|波动方程、声速、驻波、声阻抗、Doppler 效应、声场|=
-@thermal|热学与统计物理|amber|宏观定律、微观统计以及远离平衡的输运。
-thermal-physics|热学与热力学|状态方程、热力学定律、熵、热机、自由能、相平衡|=
-statistical-mechanics|统计物理|微观状态、系综、配分函数、Boltzmann、Bose 与 Fermi 统计|=
-phase-transitions|相变与临界现象|序参量、涨落、关联长度、临界指数、Ising 模型、有限尺寸|/promax/topics/ising-scaling.html
-transport|输运与非平衡|扩散、热传导、黏性、响应函数、涨落耗散、Boltzmann 方程|/neo/methods.html#pde
-low-temperature-physics|低温物理|制冷、低温测量、量子简并、超流、Bose–Einstein 凝聚|=
-@fields|电磁、波动与光学|blue|由电荷和场出发，走向传播、成像与光和物质相互作用。
-electromagnetism|电磁学|静电、边界条件、电介质、磁场、电磁感应、Maxwell 方程|=
-electrodynamics|电动力学|规范势、传播与辐射、Poynting 矢量、延迟势、协变形式|=
-optics|光学|几何光学、干涉、衍射、偏振、相干、Fourier 光学|=
-engineering-optics|工程光学|成像质量、分辨率、光学测量、散射与像差|=
-optical-design|光学系统设计|光线追迹、孔径、视场、像差平衡、公差|=
-laser-principles|激光原理|受激辐射、粒子数反转、谐振腔、模式与线宽|=
-nonlinear-optics|非线性光学|非线性极化、倍频、相位匹配、Kerr 效应与非线性传播|=
-radiation-processes|辐射过程与光谱|热辐射、谱线、散射、辐射转移、吸收与发射|=
-@quantum|量子基础、原子与量子信息|violet|量子态怎样演化、怎样被测量、怎样编码信息。
-quantum-mechanics|量子力学|态与算符、Schrödinger 方程、测量、角动量、自旋、近似方法|=
-atomic-physics|原子物理|氢原子、能级与精细结构、原子跃迁、多电子原子|=
-molecular-physics|分子物理与物理化学|分子轨道、Born–Oppenheimer 近似、转动和振动谱、分子反应|
-quantum-optics|量子光学|光场量子化、相干态、光子统计、原子光耦合、离子阱|/promax/topics/trapped-ion.html
-quantum-information|量子信息|量子比特、纠缠、密度矩阵、量子信道、量子通信|=
-quantum-computing|量子计算|量子门、量子线路、算法、误差模型与量子纠错|=
-@matter|凝聚态与材料|rose|从晶体和集体行为，到材料制备、测试及低维物态。
-solid-state-physics|固体物理|晶格、倒易空间、衍射、声子、能带、电子与磁性|=
-materials-physics|材料物理|缺陷、扩散、相结构、畴、力热电磁响应|=
-soft-matter|软物质|胶体、聚合物、液晶、界面、布朗运动、流变|
-superconductivity|超导物理|零电阻、Meissner 效应、Cooper 对、BCS、Josephson 效应|=
-topological-matter|拓扑物态|Berry 相位、拓扑不变量、体边对应、SSH 模型、量子 Hall 效应|=
-nanophysics|纳米物理|量子限域、表面效应、低维输运、纳米结构|=
-2d-materials|二维材料|石墨烯、过渡金属硫族化物、范德华异质结、低维激子|=
-materials-preparation|材料制备|晶体生长、沉积、烧结、薄膜、工艺与结构关系|=
-materials-characterization|材料表征|X 射线衍射、电子显微、光谱、扫描探针、数据反演|=
-luminescence|发光物理|辐射与非辐射跃迁、荧光、磷光、激子、发光效率|=
-@electronics|半导体与电子技术|rose|用能带、输运和电路解释器件的工作与限制。
-semiconductor-physics|半导体物理|能带、掺杂、载流子、漂移扩散、复合、PN 结|=
-semiconductor-materials|半导体材料|硅、化合物半导体、禁带、迁移率、异质结|=
-semiconductor-devices|半导体器件|二极管、晶体管、MOSFET、LED、光探测|=
-semiconductor-process|半导体工艺|氧化、光刻、刻蚀、掺杂、薄膜与互连|=
-circuits|电路|Kirchhoff 定律、RLC、网络等效、频率响应与功率|=
-analog-electronics|模拟电子技术|放大器、反馈、稳定性、滤波与噪声|=
-digital-electronics|数字电子技术|布尔代数、逻辑门、组合逻辑、触发器、时序|=
-integrated-circuits|集成电路|CMOS、逻辑设计、功耗、时延、版图与验证|=
-@nuclear|原子核、粒子与等离子体|violet|从核尺度实验到高能散射、集体电磁过程和聚变研究。
-nuclear-physics|原子核物理|核结构、结合能、放射性衰变、核反应、核探测|=
-particle-physics|粒子物理|基本粒子、相互作用、标准模型、散射、加速器与探测器|=
-plasma-physics|等离子体物理|Debye 屏蔽、回旋运动、集体模、磁流体和动理学|=
-fusion-physics|核聚变物理|能量约束、磁约束与惯性约束概览、聚变等离子体诊断|=
-@spacetime|引力、天体与宇宙|blue|连接时空理论、天文观测与宇宙演化。
-relativity|相对论|Lorentz 变换、四矢量、等效原理、曲率、Einstein 方程|=
-astrophysics|天体物理|恒星结构与演化、致密天体、星系、光谱、多信使观测|=
-black-hole-physics|黑洞物理|事件视界、Schwarzschild 与 Kerr 时空、吸积、黑洞热力学|=
-cosmology|宇宙学|宇宙膨胀、Friedmann 方程、宇宙微波背景、结构形成、暗物质与暗能量|=
-gravitational-waves|引力波与多信使天文学|时空扰动、致密双星、干涉测量、波形参数估计|
-@theory|场论与前沿理论|violet|由场、对称性和尺度连接相互作用与前沿模型。
-quantum-field-theory|量子场论|场量子化、传播子、散射振幅、重整化、有效场论|=
-gauge-theory|规范场论|局域对称性、协变导数、规范场、Yang–Mills、规范固定|=
-conformal-field-theory|共形场论|尺度与共形对称、算符乘积展开、二维模型与临界行为|=
-tqft|拓扑量子场论|拓扑不变量、Chern–Simons 理论、边界、任意子|=
-string-theory|弦理论|弦振动、世界面、对偶性、D 膜与额外维度|=
-quantum-gravity|量子引力|半经典引力、黑洞信息、时空量子化、多种候选理论|=
-@interdisciplinary|生命、地球与交叉应用|jade|把物理模型用于跨尺度的自然系统和测量问题。
-biophysics|生物物理|膜与扩散、分子马达、单分子测量、力学与随机过程|=
-medical-physics|医学物理|成像物理、超声、MRI、辐射剂量与测量概念|
-geophysics|地球物理|地震波、重力、地磁、地热与反演|
-atmosphere-ocean|大气、海洋与气候物理|旋转流体、环流、辐射收支、对流、波与输运|
-complex-systems|复杂系统|非线性、网络、随机过程、集体动力学与涌现|
+# 矩形区: @id|分区名|色系
+# 概念: id|类型|名称|公式|推导或定义|适用条件|直接依据（逗号分隔）|关联阅读
+# 类型: axiom 数学公理 · law 物理定律/公设 · def 定义 · theorem 数学定理 · model 模型假设 · derived 推导结果 · evidence 观测/测量
+@math|数学公理与运算|jade
+real-completeness|axiom|实数完备性|非空有上界集合有上确界|把完备性作为实数系统的公理。它给极限、连续性和分析中收敛论证提供结构。|这里使用通常的实数，而非仅用有理数。||/Equimophysics/calculus.html
+vector-axioms|axiom|向量空间公理|a(u+v)=au+av|规定向量加法与标量乘法的结合、分配及零元等性质。线性叠加和基底表示建立在这些规则上。|标量域须指定，如实数或复数。||/Equimophysics/linear-algebra.html
+group-axioms|axiom|群公理|a(bc)=(ab)c；ea=ae=a；aa⁻¹=a⁻¹a=e|二元运算在集合内封闭，并满足结合律、单位元和逆元条件。旋转与晶格平移可以通过这些运算组织。|群运算可不交换。||/Equimophysics/group-theory.html
+distributive-law|axiom|标量的分配律|a(b+c)=ab+ac|这是实数域或复数域的代数公理之一。按这一规则展开乘积、合并系数和因式分解。|用于通常实数和复数运算。||/Equimophysics/elementary-math.html
+inner-product|def|内积与范数|‖v‖²=⟨v,v⟩|在向量空间加入满足正定、线性及共轭对称的配对。由内积定义长度、角度和正交。|复空间采用第一变量共轭线性、第二变量线性。|vector-axioms|/Equimophysics/linear-algebra.html
+orientation|def|右手定向与叉积|a×b=‖a‖‖b‖sinθ n̂|在三维欧氏空间中选定取向。叉积方向垂直于两向量，取向由右手规则确定。|此形式属于三维欧氏向量。|inner-product|/Equimophysics/vector-analysis.html
+angles|def|弧度与三角函数|θ=s/r；sin²θ+cos²θ=1|弧长与半径之比定义弧度。单位圆坐标给出余弦与正弦，勾股关系给出平方和。|三角函数的微分与小角近似采用弧度。|inner-product|/Equimophysics/elementary-math.html
+complex-number|def|复数与共轭|i²=−1；z*=a−ib|由实数对和复数乘法定义复数。共轭相乘得到 z*z=a²+b²。|物理量取实值时，复表示通常是计算工具。|real-completeness|/Equimophysics/elementary-math.html
+limit|def|极限|limₓ→ₐ f(x)=L|若 x 足够接近 a 时 f(x) 可任意接近 L，就称 L 为极限。|函数值、点态极限与一致收敛需区分。|real-completeness|/Equimophysics/calculus.html
+derivative|def|导数与变化率|f′(x)=limₕ→₀ [f(x+h)−f(x)]/h|差商给出平均变化率。令间隔趋零，得到局部变化率。|极限存在才可求导。|limit|/Equimophysics/calculus.html
+product-rule|theorem|乘积求导|(uv)′=u′v+uv′|把增量乘积拆成两个一阶变化项，再令间隔趋零。向量点积与叉积也可用其双线性推广。|两个函数在所求点可微。|derivative,vector-axioms|/Equimophysics/calculus.html
+chain-rule|theorem|链式法则|dF(x(t))/dt=F′(x)·dx/dt|先把内层变量作一阶展开，再代入外层的一阶展开并取极限。|局部可微。|derivative|/Equimophysics/calculus.html
+integral|def|定积分|∫ₐᵇ f(x)dx=lim Σ f(xᵢ*)Δxᵢ|将区间分割，取小段贡献的和。最大分段宽度趋零时收敛得到积分。|连续函数在闭区间黎曼可积。|limit|/Equimophysics/calculus.html
+fundamental-calculus|theorem|微积分基本定理|∫ₐᵇ F′(x)dx=F(b)−F(a)|累积函数在局部的差商趋近被积函数。再以原函数的变化计算总积累。|这里用连续被积函数版本。|integral,derivative|/Equimophysics/calculus.html
+integration-by-parts|theorem|分部积分|∫ₐᵇ u v′ dx=[uv]ₐᵇ−∫ₐᵇ u′v dx|把乘积导数 (uv)′=u′v+uv′ 在区间上积分。由基本定理写出端点差，再移项。|u、v 连续可微。无界区间还需检查极限和收敛。|product-rule,fundamental-calculus|/Equimophysics/calculus.html
+taylor|theorem|Taylor 展开|f(x+h)=f(x)+f′(x)h+O(h²)|以函数值和导数匹配局部多项式，余项控制近似误差。sinθ=θ−θ³/6+…据此得到小角近似。|误差阶需足够光滑，使用时核对 h 的量级。|derivative,angles|/neo/#derivative
+euler|theorem|Euler 公式|eⁱᶿ=cosθ+i sinθ|展开指数的幂级数。偶数次幂合并为 cos，奇数次幂合并为 i sin。|θ 采用弧度。|complex-number,angles,taylor|/neo/methods.html#fourier
+trig-addition|theorem|相位和差与积化和差|cos A+cos B=2cos[(A+B)/2]cos[(A−B)/2]|提取 eⁱᴬ+eⁱᴮ 的共同因子 exp[i(A+B)/2]。括号内两个共轭指数相加得到余弦，再取实部。|角度用弧度。包络分解常用于频率接近的波。|euler,distributive-law|/Equimophysics/elementary-math.html
+small-angle|theorem|近轴小角近似|sinθ≈θ；tanθ≈θ；1−cosθ≈θ²/2|分别在 θ=0 展开。sin 与 tan 的首项为 θ，cos 在常量 1 之后的首个非零项为 −θ²/2。|以弧度计，‖θ‖≪1。近似误差随角度增大。|taylor,angles|/Equimophysics/optics.html
+finite-geometric-series|theorem|有限等比和|Σⱼ₌₀ᴺ⁻¹ qʲ=(1−qᴺ)/(1−q)|令 S=1+q+…+q^(N−1)。用 S−qS 消去所有中间幂次，得到 1−qᴺ。|q≠1。q=1 时和为 N。复数 q 也适用。|distributive-law|/Equimophysics/elementary-math.html
+cauchy-schwarz|theorem|Cauchy–Schwarz 不等式|‖⟨a,b⟩‖²≤⟨a,a⟩⟨b,b⟩|将 b 分为沿 a 的投影与正交余量。余量范数平方非负，移项即得不等式。|两向量属于同一内积空间，线性相关时取等号。|inner-product|/Equimophysics/linear-algebra.html
+partial-derivative|def|偏导数|∂f/∂xⱼ：固定其余坐标|将其他坐标暂时当常量，对指定坐标应用差商极限。|偏导存在不必然意味着函数全可微。|derivative|/Equimophysics/calculus.html
+total-differential|theorem|全微分与线性近似|df=Σⱼ(∂f/∂xⱼ)dxⱼ|在邻域内连续偏导保证可微。将各坐标逐个改变，用一阶增量相加，剩余项相对步长趋零。|偏导存在本身不足以保证可微。|partial-derivative,derivative,limit|/Equimophysics/advanced-math.html
+gradient|def|梯度与方向导数|∇f=(∂ₓf,∂ᵧf,∂𝓏f)；Dₙf=n·∇f|将 f(r+sn) 对 s 在零点求导，用链式法则得到方向 n 上的变化率。梯度是能给出这些方向导数的矢量。|此分量式用直角单位基底，n 为单位矢量。|partial-derivative,inner-product,chain-rule|/Equimophysics/vector-analysis.html
+divergence|def|散度与局部净通量|∇·A=∂ₓAₓ+∂ᵧAᵧ+∂𝓏A𝓏|小长方体每对相反面的外流量之差除以体积，逐面求和再缩小体积，得到局部净流出率。|此分量式用直角坐标中的可微场。|partial-derivative,inner-product,limit|/Equimophysics/vector-analysis.html
+curl|def|旋度与局部环量|[∇×A]𝓏=∂ₓAᵧ−∂ᵧAₓ|取垂直于 z 轴的小矩形，沿右手定向边界的环量除以面积。面积趋零时得到旋度的 z 分量，其余分量循环类推。|此分量式用直角坐标中的可微场。|partial-derivative,orientation,limit|/Equimophysics/vector-analysis.html
+laplacian|def|Laplace 算子|∇²f=∇·(∇f)=∂ₓ²f+∂ᵧ²f+∂𝓏²f|对梯度求散度。其值为各直角坐标方向的二阶偏导数之和。|此分量式用直角坐标。曲线坐标要把度量纳入。|gradient,divergence|/Equimophysics/vector-analysis.html
+curl-identity|theorem|旋度的旋度恒等式|∇×(∇×A)=∇(∇·A)−∇²A|将两次旋度按分量展开并交换混合偏导。例如 x 分量为 ∂ₓ(∂ᵧAᵧ+∂𝓏A𝓏)−∂ᵧ²Aₓ−∂𝓏²Aₓ。|在直角坐标中取二阶连续可微场，∇²A 按分量作用。|curl,divergence,laplacian|/Equimophysics/vector-analysis.html
+divergence-theorem|theorem|Gauss 散度定理|∮∂V A·dS=∫ᵥ ∇·A dV|把区域分成小体元。相邻体元公用边界上的通量相消，剩下外表面通量。|使用足够光滑的场和分段光滑、定向的边界。|divergence,integral|/Equimophysics/vector-analysis.html
+stokes-theorem|theorem|Stokes 定理|∮∂S A·dl=∫ₛ (∇×A)·dS|把曲面分成小块，公共边上的环量相消。局部环量密度给出旋度法向分量。|边界方向与面法向按右手规则一致。|curl,integral|/Equimophysics/vector-analysis.html
+orthogonal-projection|theorem|正交投影|cₙ=⟨uₙ,f⟩/⟨uₙ,uₙ⟩|将展开式与 uₙ 作内积，不同模式间的项因正交而消失，只保留第 n 项。|指定内积与正交族。展开任意 f 还需要完备性。|inner-product,vector-axioms|/Equimophysics/linear-algebra.html
+eigenvalue|def|本征值与本征向量|Av=λv，v≠0|线性变换后方向保持于同一直线，比例系数称为本征值。有限维矩阵可由 det(A−λI)=0 求得候选 λ。|无穷维中还需算符定义域与边界条件。|vector-axioms|/Equimophysics/linear-algebra.html
+spectral-theorem|theorem|Hermitian 谱定理|A=A† ⇒ A=UΛU†|内积恒等式给出实本征值，异本征值相应向量正交。在有限维可选一组正交归一基完成对角化。|本图的谱定理取有限维版本。|eigenvalue,inner-product,complex-number|/Equimophysics/linear-algebra.html
+fourier-series|theorem|Fourier 级数|f(x)=Σ cₙeⁱ²πⁿˣ⁄ᴸ|用周期指数作为正交基。系数是一个周期内对 eⁱ²πⁿˣ⁄ᴸ 的投影，因相位相消可逐项提取。|平方可积周期函数在均方意义下展开。点态收敛须加条件。|euler,orthogonal-projection,integral|/neo/methods.html#fourier
+fourier-transform|def|Fourier 变换|F(k)=∫ f(x)e⁻ⁱᵏˣ dx|把函数与连续空间频率的指数波配对。可理解为周期趋无穷时离散频率间距趋零。|此处 k 为角波数。逆变换的 2π 归一化需对应。|fourier-series,integral|/neo/methods.html#fourier
+variation|theorem|驻值与 Euler–Lagrange 方程|d/dt(∂L/∂q̇)−∂L/∂q=0|对 ∫Ldt 作一阶变分。分部积分把 δq̇ 转为 δq，固定端点使边界项消失，任意 δq 的系数须为零。|泛函可变分，端点固定，驻值可为极小、极大或鞍点。|integration-by-parts,partial-derivative|/Equimophysics/theoretical-mechanics.html
+pde-boundary|model|微分方程与边初值|方程 + 定义域 + 初值/边界|方程给出局部关系，边界和初值用来选择允许解。在线性可分离问题中，边界决定空间本征模式。|条件要与方程类型相容。存在、唯一、稳定要单独论证。|partial-derivative,eigenvalue|/neo/methods.html#pde
+symmetry-group|def|变换的对称群|T₁∘T₂∈G；T⁻¹∈G|将保持系统结构的可逆变换放在一起，按复合做运算。恒等变换与逆变换都保持结构，结合律来自函数复合。|物理对称需指明保持的量、方程或作用量。|group-axioms|/neo/methods.html#groups
+rotation-representation|def|旋转群表示|D(g₁g₂)=D(g₁)D(g₂)|用线性算符表示变换，把先旋转再旋转对应为矩阵乘积。根据不变子空间可把表示分解为不可约部分。|指定群和作用空间。量子态可涉及旋转群的双覆盖。|symmetry-group,vector-axioms,eigenvalue|/Equimophysics/group-theory.html
+tensor|def|张量与坐标变换|v′ⁱ=(∂x′ⁱ/∂xʲ)vʲ|分量随坐标基底变化，几何对象与标量收缩保持一致。每个指标按对应变换规则变换。|使用光滑可逆的坐标变换。|vector-axioms,chain-rule,partial-derivative|/neo/methods.html#tensor
+probability-axioms|axiom|Kolmogorov 概率公理|P(A)≥0；P(Ω)=1；可列可加|概率赋予事件，互斥事件的并的概率等于各概率之和。条件概率、误差模型和统计系综以此为基础。|指定样本空间、事件与概率测度。||/Equimophysics/probability-statistics.html
+expectation|def|期望、方差与协方差|E[X]=Σpᵢxᵢ；Var X=E[(X−E[X])²]|用概率加权计算平均值。二阶中心矩描述离散程度，两个变量的交叉中心矩描述共同变化。|相应的矩须存在。连续情形用积分。|probability-axioms,integral|/Equimophysics/probability-statistics.html
+exponential-logarithm|theorem|指数增长与对数|y′=ay ⇒ y=y₀eᵃᵗ；ln eˣ=x|对非零解分离变量，积分 dy/y=a dt，再取自然指数。零初值给零解。|a 取常数。指数的自变量无量纲。|derivative,fundamental-calculus|/Equimophysics/elementary-math.html
+dimensions|def|量纲与无量纲量|[v]=LT⁻¹；[ℏ]=ML²T⁻¹|用基本量纲的幂次表示物理量。相加的项须有相同量纲，指数的自变量须无量纲。|量纲相容可以排除错误，不能确定无量纲系数与模型本身。|real-completeness|/neo/#dimensions
+@measure|证据、信号与数值计算|teal
+measurement-model|model|仪器响应与校准|y=F(x)+b+ε|区分目标量 x、响应 F、系统偏差 b 和随机误差 ε。用参考标准估计仪器响应。|响应与噪声模型须在测量范围内核验。|expectation,dimensions|/Equimophysics/basic-physics-lab.html
+sample-mean-error|derived|样本均值标准误|SE(x̄)=s/√n|独立同分布观测的方差相加。平均值除以 n，故方差为 σ²/n，用样本标准差 s 估计。|要求独立、同分布和方差有限。系统偏差不会由重复测量自动缩小。|expectation,probability-axioms|/neo/methods.html#statistics
+uncertainty-propagation|derived|一阶不确定度传播|u²(y)≈JΣJᵀ|把输出在估计点作一阶 Taylor 展开，对线性化后的随机变量求方差。J 是梯度行向量，Σ 是输入协方差矩阵。|局部线性化足够准确，协方差已估计。|total-differential,taylor,expectation,measurement-model|/ultra/methods/uncertainty.html
+residual|def|拟合残差|eᵢ=yᵢ−ŷᵢ|用观测与预测之差检查趋势、异常或相关性。残差通常不等于不可观测的真实测量误差。|解释残差需说明拟合模型、权重和误差结构。|measurement-model|/ultra/methods/uncertainty.html
+least-squares|derived|线性最小二乘|â=Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)²|令 S=Σ(yᵢ−axᵢ−b)²。分别令其对 a、b 的偏导为零，代入 b̂=ȳ−âx̄ 得到斜率。|此式保留截距且等权。x 变化必须非零。|residual,partial-derivative,expectation|/ultra/case/pendulum.html
+sampling|def|采样率与采样间隔|xₙ=x(nΔt)；fₛ=1/Δt|用离散时间点记录连续信号。时间分辨与频率覆盖受 Δt 约束。|此处为等间隔采样。|dimensions,measurement-model|/neo/methods.html#fourier
+aliasing|derived|混叠与 Nyquist 频率|f 与 f+m fₛ 产生相同复样本|把两频率代入 eⁱ²πᶠⁿΔᵗ。二者之比为 eⁱ²πᵐⁿ=1，因此离散样本不能区分它们。|理想带限重建要求最高频率低于 fₛ/2。实际还需抗混叠滤波。|sampling,euler|/neo/methods.html#fourier
+frequency-bin|derived|离散频率栅格|Δf=fₛ/N=1/(NΔt)|对 N 点序列，基函数 eⁱ²πᵏⁿ⁄ᴺ 以 k 为整数。相邻基函数频率差由总采样时长决定。|栅格间距不等于任意信号的可分辨谱线间距，窗函数和噪声也有影响。|sampling,euler,orthogonal-projection|/promax/topics/fourier-spectroscopy.html
+finite-difference|derived|中心差分|f″(x)≈[f(x+h)−2f(x)+f(x−h)]/h²|把 f(x±h) 分别作 Taylor 展开，相加消除奇次项。保留二次项得到中心差分。|等间距网格，足够光滑时截断误差为 O(h²)。|taylor|/neo/methods.html#numerics
+euler-step|derived|前向 Euler 步进|yₙ₊₁=yₙ+h f(tₙ,yₙ)|对 y(t+h) 保留 Taylor 的常数和一阶项，再用 y′=f 替换导数。|光滑且稳定的有限区间问题。减小步长并核对误差。|derivative,taylor|/neo/methods.html#numerics
+diffusion-stability|derived|显式扩散稳定条件|r=αΔt/Δx²≤1/2|代入离散 Fourier 模，放大因子 G=1−4r sin²(kΔx/2)。要求所有模式满足 ‖G‖≤1 得到上限。|一维、均匀网格、常扩散率、前向时间与中心空间的标准分析。|finite-difference,euler-step,fourier-series,diffusion-equation|/neo/methods.html#numerics
+convergence-order|derived|网格收敛阶|p≈log₂(Eₕ/Eₕ⁄₂)|若误差 Eₕ≈Chᵖ，减半步长后误差比接近 2ᵖ。用解析解、基准或充分细的网格估计误差。|在渐近收敛区间比较，控制其他误差与模型变化。|finite-difference,euler-step,residual|/neo/methods.html#numerics
+monte-carlo|derived|Monte Carlo 采样误差|SE≈s/√N|对随机样本的函数值取均值估计期望。独立样本时由均值方差求误差。|链式采样有相关性，应估计有效样本量。|expectation,sample-mean-error|/Equimophysics/computational-physics.html
+@motion|运动、力与转动|blue
+position|def|位置与位移|Δr=r(t₂)−r(t₁)|选定参考系与原点，用向量标记位置。末位置减初位置得到位移。|位移有方向，不等于沿路径的路程。|vector-axioms,dimensions|/Equimophysics/newtonian-mechanics.html
+average-velocity|def|平均速度|v̄=(r(t₂)−r(t₁))/(t₂−t₁)|按指定时间间隔，用末位置减初位置得到位移，再除以经历的时间。往返同一位置时平均速度为零。|参考系固定，t₂>t₁。平均速率用实际路程计算。|position,dimensions|/Equimophysics/newtonian-mechanics.html
+velocity|def|瞬时速度|v=dr/dt|对从 t 开始的平均速度取 Δt→0 的极限。速度非零时，它沿轨迹在该点的切向。|指定参考系，轨迹局部可微。|average-velocity,derivative|/Equimophysics/newtonian-mechanics.html
+speed|def|速率|速率=‖v‖=ds/dt|取速度向量的范数，或对累计路程求导。|有速度的大小，没有方向。|velocity,inner-product|/Equimophysics/newtonian-mechanics.html
+acceleration|def|加速度|a=dv/dt=d²r/dt²|对速度作差商并取极限。速度方向变化也会导致加速度。|在选定参考系中定义。|velocity,derivative|/Equimophysics/newtonian-mechanics.html
+uniform-acceleration|derived|匀加速运动|v=v₀+at；r=r₀+v₀t+at²/2|对恒定 a 积分得到 v。再积分并代入 r、v 的初值得轨迹。|仅当加速度向量恒定。|acceleration,fundamental-calculus|/Equimophysics/newtonian-mechanics.html
+mass|def|惯性质量|[m]=M|惯性质量通过运动对相互作用的响应来表征。经典定质量模型用同一 m 关联速度和动量。|低速、可视为定质量。|dimensions|/Equimophysics/newtonian-mechanics.html
+momentum|def|线动量|p=mv|在非相对论定质量模型中，以质量乘速度定义动量。|相对论情形用 p=γmv。|velocity,mass|/Equimophysics/newtonian-mechanics.html
+newton-1|law|惯性定律|F 合=0 ⇒ v 恒定（惯性系）|用自由运动无加速度的参考系表述惯性定律。该原则定义 Newton 方程所适用的一类坐标系。|牛顿力学。旋转或加速参考系需考虑惯性项。|velocity|/Equimophysics/newtonian-mechanics.html
+newton-2|law|牛顿第二定律|ΣF=dp/dt；定质量时 ΣF=ma|该式把相互作用与运动变化相联系。将 p=mv 代入并取 m 恒定，得到通常的质量乘加速度。|惯性系。变质量开放系统要同时处理动量通量。|newton-1,momentum,acceleration|/Equimophysics/newtonian-mechanics.html
+newton-3|law|牛顿第三定律|F₁₂=−F₂₁|成对相互作用的力等大反向。对满足中心力形式的相互作用，对内力力矩也可成对相消。|经典成对作用。涉及传播场时需把场动量纳入总系统。|newton-1|/Equimophysics/newtonian-mechanics.html
+impulse|derived|冲量与动量变化|J=∫Fdt=Δp|对牛顿第二定律在一段时间内积分，利用微积分基本定理得到动量改变量。|对质点取合外力。|newton-2,fundamental-calculus|/Equimophysics/newtonian-mechanics.html
+momentum-conservation|derived|总线动量守恒|dP/dt=ΣF 外|对各部分的动量变化相加。满足第三定律的内力两两抵消，留下外力。|封闭经典系统，合外力为零时总线动量保持。|newton-2,newton-3|/Equimophysics/newtonian-mechanics.html
+force-work|def|力做功|W=∫ₓ₁→ₓ₂ F·dr|将力在位移方向的分量乘小位移，再沿轨迹累积。|力随路径或时间变化时，须指定实际路径。|position,inner-product,integral|/neo/#integral
+kinetic-energy|derived|动能定理与动能|K=mv²/2；W 合=ΔK|沿路径使用 F·dr=m(dv/dt)·v dt。它等于 d(mv²/2)，积分即得。|定质量、非相对论质点。|newton-2,speed,force-work,product-rule|/Equimophysics/newtonian-mechanics.html
+potential-energy|def|保守力与势能|F=−∇U；W=−ΔU|若力做功与路径无关，可选参考点，将外力做功关系写成单值势能差。局部微分得到负梯度。|若用旋度为零判定保守，还需检查定义域拓扑。|force-work,gradient|/Equimophysics/newtonian-mechanics.html
+mechanical-energy|derived|机械能守恒|K+U=常数|动能改变量等于总功。只受不显含时间的保守力时，功为 −ΔU，两项相消。|没有额外非保守功，势能不显含时间。|kinetic-energy,potential-energy|/Equimophysics/newtonian-mechanics.html
+power|def|瞬时功率|P=dW/dt=F·v|小时间内做功 dW=F·dr，除以 dt 得功率。|取同一参考系中的力与速度。|force-work,velocity|/Equimophysics/newtonian-mechanics.html
+angular-velocity|def|角速度|ω=dθ/dt|量出绕固定轴的有符号角位移 Δθ。以 Δθ/Δt 给出平均角速度，取 Δt→0 得到瞬时角速度。|固定轴，预先定义转动正向，角度用弧度。|angles,derivative|/Equimophysics/newtonian-mechanics.html
+angular-acceleration|def|角加速度|α=dω/dt=d²θ/dt²|对角速度作差商并取极限。绕固定轴时 α 的正负取决于预先定义的轴向。|固定轴，角位移二阶可微。|angular-velocity,derivative|/Equimophysics/newtonian-mechanics.html
+tangential-speed|derived|切向速度与半径|v=ω×r；vₜ=r⊥ω|在半径 r⊥ 的圆上，弧长增量为 r⊥dθ，除以 dt 得到带符号切向速度。方向由 ω 与 r 的叉积确定。|刚体绕参考点的瞬时转动。参考点平动另行相加。|angles,velocity,angular-velocity,orientation|/Equimophysics/newtonian-mechanics.html
+tangential-acceleration|derived|圆运动的切向加速度|aₜ=rα|在固定半径下对 vₜ=rω 求导，得到沿切向的加速度分量。|变速圆周运动的总加速度还包括指向圆心的分量。|tangential-speed,angular-acceleration,acceleration|/Equimophysics/newtonian-mechanics.html
+centripetal|derived|向心加速度|aᶜ=vₜ²/r=rω²|写 r(t)=r(cosθ(t),sinθ(t))，对时间求二阶导。含 ω² 的项指向圆心，含 α 的项沿切向。|适用于固定半径的圆周运动，速度可随时间变化。|tangential-speed,acceleration,chain-rule|/Equimophysics/newtonian-mechanics.html
+torque|def|力矩|τ=r×F|对同一参考点，位置矢量与力作叉积。大小等于力乘垂直力臂。|必须说明取矩点和坐标方向。|position,orientation,newton-2|/Equimophysics/newtonian-mechanics.html
+angular-momentum|def|角动量|L=r×p|用位置矢量与动量的叉积定义角动量。垂直距离与切向动量共同决定绕参考点的量。|参考点须明示。下方角动量定理选惯性系固定点。|position,momentum,orientation|/Equimophysics/newtonian-mechanics.html
+axis-angular-momentum|derived|轴向角动量分量|L𝓏=mr⊥vₜ=mr⊥²ω|将 r×mv 投影到转轴。只有垂直于轴的切向速度参与该分量；绕定轴转动时再代入 vₜ=r⊥ω。|以下标 z 表示指定转轴，r⊥ 是到轴的垂距。|angular-momentum,tangential-speed,inner-product|/Equimophysics/newtonian-mechanics.html
+angular-momentum-rate|derived|角动量定理|dL/dt=v×p+r×dp/dt=τ|对 r×p 用乘积法则。非相对论 p=mv 与 v 共线，第一项为零。第二项代入合力。|相对于惯性系内固定点。系统形式应处理外力矩与内力矩。|angular-momentum,torque,product-rule,newton-2|/Equimophysics/newtonian-mechanics.html
+angular-conservation|derived|角动量守恒|Στ 外=0 ⇒ L 总恒定|从角动量定理得到变化率。对力矩可相消的内力求和，或直接考察指向取矩点的中心力，外净力矩为零时得到守恒。|多质点用封闭系统，确保内力矩抵消，或纳入传递角动量的场。|angular-momentum-rate,newton-3|/Equimophysics/newtonian-mechanics.html
+inertia-tensor|derived|转动惯量与惯量张量|I轴=Σmᵢrᵢ⊥²；L=I·ω|用 vᵢ=ω×rᵢ 代入各质点角动量并求和。对轴向分量求和得到标量转动惯量。|刚体，取固定点或质心。只有沿主轴转动等特殊情形，L 与 ω 方向平行。|axis-angular-momentum,tangential-speed,tensor|/Equimophysics/newtonian-mechanics.html
+rotation-energy|derived|刚体转动能|K转=ω·I·ω/2|把刚体各质点 vᵢ=ω×rᵢ 代入动能求和。单轴情形化为 I轴ω²/2。|取固定点或质心，整体平动单独计入。|inertia-tensor,kinetic-energy|/Equimophysics/theoretical-mechanics.html
+universal-gravitation|law|万有引力|F=−GMm r̂/r²|用经验性的反平方中心力描述两个质点间引力。方向指向吸引中心。|经典弱场、低速。球对称物体外部可用等效点源。|mass,position|/Equimophysics/newtonian-mechanics.html
+circular-orbit|derived|圆轨道速度与周期|v=√(GM/r)；T²=4π²r³/(GM)|令引力提供向心力，约掉试验物体质量。再用周长除以速率求轨道周期。|圆轨道及中心体主导。椭圆轨道的周期律用半长轴。|universal-gravitation,centripetal,newton-2|/Equimophysics/newtonian-mechanics.html
+action-principle|law|作用量驻值原理|δS=0；S=∫Ldt|用固定端点的作用量驻值作为经典变分力学的起点。对适当的 L，可由它恢复动力学方程。|理想约束和适当广义坐标。耗散需扩展描述。|variation|/Equimophysics/theoretical-mechanics.html
+lagrangian-mechanics|derived|Lagrange 方程|d/dt(∂L/∂q̇)=∂L/∂q|把作用量驻值与变分定理结合。直角坐标下取 L=K−U 可恢复 Newton 方程。|Lagrangian 构造须符合系统相互作用与约束。|action-principle,variation,kinetic-energy,potential-energy|/Equimophysics/theoretical-mechanics.html
+canonical-momentum|def|广义动量与 Hamilton 量|pⱼ=∂L/∂q̇ⱼ；H=Σpⱼq̇ⱼ−L|用 Legendre 变换把速度变量换成广义动量。若 qⱼ 不显含于 L，则其共轭动量守恒。|此写法要求速度到动量映射局部可逆，约束系统需单独处理。|lagrangian-mechanics,partial-derivative|/Equimophysics/theoretical-mechanics.html
+hamilton-equations|derived|Hamilton 正则方程|q̇ⱼ=∂H/∂pⱼ；ṗⱼ=−∂H/∂qⱼ|对 Legendre 变换求微分，与 Lagrange 方程比较各独立变量的系数。|正则 Hamilton 系统。|canonical-momentum,lagrangian-mechanics,chain-rule|/Equimophysics/theoretical-mechanics.html
+noether|theorem|Noether 定理|连续作用量对称 ⇒ 守恒量|对无穷小连续变换做作用量变分。运动方程使体项为零，留下全导数对应的守恒量。|作用量不变或只差边界项。离散对称不直接适用。|symmetry-group,action-principle,variation|/Equimophysics/theoretical-mechanics.html
+hooke|model|Hooke 定律|F≈−kx|对稳定平衡附近的力按位移展开。常数项为零，一阶项系数取 −k，k>0。|位移足够小，材料或几何未显著非线性。|taylor,potential-energy|/Equimophysics/newtonian-mechanics.html
+harmonic-oscillator|derived|简谐振动与周期|ẍ+ω₀²x=0；ω₀=√(k/m)；T=2π/ω₀|把线性恢复力代入牛顿第二定律。试代 cos(ω₀t+φ)，由方程比较系数。|线性、无阻尼、无驱动。初始条件确定振幅与相位。|hooke,newton-2,angles|/neo/#equation
+small-angle-pendulum|derived|单摆小角周期|T≈2π√(ℓ/g)|切向方程为 θ̈=−(g/ℓ)sinθ。取 sinθ≈θ，和简谐方程比较得到 ω₀²=g/ℓ。|轻且不可伸长的绳、近似质点、小摆角、弱阻尼。|angular-momentum-rate,taylor,harmonic-oscillator,universal-gravitation|learn.html#derive
+damped-oscillator|model|线性阻尼与驱动|mẍ+bẋ+kx=F₀cosωt|在线性振子上加入速度阻力 −bv 和周期驱动力。恢复力、阻力及驱动力三项相加等于 ma。|线性阻力模型，b≥0。高速介质阻力可能需要其他模型。|harmonic-oscillator,velocity,newton-2|/Equimophysics/theoretical-mechanics.html
+resonance|derived|受迫振动响应与共振|A(ω)=F₀/√[(k−mω²)²+(bω)²]|把稳态响应表示为复振幅乘 eⁱωᵗ，将微分转成 iω 乘法，取振幅的模。|线性常系数、取稳态。位移振幅峰值不总在 ω₀。|damped-oscillator,euler|/Equimophysics/theoretical-mechanics.html
+normal-modes|derived|耦合振子与正常模|K u=ω²M u|小振动方程 Mq̈+Kq=0 中代入 q=u eⁱωᵗ。每个本征向量给出一个同步模式。|线性化、无阻尼，通常 M 正定。|harmonic-oscillator,eigenvalue,euler|/Equimophysics/theoretical-mechanics.html
+@waves|周期、波长与传播|blue
+period|def|周期|T：同一状态重复所需时间|在一个固定观测点，取相邻两个相同相位的时刻，其间隔为周期。|适用周期运动或单频稳态波。|dimensions|/Equimophysics/acoustics.html
+frequency|def|频率|f=1/T；单位 Hz|在时间间隔 Δt 内记录完整周期数 N，频率为 N/Δt。单频时每个周期相同，得到 1/T。|正弦波只有一个频率，脉冲一般包含多种频率。|period|/Equimophysics/acoustics.html
+angular-frequency|def|角频率|ω=2πf=2π/T|一周的相位等于 2π 弧度。每秒完成 f 周，相位变化的角速率即 2πf。|使用弧度每秒。不要把 ω 和 Hz 数值混用。|frequency,angles|/Equimophysics/acoustics.html
+wavelength|def|波长|λ：沿传播方向的空间周期|冻结时刻后，空间相位每增加 2π 沿传播方向前进一个波长，可用相邻同相波峰间距表示。|在指定介质和频率下讨论。真空波长与介质内波长可不同。|dimensions,angles|/Equimophysics/optics.html
+wave-number|def|波数|k=2π/λ|沿传播方向前进 λ 时相位变化 2π，故角波数是每单位长度的相位变化。|这里是角波数。光谱学中的倒波长 1/λ 用不同约定。|wavelength,angles|/Equimophysics/optics.html
+plane-wave|model|平面简谐波与相位|u=A cos(kx−ωt+φ₀)|空间加 λ 相位加 2π，时间加 T 相位减 2π。固定相位的点向 +x 移动。复振幅可将其写成指数的实部。|均匀介质中的单频平面行波，或局部近似波前。|wave-number,angular-frequency,euler|/Equimophysics/optics.html
+phase-difference|def|相位与相位差|φ=kx−ωt+φ₀；Δφ=φ₂−φ₁（模 2π）|相位是波在一个周期内的角坐标。比较同一观测时刻的两列波，将各自的传播相位与初相合计后作差。|稳定干涉需要有限测量时段内相位差保持确定。|plane-wave,angles|/Equimophysics/optics.html
+phase-velocity|derived|波速关系与相速度|vₚ=ω/k=fλ|对恒定相位 kx−ωt 求导，得到 k dx/dt−ω=0。再代入 k=2π/λ、ω=2πf。|这里是相速度。色散介质中通常与群速度不同。|plane-wave,frequency,wavelength,derivative|/Equimophysics/optics.html
+linear-wave-equation|model|一维波动方程|∂²u/∂t²=c₀²∂²u/∂x²|连续极限下，相邻单元的线性恢复作用给出与空间曲率成正比的加速度。均匀弦的 c₀=√(张力/线密度)。|均匀、线性、无耗散模型。位形和初始速度还由边初值规定。|newton-2,normal-modes,partial-derivative,pde-boundary|/neo/methods.html#pde
+dispersion|derived|色散关系|波动方程给出 ω²=c₀²k²|代入 eⁱ⁽ᵏˣ⁻ωᵗ⁾，二阶时间导数给出 −ω²，二阶空间导数给出 −k²。比较系数得到此例关系。|一般介质的 ω(k) 可非线性。该例是无色散支。|linear-wave-equation,plane-wave|/Equimophysics/acoustics.html
+group-velocity|derived|群速度|v𝓰=dω/dk|把频率接近的两列波相加，积化和差得到快速载波与慢变化包络。包络速度 Δω/Δk 在窄带极限趋于 dω/dk。|适用局部平滑的色散支和窄带波包。强吸收、异常色散下需区分信号速度。|dispersion,superposition,derivative,trig-addition|/Equimophysics/optics.html
+superposition|theorem|线性叠加|L[u₁+u₂]=L[u₁]+L[u₂]|线性算符保持加法与数乘。若 u₁、u₂ 满足同一齐次线性方程且边界相容，组合仍满足该方程。|只对线性规律成立。强非线性需要单独处理。|vector-axioms|/Equimophysics/mathematical-methods.html
+standing-wave|derived|驻波与边界模式|u=2A sin(kx)cos(ωt)；kₙ=nπ/L|叠加传播方向相反的等振幅波得到固定节点。两端固定时 sin(kL)=0，允许 kₙ=nπ/L。|一维均匀、线性系统，两端为零位移。|superposition,plane-wave,angles,linear-wave-equation|/Equimophysics/acoustics.html
+acoustic-speed|derived|声速与介质压缩性|cₛ²=(∂p/∂ρ)ₛ|将质量守恒和动量方程在静态介质附近线性化。用等熵状态关系连接压强与密度小扰动，得到声波方程。|均匀静态介质中的小振幅波，近似绝热可逆。|fluid-continuity,euler-fluid,linear-wave-equation,entropy|/Equimophysics/acoustics.html
+doppler|derived|经典 Doppler 效应|静止声源：f′=f(cₛ+vₒ)/cₛ|声源静止时波长等于 cₛ/f。观察者朝声源以 vₒ 运动，遇到波峰的相对速率变为 cₛ+vₒ，除以波长得到 f′。|静止介质、静止声源和共线运动，vₒ 朝向声源为正。光的 Doppler 效应需相对论。|frequency,phase-velocity,acoustic-speed|/Equimophysics/acoustics.html
+@light|光的波长、干涉与衍射|teal
+light-frequency|def|光的频率|ν=1/T；ω=2πν|在空间固定点考察电磁场随时间的振荡，量出一个周期 T，取倒数得到光频率。光谱线对应一个中心频率和有限谱宽。|单色光只有一个 ν。真实光源可含宽度有限的频带。|frequency,angular-frequency,em-wave|/Equimophysics/optics.html
+interface-phase-match|derived|静止界面频率与切向相位匹配|ν入=ν反=ν透；k∥ 入=k∥ 透|把入射、反射与透射平面波代入静止平面上的切向边界条件。等式对每个时刻和沿界面的每个位置都成立，故时间频率和沿面空间频率匹配。|线性、时间不变且沿面均匀的平面界面。光栅或时变界面允许额外的相位与频率变化。|light-frequency,phase-difference,em-boundary|/Equimophysics/optics.html
+light-wavelength|derived|光的波长|λ₀=c/ν；λ=λ₀/n(ν)|在真空使用 c=νλ₀。透过静止界面后频率不变，介质相速度为 c/n，因此 λ=(c/n)/ν。|实数正相折射率的传播模式，n 可随 ν 变化。|phase-velocity,light-frequency,interface-phase-match,refractive-index|/Equimophysics/optics.html
+refractive-index|def|折射率与光学色散|n(ν)=c/vₚ(ν)|把真空光速与介质相速度之比定义为相折射率。频率相关的介质响应引起相速度差。|此处以各向同性、弱吸收介质为例。各向异性需分模式。|phase-velocity,em-wave,dielectric-response|/Equimophysics/optics.html
+optical-path|def|光程与相位差|OPL=∫n ds；Δφ=(2π/λ₀)ΔOPL|在均匀小段内积累相位 dφ=k ds，用 k=2πn/λ₀ 替换后沿光路相加。|同频且可沿光线描述。反射相移等额外相位须另计。|light-wavelength,wave-number,phase-difference,integral|/Equimophysics/optics.html
+snell|derived|折射定律|n₁sinθ₁=n₂sinθ₂|两侧切向波矢分别是 k₁sinθ₁、k₂sinθ₂。令它们相同，代入同频时 k=2πn/λ₀ 得到折射关系。|均匀各向同性介质的静止平面界面。角度相对于法线。|interface-phase-match,wave-number,light-wavelength,angles|/Equimophysics/optics.html
+total-reflection|derived|全反射临界角|sinθᶜ=n₂/n₁，n₁>n₂|由折射定律令透射角为 90° 得临界条件。超过临界角时透射法向波数变为虚数，介质中存在倏逝场。|两透明介质、平面界面，由高折射率侧入射。|snell,plane-wave|/Equimophysics/optics.html
+polarization|def|偏振与 Malus 定律|I=I₀cos²θ|用电场振动方向表示线偏振。理想检偏器只通过沿透射轴的投影 E₀cosθ，强度与振幅平方成正比。|入射线偏振，理想线偏振器。|em-wave,inner-product,intensity|/Equimophysics/optics.html
+intensity|derived|光强与振幅平方|I=⟨S⟩；I∝‖E₀‖²|在固定传播介质的平面波中，B 与 E 成正比。Poynting 矢量正比于 E²，取时间平均得到振幅平方关系。|使用同一介质和振幅约定，I 为平均能流密度。|poynting,em-wave|/Equimophysics/optics.html
+interference|derived|双光束干涉强度|I=I₁+I₂+2√(I₁I₂)cosΔφ|线性叠加两复振幅。对总振幅取模平方，交叉项是两振幅乘积的两倍实部。|同频、同偏振并保持相干。部分相干时交叉项由相干度修正。|superposition,intensity,euler,optical-path|/Equimophysics/optics.html
+fringe-phase|derived|明暗纹与光程差|明：ΔOPL=mλ₀；暗：ΔOPL=(m+1/2)λ₀|干涉项随相位差变化，cosΔφ=+1 或 −1 给出极大和极小，再用光程相位关系换算。|无额外常相移。两束强度不相等时极小强度未必为零。|interference,optical-path|/Equimophysics/optics.html
+coherence|model|相干时间与可见度|V=(Iₘₐₓ−Iₘᵢₙ)/(Iₘₐₓ+Iₘᵢₙ)；τᶜ≈1/Δν|对交叉项作平均。频谱越宽，延迟变化时相位越快相消，相干时间量级越短。V 衡量条纹对比。|τᶜ 与谱线形状及定义有关，1/Δν 只表示量级。|interference,light-frequency,fourier-transform|/Equimophysics/optics.html
+double-slit-path|derived|双缝几何路程差|Δℓ≈d sinθ；Δφ≈2πd sinθ/λ|远处观察点到两缝的传播方向近似平行。把缝间距 d 投影到该方向得到路程差，再乘介质波数得到传播相位差。|远场，θ 相对屏法线。正负号随两缝的编号而变。|plane-wave,angles,phase-difference,wave-number|/Equimophysics/optics.html
+double-slit|derived|双缝条纹间距|d sinθ=mλ；Δy≈λL/d|令传播相位差等于 2πm 得亮纹。近轴时 y=L tanθ≈Lθ，并以 θ 代替 sinθ，可得等间距 Δy。|两缝相干、同相入射，屏距 L 足够大且近轴。λ 为所在介质波长。|fringe-phase,double-slit-path,light-wavelength,small-angle|/Equimophysics/optics.html
+reflection-phase|derived|正入射反射振幅与相位|r=E反/E入=(n₁−n₂)/(n₁+n₂)|电场连续给 1+r=t，磁场连续给 n₁(1−r)=n₂t。解得 r；从低相折射率侧入射时 r 为负，对应 π 相移。|两种透明、非磁介质的正入射。斜入射需区分两种偏振。|em-boundary,refractive-index,phase-difference|/Equimophysics/optics.html
+thin-film|derived|薄膜干涉|传播光程差=2nd cosθₜ|将两束光的相位比较到同一出射波前，得到传播相位差 2k₀nd cosθₜ。总相位差还需计入两束光各自的反射相移。|平行薄膜、两束近似。正入射时可用正入射反射振幅节点判断相移。|optical-path,snell,reflection-phase,interference|/Equimophysics/optics.html
+michelson|derived|Michelson 干涉测长|ΔOPL=2Δx；N=2Δx/λ₀|移动一面反射镜 Δx，往返路径改变 2Δx，光程相差一波长即跨越一条条纹。|真空光程或空气折射率已校正，近轴、相干。|optical-path,fringe-phase|/Equimophysics/basic-physics-lab.html
+huygens|model|Huygens–Fresnel 模型|U(P)∼∫孔径 U(Q)eⁱᵏʳ/r dS|把孔径中不同位置贡献的波在观察点叠加，并保留传播相位。给出的形式省略几何倾斜和归一化因子。|标量衍射近似。强矢量或近场细节需更完整的边界模型。|plane-wave,superposition,integral,em-wave|/Equimophysics/optics.html
+fresnel-number|derived|Fresnel 数与近远场尺度|N𝒻=a²/(λz)|孔径半宽 a 处的二次路径增量约 a²/(2z)。乘 k=2π/λ 后，边缘与中心的二次相位差约 πN𝒻。|近轴自由传播，取 a 为孔径半宽或半径。πN𝒻≪1 时可省略该相位。|huygens,light-wavelength,wave-number,taylor|/Equimophysics/optics.html
+fresnel-diffraction|derived|Fresnel 近轴衍射|U(x,z)∝∫ Uₐ(ξ) exp[ik(x−ξ)²/(2z)]dξ|以 r=√[z²+(x−ξ)²] 展开传播路径。保留二次项作为相位，振幅因子取近似常数，积分得到近轴传播场。|一维标量示意，观察方向近轴，高阶路径相位可忽略。|huygens,fresnel-number,taylor|/Equimophysics/optics.html
+fraunhofer|derived|Fraunhofer 远场衍射|U(θ)∝F{Uₐ}(k sinθ)|在远场仅保留传播路径对孔径坐标的一阶项。去掉共同相位后，积分核变成 e⁻ⁱᵏˣˢⁱⁿθ，正是 Fourier 核。|自由传播的远场条件可用 Fresnel 数检查，也可利用透镜焦平面。|huygens,fourier-transform,fresnel-number,taylor|/Equimophysics/optics.html
+rectangular-aperture|theorem|矩形孔径的 sinc 振幅|∫₋ₐ⁄₂ᵃ⁄₂ exp(−iqx) dx=a sinc(qa/2)|在两端计算原函数 exp(−iqx)/(−iq)，两端指数之差给出正弦。记 sinc u=sin u/u，u=0 取连续极限 1。|a 是全缝宽，q 为角空间频率，入射振幅在缝内均匀。|fourier-transform,euler,fundamental-calculus,limit|/Equimophysics/optics.html
+single-slit|derived|单缝衍射暗纹|I=I₀(sinβ/β)²；a sinθ=mλ，m≠0|远场取 q=k sinθ，代入矩形孔径变换得 β=qa/2。光强取振幅的模平方，β 为非零 π 整数倍时光强为零。|均匀照明的远场单缝，a 为全宽。中心 β=0 对应最大强度。|fraunhofer,rectangular-aperture,light-wavelength,intensity|/Equimophysics/optics.html
+double-slit-envelope|derived|双缝干涉的衍射包络|I∝sinc²(πa sinθ/λ)cos²(πd sinθ/λ)|单缝孔径平移 ±d/2 后相加。Fourier 平移引入共轭相位因子，和给余弦，单缝的 sinc² 构成外包络。|同宽、同相照明的双缝远场，a 为缝宽，d 为缝中心距。|fraunhofer,single-slit,double-slit,superposition|/Equimophysics/optics.html
+grating|derived|光栅方程|d sinθ=mλ（正入射）|相邻等距缝的远场相位差为 2πd sinθ/λ。相位差为 2π 的整数倍时，各缝振幅同相相加，形成主极大。|周期等间距光栅、同相正入射。槽宽决定包络。|fringe-phase,fraunhofer,double-slit|/Equimophysics/optics.html
+grating-intensity|derived|多缝叠加与光栅峰宽|I/I单=[sin(Nδ/2)/sin(δ/2)]²|N 条等强狭缝的振幅因子是 Σⱼ exp(ijδ)。按等比和化简并取模平方。主峰附近首次相消的相位差距离主峰约 2π/N。|远场，δ=2πd sinθ/λ。主峰处该比值用极限取 N²。|grating,finite-geometric-series,euler,intensity|/Equimophysics/optics.html
+rayleigh|derived|圆孔衍射与 Rayleigh 判据|θᵣ≈1.22λ/D|圆孔的远场变换含 J₁。其第一零点给出 Airy 斑的首暗环角，按 Rayleigh 判据作为两点分辨尺度。|圆孔、远场、近轴、衍射受限，判据对应两个等亮不相干点源。|fraunhofer,bessel-mode,light-wavelength|/Equimophysics/engineering-optics.html
+bessel-mode|theorem|Bessel 模式|x²y″+xy′+(x²−m²)y=0|圆柱坐标中的 Helmholtz 问题分离角向 eⁱᵐφ 后得到径向 Bessel 方程。J₁ 也出现在圆孔径远场积分中。|具体解须满足中心正则性和边界条件。|pde-boundary,plane-wave,partial-derivative|/Equimophysics/special-functions.html
+thin-lens|derived|薄透镜成像|1/f=1/s+1/s′|对近轴光线在两个球面使用线性化的折射关系，忽略透镜厚度，得到物距与像距的倒数关系。|采用实物、实像取正的约定。近轴薄透镜，厚透镜要用主平面。|snell,taylor|/Equimophysics/optical-design.html
+stimulated-emission|law|受激辐射与反转|净增益取决于受激发射率−吸收率|外场可诱发激发态跃迁，释放与驱动模式相关的光子。吸收与受激发射竞争，稳态增益需适当布居和损耗条件。|取对应跃迁与模式。简并能级还要考虑简并度。|photon-energy,atomic-transition|/Equimophysics/laser-principles.html
+laser-cavity|derived|激光腔纵模|2nL=mλ₀；Δν≈c/(2nL)|要求闭合光路的往返相位是 2π 整数倍。弱色散时相邻整数给纵模间距。|均匀线性腔、两面镜间距 L，忽略镜面附加相位和强色散。|optical-path,standing-wave,stimulated-emission|/Equimophysics/laser-principles.html
+second-harmonic|derived|非线性极化与倍频|P⁽²⁾∝χ⁽²⁾E²；cos²ωt=(1+cos2ωt)/2|介质极化的二阶项含 2ω 分量，可辐射二次谐波。沿传播方向累积，还需基频和倍频场相位匹配。|材料有非零相应 χ⁽²⁾。高效转换需检查相位匹配、偏振和光束条件。|dielectric-response,angles,em-wave|/Equimophysics/nonlinear-optics.html
+@em|电荷、电磁场与电路|blue
+charge|def|电荷与电流密度|ρ=dq/dV；I=∫J·dS|用电荷密度表示单位体积的电荷，用通量积分表示单位时间穿过截面的净电荷。|连续介质近似。注意电流正方向和电荷符号。|dimensions,integral,inner-product|/Equimophysics/electromagnetism.html
+coulomb|law|Coulomb 定律|F=(q₁q₂/4πε₀r²)r̂|静止点电荷的相互作用遵循真空的反平方规律。电荷同号相斥、异号相吸。|静止点电荷、真空。一般材料和时变情况用完整场描述。|charge,position|/Equimophysics/electromagnetism.html
+electric-field|def|电场与电势|E=F/q；静电 E=−∇V|用小试探电荷单位电荷受力定义场。在无时变磁通的静电问题，用单位电荷势能定义电势。|试探电荷不显著改变源。时变场通常还需矢势。|coulomb,potential-energy,gradient|/Equimophysics/electromagnetism.html
+electric-gauss|law|电场 Gauss 定律|∇·E=ρ/ε₀；∮E·dS=Q/ε₀|在静止点源下，反平方场穿过球面的通量与半径无关。叠加和散度定理给出静电形式，在 Maxwell 方程中作为一般电场约束。|微观 Maxwell 真空常数写法，材料的自由和束缚电荷都要计入。|coulomb,electric-field,divergence-theorem,superposition|/Equimophysics/electromagnetism.html
+magnetic-gauss|law|磁场无源约束|∇·B=0|经典 Maxwell 理论中闭合曲面的磁通量为零，表示磁场无孤立磁单极源。|标准经典电磁模型。|divergence-theorem|/Equimophysics/electromagnetism.html
+lorentz-force|law|Lorentz 力|F=q(E+v×B)|带电粒子在电场和磁场中受力。磁力与速度垂直，所以磁场部分不对点电荷做功。|点电荷模型，E、B、v 取同一惯性系。|electric-field,velocity,orientation,charge|/Equimophysics/electromagnetism.html
+faraday|law|Faraday 感应定律|∇×E=−∂B/∂t；ε=−dΦᴮ/dt|对于固定回路，对时变磁场通量求导得到感应电动势。用 Stokes 定理即可在微分和积分形式之间转换。|移动导体须把 v×B 的运动电动势纳入。|electric-field,magnetic-gauss,stokes-theorem,derivative|/Equimophysics/electromagnetism.html
+ampere-maxwell|law|Ampère–Maxwell 方程|∇×B=μ₀J+μ₀ε₀∂E/∂t|电流和随时间变化的电场共同产生磁场旋度。位移电流项使方程与电荷连续性相容。|用总电流密度的微观写法。|charge,electric-gauss,stokes-theorem,partial-derivative|/Equimophysics/electrodynamics.html
+charge-conservation|derived|电荷连续性方程|∂ρ/∂t+∇·J=0|对 Ampère–Maxwell 方程取散度，利用旋度的散度为零与电场 Gauss 定律，得到局部电荷守恒。|分布足够光滑时用微分式，也可写成体积与边界通量守恒。|ampere-maxwell,electric-gauss,gradient|/Equimophysics/electrodynamics.html
+em-wave|derived|真空电磁波与光速|∂²E/∂t²=c²∇²E；c=1/√(μ₀ε₀)|对 Faraday 方程取旋度并代入 Ampère–Maxwell 方程，得到 ∇×(∇×E)=−μ₀ε₀∂ₜ²E。再用 ∇·E=0 与旋度恒等式，左侧成为 −∇²E。|无源真空，ρ=0、J=0。材料中的传播还需构成关系。|electric-gauss,faraday,ampere-maxwell,curl-identity,linear-wave-equation|/Equimophysics/electrodynamics.html
+dielectric-response|model|线性介质极化|D=ε₀E+P；P=ε₀χE|描述外场使电荷分布偏移或偶极定向的平均响应。小场下保留线性项，频域 χ 可依赖频率。|各向同性线性例子。强场、各向异性和吸收需相应修正。|electric-field,charge,taylor|/Equimophysics/electromagnetism.html
+em-boundary|derived|电磁边界条件|n×(E₂−E₁)=0；n·(D₂−D₁)=σᶠ|让跨界小回路面积或小柱体高度趋零，分别用 Faraday 环量与 Gauss 通量关系得到电场切向和 D 法向条件。|静止界面且场有限。完整条件还包括 B 法向和 H 切向。|faraday,electric-gauss,dielectric-response,stokes-theorem|/Equimophysics/electromagnetism.html
+electrodynamic-potential|derived|矢势与规范自由度|B=∇×A；E=−∇V−∂ₜA|磁场散度为零时局部可写成矢势的旋度。代入 Faraday 定律，剩余无旋部分可由标势的负梯度表示。|写法局部有效。全局表示还受定义域拓扑约束，势不唯一。|magnetic-gauss,faraday,gradient|/Equimophysics/electrodynamics.html
+poynting|derived|Poynting 矢量与能量流|S=E×B/μ₀；∂u/∂t+∇·S=−J·E|分别用 E、B 点乘 Maxwell 旋度方程，并利用叉积散度恒等式。把储场能、输运与对电荷做功分开。|所写 S 为微观真空常数形式。|ampere-maxwell,faraday,orientation,gradient|/Equimophysics/electrodynamics.html
+capacitance|def|电容与储能|C=Q/ΔV；U=Q²/(2C)|在线性电容器中电压正比电荷。充电微元做功 dU=V(q)dq，从 0 积分至 Q 得能量。|线性电容，指定电极几何和介质，忽略损耗。|electric-field,charge,integral|/Equimophysics/circuits.html
+ohm-law|model|Ohm 定律与电阻|V=IR；R=ρₑℓ/A|用实验线性响应描述电压与电流关系。对均匀导体把 J=σE 沿长度和截面换算得到电阻公式。|欧姆材料且温度等条件稳定。二极管和非线性器件不适用。|charge,electric-field|/Equimophysics/circuits.html
+kirchhoff|derived|Kirchhoff 电流与电压定律|ΣI节点=0；ΣV回路=0|节点不积累可观电荷时用电荷守恒。准静态回路中把局部感应和电压降计入元件，得到回路方程。|集总电路。若有未纳入元件的时变磁通，回路须用 Faraday 定律处理。|charge-conservation,faraday,electric-field|/Equimophysics/circuits.html
+inductance|def|电感与磁能|ε=−L dI/dt；U=LI²/2|线性电感把磁链与电流关联为 LI。对磁链求导得到感应电动势，再对输入功率 VI 积分得到储能。|L 恒定且损耗可忽略，使用一致的符号约定。|faraday,power,integral|/Equimophysics/circuits.html
+rc-response|derived|RC 充放电与时间常数|Vᶜ(t)=V₀e⁻ᵗ⁄ᴿᶜ；τ=RC|放电时回路满足 IR+Vᶜ=0，取 I=C dVᶜ/dt。分离变量并代入初值得到指数衰减。|理想线性 R、C，无外接驱动时的放电。|capacitance,ohm-law,kirchhoff,derivative|/Equimophysics/circuits.html
+rlc-response|derived|RLC 谐振与阻抗|Z=R+i(ωL−1/ωC)；ω₀=1/√LC|将正弦稳态中的时间导数换成 iω，写出三个串联元件的复阻抗。虚部相消给串联谐振。|串联 RLC、线性器件、正弦稳态。|kirchhoff,inductance,capacitance,euler|/Equimophysics/circuits.html
+@quantum|波函数、算符与量子测量|violet
+photon-energy|law|光量子能量|Eγ=hν=ℏω|光与物质交换能量时，对应一个模式的量子以 hν 为单位。光电效应和光谱支持这种量子化描述。|单一频率光子的能量。h=2πℏ。|light-frequency,angular-frequency,dimensions|/Equimophysics/atomic-physics.html
+photoelectric|evidence|光电效应|eVₛ=hν−Φ|吸收一个光子的电子能量增加 hν，克服逸出功 Φ 后，最大动能为 hν−Φ。遏止电压 Vₛ 抵消该动能。|单光子过程的理想模型。需校准接触电势和表面条件。|photon-energy,kinetic-energy,electric-field,measurement-model|/Equimophysics/modern-physics-lab.html
+de-broglie|law|de Broglie 物质波|λ=h/‖p‖；p=ℏk|以波数关联粒子动量。电子衍射等实验支持物质波关系。|对于确定动量的分量。局域波包一般含多种动量和波长。|momentum,wave-number,photon-energy|/Equimophysics/atomic-physics.html
+hilbert-space|def|Hilbert 空间的完备性|⟨u,v⟩ 给出 ‖u−v‖；Cauchy 序列在空间内收敛|先用内积定义范数与距离。若所有内部差距趋零的 Cauchy 序列都在同一空间中有极限，就得到完备内积空间。|标准量子态空间用复数域。位置表象的典型例子是平方可积函数空间。|inner-product,limit,complex-number|/Equimophysics/quantum-mechanics.html
+hilbert-state|law|纯态与全局相位|⟨ψ,ψ⟩=1；∣ψ⟩∼eⁱᵅ∣ψ⟩|用复 Hilbert 空间中通过非零向量的射线表示纯态。选该射线上的单位向量后，彼此只差一个整体相位。|纯态公设，相对相位仍影响干涉。混合态可用密度算符表示。|hilbert-space,superposition,euler|/Equimophysics/quantum-mechanics.html
+wavefunction|def|波函数|ψ(x,t)=⟨x∣ψ(t)⟩|把态投影到位置表象，得到复概率幅。不同分量的相对相位可导致干涉，整体相位不改变概率。|通常要求可归一化。平面波是广义本征态，常作波包的展开分量。|hilbert-state,orthogonal-projection,complex-number|/Equimophysics/quantum-mechanics.html
+born-rule|law|Born 概率规则|P(x∈R)=∫ᴿ ψ*ψ dx；P(aₙ)=‖⟨uₙ∣ψ⟩‖²|在位置表象对区间内概率幅的模平方积分。对于无简并的离散本征值 aₙ，概率是向本征态 uₙ 投影的模平方。|使用归一态。简并测量应投影到整个本征子空间；连续测量用相应概率测度。|wavefunction,probability-axioms,orthogonal-projection,integral|/Equimophysics/quantum-mechanics.html
+probability-density|derived|位置概率密度与区间概率|ρ(x,t)=ψ*ψ；dP=ρ(x,t)dx|把 Born 积分的上限作为变量并求导，就得到位置累积分布的密度。给定区间的概率由密度的面积决定。|此处为一维连续位置表象。三维积分的体积元为 d³r。|born-rule,complex-number,fundamental-calculus|/Equimophysics/quantum-mechanics.html
+normalization|derived|波函数归一化|∫ ψ*ψ dx=1；N=1/√∫ φ*φ dx|将位置概率密度在整个空间的积分设为 1。若 ψ=Nφ，则积分乘 N²，由此确定可取的正归一化系数。|φ 的模平方积分有限且非零。连续谱的广义本征态使用 Dirac 归一化。|probability-density,probability-axioms,inner-product|/Equimophysics/quantum-mechanics.html
+quantum-interference|derived|双路径概率幅与干涉交叉项|ρ=‖ψ₁‖²+‖ψ₂‖²+2Re(ψ₁*ψ₂)|两条无法区分的相干路径具有总振幅 ψ₁+ψ₂。用 Born 密度展开模平方，交叉项由相对相位决定。|ψ₁ 和 ψ₂ 包含入射态的路径系数。可区分的路径标记会影响干涉项。|wavefunction,superposition,probability-density,complex-number|/Equimophysics/quantum-mechanics.html
+bra-ket-expectation|derived|量子期望值|⟨A⟩=⟨ψ∣Â∣ψ⟩|在可观测量的本征基中写 ψ=Σcₙuₙ。Born 测量概率为 cₙ*cₙ，加权平均 Σaₙcₙ*cₙ 等于内积式。|自伴算符，在态上有定义。一次测量值通常不等于期望值。|born-rule,normalization,spectral-theorem,expectation|/Equimophysics/quantum-mechanics.html
+quantum-operators|law|位置与动量算符|x̂=x；p̂=−iℏ∂/∂x|在位置表象，平移的无穷小生成元对应动量。对平面波施 p̂ 得 ℏk，和物质波关系一致。|一维平直空间的标准表象，需给定算符定义域。|wavefunction,de-broglie,plane-wave,derivative|/Equimophysics/quantum-mechanics.html
+momentum-eigenwave|derived|动量本征态的平面波|−iℏ∂ₓu=pu ⇒ u∝exp(ipx/ℏ)|固定本征值 p，将算符本征方程改写为 u′=(ip/ℏ)u，解得复指数。于是角波数 k=p/ℏ。|无限直线上的广义本征态。局域态由不同 p 的分量叠成。|quantum-operators,eigenvalue,exponential-logarithm|/Equimophysics/quantum-mechanics.html
+momentum-space|derived|动量表象的波函数|ψ̃(p)=(2πℏ)⁻¹⁄²∫ exp(−ipx/ℏ)ψ(x) dx|在位置表象中将态投影到动量平面波。波数 k=p/ℏ，取相应的单位归一化，所得积分是 Fourier 变换。|一维无限直线。动量概率密度是 ψ̃ 的模平方。|momentum-eigenwave,fourier-transform,orthogonal-projection,born-rule|/Equimophysics/quantum-mechanics.html
+commutator|def|算符对易子|[A,B]=AB−BA|将两个算符按相反次序各作用一次并作差。若对易子是零算符，在该定义域内交换两次操作的顺序给出同一结果。|需存在两种乘积都可作用的共同定义域。|vector-axioms|/Equimophysics/quantum-mechanics.html
+canonical-commutator|derived|位置与动量的对易关系|[x̂,p̂]ψ=iℏψ|x̂p̂ψ=−iℏxψ′，而 p̂(x̂ψ)=−iℏ(ψ+xψ′)。相减消去含导数的项，留下 iℏψ。|在位置表象对适当测试函数计算。|commutator,quantum-operators,product-rule|/Equimophysics/quantum-mechanics.html
+robertson-bound|theorem|方差乘积的对易子下界|ΔA ΔB≥‖⟨[Â,B̂]⟩‖/2|对 a=(Â−⟨A⟩)ψ、b=(B̂−⟨B⟩)ψ 用 Cauchy–Schwarz。内积模不小于虚部的模，结合自伴性可将虚部写成对易子期望除以 2i。|归一态、方差有限，且涉及的算符乘积在该态上有定义。|commutator,cauchy-schwarz,bra-ket-expectation,expectation|/Equimophysics/quantum-mechanics.html
+uncertainty-quantum|derived|位置–动量不确定关系|Δx Δp≥ℏ/2|把 [x̂,p̂]=iℏ 代入一般方差乘积下界。对归一态，其期望等于 iℏ，取模后除以 2。|标准差有限且满足算符定义域条件。Δx 和 Δp 表示同一态的两种测量分布宽度。|canonical-commutator,robertson-bound|/Equimophysics/quantum-mechanics.html
+schrodinger|law|含时 Schrödinger 方程|iℏ∂ₜψ=Ĥψ；Ĥ=−ℏ²∇²/(2m)+V|量子动力学以 Hamilton 算符生成演化。对单粒子标量势模型，用位置表象中的动量平方表示动能项，得到 Laplace 算子。|非相对论示例。不同相互作用有相应的 Ĥ，演化方程本身是物理公设。|wavefunction,quantum-operators,kinetic-energy,laplacian|/Equimophysics/quantum-mechanics.html
+stationary-state|derived|定态与能量本征方程|Ĥu=Eu；ψ=u e⁻ⁱᴱᵗ⁄ℏ|对不显含时间的 Ĥ 令 ψ=u(x)g(t)，分离得到空间本征方程，以及 iℏg′=Eg 的时间指数。|时间无关 Ĥ。定态概率密度不随时间变化，叠加态可有时间干涉。|schrodinger,eigenvalue,euler|/Equimophysics/quantum-mechanics.html
+probability-current|derived|概率流与连续性|∂ₜρ+∇·j=0；j=(ℏ/m)Im(ψ*∇ψ)|将方程乘 ψ*，共轭方程乘 ψ，作差消掉实势能，剩余空间项可写成散度。|实标量势，给出的 j 不含磁矢势，边界无净流出时总概率守恒。|schrodinger,born-rule,product-rule,gradient|/Equimophysics/quantum-mechanics.html
+unitary-evolution|derived|时间演化的幺正性|U(t)=exp(−iĤt/ℏ)；U†U=I|在定常 Hamilton 算符的本征态上，U 只乘模为 1 的相位。对正交的能量分量作内积，相位成对抵消，归一化随时间保持。|此指数写法取时间无关的自伴 Ĥ。有限能级系统可直接对角化，一般情况使用自伴算符的谱分解。|stationary-state,hilbert-space,spectral-theorem|/Equimophysics/quantum-mechanics.html
+particle-in-box|derived|无限深势阱|Eₙ=n²π²ℏ²/(2mL²)；n=1,2,…|阱内 V=0，定态方程化为 u″+k²u=0。两端 u(0)=u(L)=0，只允许 sin(nπx/L)。把 k 代入自由能量关系。|一维宽 L、无限势垒的理想模型。|stationary-state,standing-wave,normalization|/Equimophysics/quantum-mechanics.html
+quantum-tunneling|derived|有限势垒隧穿|κ=√[2m(V₀−E)]/ℏ；T∝e⁻²κᵃ|E<V₀ 时势垒区定态方程给指数型解。跨两个边界匹配波函数和导数，在厚势垒极限中透射率有指数衰减因子。|一维矩形势垒、κa 较大时以指数为主。精确 T 还依赖边界匹配的系数。|stationary-state,probability-current,pde-boundary|/Equimophysics/quantum-mechanics.html
+quantum-oscillator|derived|量子谐振子与零点能|Eₙ=ℏω(n+1/2)|用 a、a† 表示位置和动量，通过 [x̂,p̂]=iℏ 得 [a,a†]=1。令 H=ℏω(a†a+1/2)，升降算符产生等间隔谱。|理想二次势，低温实验常检查高阶非谐修正。|harmonic-oscillator,stationary-state,canonical-commutator|/promax/topics/trapped-ion.html
+quantum-angular-momentum|derived|轨道角动量算符|L̂=r×p̂；[L̂ₓ,L̂ᵧ]=iℏL̂𝓏|将经典 r×p 中的动量换成位置表象微分算符。展开两个分量的算符乘积，使用位置与动量的对易关系。|三维单粒子轨道部分，循环置换 x、y、z 给出其余对易式。|angular-momentum,quantum-operators,canonical-commutator,orientation|/Equimophysics/quantum-mechanics.html
+spherical-harmonics|derived|球谐函数与角动量本征值|L̂²Yₗₘ=ℏ²l(l+1)Yₗₘ；L̂𝓏Yₗₘ=ℏmYₗₘ|分离方位角 φ，因 exp(imφ) 要单值而得整数 m。极角方程要求在球面两极正则，给出 l=0,1,… 且 ‖m‖≤l。|球面上的轨道角动量，径向因子可另外求解。|quantum-angular-momentum,eigenvalue,pde-boundary|/Equimophysics/quantum-mechanics.html
+spin|law|自旋与 Pauli 算符|Sᵢ=(ℏ/2)σᵢ；S𝓏=±ℏ/2|自旋是量子内禀角动量。自旋 1/2 的二维态空间中，Pauli 矩阵实现角动量对易关系，各方向测量有两个本征值。|自旋 1/2 子空间。其他自旋用不同维数的表示。|hilbert-state,rotation-representation,commutator,spectral-theorem|/Equimophysics/quantum-mechanics.html
+hydrogen|derived|氢样原子能级|Eₙ≈−13.6 eV·Z²/n²|对 Coulomb 中心势在球坐标分离变量。角向用球谐函数，径向束缚态的正则性和衰减条件给离散 n。|单电子离子，非相对论，采用无限核质量近似与中心 Coulomb 势。|coulomb,stationary-state,spherical-harmonics|/Equimophysics/atomic-physics.html
+atomic-transition|derived|能级跃迁与谱线|hν=Eᵢ−E𝒻（发射时）|能量守恒要求发射光量子能量等于能级差。跃迁是否容易发生还看耦合矩阵元、对称性与选择定则。|忽略反冲等修正。真实线宽还受寿命、Doppler 展宽和仪器影响。|hydrogen,photon-energy,bra-ket-expectation|/Equimophysics/atomic-physics.html
+molecular-spectrum|model|分子振动与转动谱|振动 ΔE≈ℏ√(k/μ)|固定核构型求电子势能，再对平衡键长附近作二阶近似。核相对运动是约化质量 μ 的振子。转动另用惯量量子化。|Born–Oppenheimer 和小振动近似。强非谐或电子态混合需修正。|taylor,quantum-oscillator,inertia-tensor,atomic-transition|
+tensor-product|def|复合态与量子纠缠|Hₐᵦ=Hₐ⊗Hᵦ；ψ≠a⊗b 可为纠缠态|用各子系统基底的张量积构成复合基。若纯态不能分解成两个态的简单乘积，称其纠缠。|对混合态要区分量子纠缠与经典统计相关。|hilbert-state,tensor,vector-axioms|/Equimophysics/quantum-information.html
+density-matrix|def|密度矩阵与约化态|ρ=Σpᵢ∣ψᵢ⟩⟨ψᵢ∣；ρₐ=Trᵦρₐᵦ|用概率加权各纯态投影。对未观测的 B 子系统取偏迹，保留 A 上可测的全部统计。|ρ 正半定且迹为 1。同一混合态可有多种分解。|tensor-product,bra-ket-expectation,expectation|/Equimophysics/quantum-information.html
+quantum-gate|def|量子门与幺正演化|U†U=I；∣ψ′⟩=U∣ψ⟩|封闭系统的门用保持内积和归一性的矩阵表示。复合门可用矩阵乘积与张量积组合。|测量、噪声与开放系统一般不只用幺正门描述。|hilbert-state,tensor-product,normalization|/Equimophysics/quantum-computing.html
+@thermal|温度、熵、统计与输运|amber
+state-variables|def|状态变量与热平衡温度|理想气体：pV=N kᴮT|用可重复测量的 T、p、V 和粒子数 N 描述平衡状态。式中理想气体状态方程是稀薄气体模型。|温度以 K 表示。真实气体靠近凝结或高密度时需要修正。|measurement-model,dimensions|/Equimophysics/thermal-physics.html
+first-law|law|热力学第一定律|dU=δQ−δW出|内能变化由传入热量减去系统对外做功得到。U 为状态函数，Q 与 W 依赖过程。|封闭系统，宏观动能与势能不变或已另计，热量正号取流入。|mechanical-energy,state-variables,force-work|/Equimophysics/thermal-physics.html
+second-law|law|热力学第二定律|ΔS孤立≥0|隔离条件下自发过程的熵不会减少，由此限制热量传递方向和热机效率。|宏观热力学描述，不把单次小体系涨落当成宏观规律的否定。|state-variables,first-law|/Equimophysics/thermal-physics.html
+entropy|def|熵与可逆热量|dS=δQᵣₑᵥ/T|在可逆路径中，热量除以绝对温度定义熵差。计算不可逆过程的熵差可换一条连接同样平衡态的可逆路径。|熵是状态函数。不能对任意不可逆路径直接使用等号。|second-law,integral,state-variables|/Equimophysics/statistical-mechanics.html
+carnot|derived|Carnot 效率|η=1−T꜀/Tₕ|可逆循环总熵变化为零，Qₕ/Tₕ=Q꜀/T꜀（热量取大小）。再用能量守恒 W=Qₕ−Q꜀ 除以 Qₕ。|两恒温热源的可逆热机，上限不代表实际热机可达到。|first-law,second-law,entropy|/Equimophysics/thermal-physics.html
+free-energy|def|Helmholtz 与 Gibbs 自由能|F=U−TS；G=U+pV−TS|用 Legendre 型变换把熵或体积的自然变量换为温度或压强。相应约束下比较自由能可判断平衡稳定性。|以平衡态及固定组成为例，根据控制变量选择势。|first-law,entropy,state-variables|/Equimophysics/statistical-mechanics.html
+boltzmann-entropy|law|Boltzmann 熵|S=kᴮ ln Ω|把宏观态可及的微观态数与熵联系。独立系统的状态数相乘，取对数后熵相加。|微正则等概率计数的形式。概率不等时需 Gibbs 熵表达。|entropy,probability-axioms,exponential-logarithm|/Equimophysics/statistical-mechanics.html
+canonical|derived|Boltzmann 权重与配分函数|pᵢ=e⁻ᵝᴱⁱ/Z；Z=Σe⁻ᵝᴱⁱ；β=1/(kᴮT)|体系取能量 Eᵢ 后，热库的可及状态数正比 eˢ热库/kᴮ。对热库熵作一阶展开并归一化，得到正则分布。|系统与大热库弱耦合，固定 T、V、N。|boltzmann-entropy,entropy,taylor,expectation|/Equimophysics/statistical-mechanics.html
+partition-observables|derived|由 Z 求内能和自由能|U=−∂lnZ/∂β；F=−kᴮT lnZ|对 Z 的 β 依赖求导，得到能量的加权平均。把正则分布代入 Gibbs 熵，化简 F=U−TS 得自由能。|正则系综，能谱在所求 β 范围内可视为不随 β 改变。|canonical,free-energy,chain-rule|/Equimophysics/statistical-mechanics.html
+quantum-statistics|derived|Fermi–Dirac 与 Bose–Einstein 占据|f(E)=1/[eᵝ⁽ᴱ⁻μ⁾±1]，费米 +、玻色 −|在巨正则描述中，每个单粒子能级按容许占据数求和。费米子只能 0 或 1，玻色子可多占据，得到不同平均值。|理想或有效非相互作用准粒子模型，热平衡。|canonical,expectation,hilbert-state,pauli|/Equimophysics/statistical-mechanics.html
+thermal-wavelength|derived|热 de Broglie 波长|λₜ=h/√(2πmkᴮT)|把自由粒子的 Boltzmann 权重在三维动量空间积分。单粒子平动配分函数为 V/λₜ³，给出比较波包重叠和粒子间距的尺度。|三维非相对论理想气体。数值系数取对应配分函数约定。|de-broglie,canonical,kinetic-energy,integral|/Equimophysics/low-temperature-physics.html
+bose-condensation|derived|Bose 凝聚条件|均匀三维理想气体：nλₜ³≈2.612|将化学势推向基态能量后，对激发态积分。激发态容量有限，多出的粒子进入基态，理想气体的临界常数为 ζ(3/2)。|均匀三维理想 Bose 气体的热力学极限。有限阱与相互作用会修正。|thermal-wavelength,quantum-statistics,chemical-potential,integral|/Equimophysics/low-temperature-physics.html
+phase-equilibrium|derived|两相平衡与相界斜率|dP/dT=ΔS/ΔV=ΔH/(TΔV)|两相的摩尔 Gibbs 自由能在共存线上相等，沿线求微分并用 dGₘ=−SₘdT+VₘdP。|一级相变共存线，取摩尔量且潜热 ΔH=TΔS。|free-energy,entropy,partial-derivative|/Equimophysics/thermal-physics.html
+ising|model|Ising 自旋模型|H=−JΣ邻近 sᵢsⱼ−hΣsᵢ；sᵢ=±1|用二值自由度和近邻相互作用描述集体排列。计算 Boltzmann 加权平均的磁化量和涨落，观察有序与无序。|是统计模型，J 与具体材料参数的对应需另行建立。|symmetry-group,canonical,expectation|/promax/topics/ising-scaling.html
+critical-scaling|model|临界指数与有限尺寸标度|ξ∼‖T−Tᶜ‖⁻ν|接近连续相变时关联长度增大。数值计算在有限尺度 L 中截断长程涨落，比较多个 L 并检验标度假设。|适用于相应普适类的临界区。拟合区间和有限尺寸会影响指数。|ising,monte-carlo,scaling-example|/promax/topics/ising-scaling.html
+scaling-example|model|无量纲化与相似性|Re=ρUL/μ|为速度、长度和时间选参考尺度，将各项改写成无量纲形式。惯性项与黏性项的系数比给出 Reynolds 数。|做相似比较还需检查边界条件及其他无量纲数。|dimensions,navier-stokes|/Equimophysics/fluid-mechanics.html
+fluid-continuity|derived|流体质量连续方程|∂ₜρ+∇·(ρv)=0|对固定控制体，把内部质量变化等同于穿过表面的负质量通量。用散度定理改写并利用控制体任意性。|无质量源。若密度为常数可化为 ∇·v=0。|mass,velocity,divergence-theorem,partial-derivative|/Equimophysics/fluid-mechanics.html
+euler-fluid|derived|无黏流体 Euler 方程|ρ(∂ₜv+(v·∇)v)=−∇p+ρf|取物质体应用牛顿第二定律。流体微团加速度用随体导数，表面压强给 −∇p。|连续介质、忽略黏性应力和其他复杂应力。|fluid-continuity,newton-2,gradient,chain-rule|/Equimophysics/fluid-mechanics.html
+bernoulli|derived|Bernoulli 关系|p+ρv²/2+ρgz=常数|稳态 Euler 方程投影到流线，代入 v dv/ds 并沿流线积分。重力为保守体力。|稳态、不可压、无黏，沿同一流线。穿泵、强耗散时不能直接套用。|euler-fluid,kinetic-energy,potential-energy,fundamental-calculus|/Equimophysics/fluid-mechanics.html
+stress|def|应力、应变与线弹性|t=σ·n；一维 σ=Eε|以单位面积的接触力定义牵引，应力张量把法向映成牵引。小形变的线性材料用弹性模量描述响应。|Cauchy 应力连续介质框架。线弹性仅适合小应变及相应材料。|tensor,newton-2,hooke|/Equimophysics/solid-mechanics.html
+navier-stokes|derived|Navier–Stokes 方程|ρDₜv=−∇p+μ∇²v+ρf|将流体牵引写成压强加黏性应力。在不可压常黏度 Newton 流体中，黏性应力散度化为 μ∇²v。|此式为不可压、常黏度形式。应同时满足质量连续方程和边初值。|fluid-continuity,euler-fluid,stress,pde-boundary|/Equimophysics/fluid-mechanics.html
+diffusion-equation|derived|Fick 通量与扩散方程|J=−D∇c；∂ₜc=D∇²c|采用梯度驱动的线性通量模型，代入局部守恒 ∂ₜc+∇·J=0。导热可用相同数学结构。|常扩散率、无源无整体对流。Fick 关系为经验构成假设。|fluid-continuity,gradient,taylor,pde-boundary|/neo/methods.html#pde
+diffusion-scale|derived|扩散长度与均方位移|一维 ⟨x²⟩=2Dt|对自由空间点源的扩散方程求解得高斯核，或直接对方程二次加权积分，得到均方位移的线性增长。|无限均匀空间、扩散系数恒定、初始局域。|diffusion-equation,expectation,integral|/Equimophysics/biophysics.html
+heat-flux|model|热流与 Fourier 导热|q=−κ∇T；α=κ/(ρcₚ)|线性导热通量与温度梯度反向。对能量守恒代入热容和通量，得常系数热扩散方程。|常密度和热容，无额外热源时为简单热方程。κ 是热导率。|first-law,gradient,diffusion-equation|/Equimophysics/thermal-physics.html
+@solid|晶格、声子、能带与拓扑|rose
+lattice|def|Bravais 晶格与平移矢量|R=n₁a₁+n₂a₂+n₃a₃，nᵢ∈ℤ|用三条独立实空间基矢的整数线性组合生成平移点阵。相加与取负仍在点阵中，给出离散平移群。|三维理想周期点阵。低维点阵用相应维数的基矢。|vector-axioms,symmetry-group|/Equimophysics/solid-state-physics.html
+crystal-basis|def|原胞与晶体基元|rⱼ,R=R+τⱼ；V原胞=‖a₁·(a₂×a₃)‖|一组基矢张成的平行六面体可平移铺满空间。指定原胞内基元的位置 τⱼ，将同一组基元复制到每个晶格矢量 R。|原胞的选择可变，体积相同；常规晶胞可包含多个原胞。|lattice,orientation,inner-product|/Equimophysics/solid-state-physics.html
+reciprocal-lattice|def|倒格矢与对偶基矢|aᵢ·bⱼ=2πδᵢⱼ；G=Σhⱼbⱼ|从 exp(iG·R)=1 出发，每条原始平移须对应 2π 的整数倍。取 aᵢ 的对偶基矢乘 2π，所有整数线性组合就构成倒格点阵。|使用角波数约定，bⱼ 量纲为长度的倒数。|lattice,inner-product,euler|/Equimophysics/solid-state-physics.html
+brillouin-zone|def|第一布里渊区|‖k‖≤‖k−G‖，对每个 G≠0|在倒空间找距原点最近的区域。边界在原点与某个非零倒格点之间的垂直平分面上。|这是倒格点阵的 Wigner–Seitz 原胞。边界上等价点按所选约定计数。|reciprocal-lattice,inner-product|/Equimophysics/solid-state-physics.html
+plane-spacing|derived|晶面间距与倒格方向|G·r=2πj ⇒ d=2π/‖G‖|相邻等相位晶面的相位差为 2π。沿法向 G 走一个面间距 d，点积改变 ‖G‖d，由此得到 d。|取标记该晶面族的倒格矢 G。若 G 取高阶倍数，面间距按其相位平面定义。|reciprocal-lattice,phase-difference,inner-product|/Equimophysics/solid-state-physics.html
+bragg|derived|Bragg 衍射与散射条件|2d sinθ=mλ；k′−k=G|相邻晶面贡献的几何路程差为 2d sinθ。也可把晶格散射振幅按 exp[i(k′−k)·R] 求和，倒格条件使其同相。|弹性散射、理想长程周期性。θ 为入射线与晶面的夹角。|reciprocal-lattice,plane-spacing,fringe-phase,fourier-transform|/Equimophysics/materials-characterization.html
+structure-factor|derived|结构因子与消光|F(G)=Σⱼfⱼ exp(iG·τⱼ)|将原子位置 R+τⱼ 代入散射指数，总振幅分为晶格求和与基元求和。基元相位可能相消，使某些满足倒格条件的反射消失。|运动学单次散射近似。强多重散射时须计入更多过程。|bragg,crystal-basis,superposition|/Equimophysics/materials-characterization.html
+lattice-defects|def|点缺陷、位错与空位扩散|Burgers 矢量：位错回路的闭合差|空位和间隙破坏局部占据，位错破坏晶格排列的闭合性。原子借空位跳迁可产生质量扩散。|缺陷浓度、应力、温度会改变有效输运系数。|lattice,diffusion-equation,stress|/Equimophysics/materials-physics.html
+phonon-dispersion|derived|晶格振动色散|ω(k)=2√(κ/m)·‖sin(ka/2)‖|写单原子链 m üⱼ=κ(uⱼ₊₁+uⱼ₋₁−2uⱼ)，代入平面波位移，利用 cos(ka)−1=−2sin²(ka/2)。|一维、仅最近邻、谐振近似、同质量。多原子基元可有光学支。|lattice,normal-modes,plane-wave,hooke|/Equimophysics/solid-state-physics.html
+phonon|derived|声子与振动量子|Eₙ(k)=ℏω(k)(n+1/2)|先把晶格振动分解为正常模，再把每个模式当量子谐振子。多一个振动量子使能量增加 ℏω。|稳定晶格的谐近似，非谐相互作用会导致散射和有限寿命。|phonon-dispersion,quantum-oscillator|/Equimophysics/solid-state-physics.html
+debye|model|Debye 热容|三维低温 Cᵥ∝T³|把低频声学支近似为线性色散，三维允许态计数给 g(ω)∝ω²。对 Bose 占据的能量积分，以 ℏω/kᴮT 作变量得到 U热∝T⁴，再求导。|低温晶格声子热容，忽略电子等其他贡献。|phonon,quantum-statistics,integral,derivative|/Equimophysics/solid-state-physics.html
+periodic-potential|model|晶格周期势的 Fourier 分量|V(r+R)=V(r)；V(r)=Σᴳ Vᴳ exp(iG·r)|把周期势投影到原胞内的周期指数函数。指数须在每个晶格平移上保持相同，允许的波矢因此是倒格矢 G。|理想周期性，Vᴳ 的大小和相位取决于材料与原点选择。|reciprocal-lattice,crystal-basis,fourier-series|/Equimophysics/solid-state-physics.html
+crystal-translation|derived|晶格平移的本征相位|Tᴿψ(r)=ψ(r+R)；Tᴿψ=exp(ik·R)ψ|周期势与平移动能项给 [Ĥ,Tᴿ]=0。平移彼此交换，存在共同本征分量。单位模相位在组合平移时相乘，因此由 exp(ik·R) 给出。|平移按正向 r+R 定义。k 与 k+G 给出等价的相位。|periodic-potential,stationary-state,commutator,euler|/Equimophysics/solid-state-physics.html
+bloch|theorem|Bloch 波函数|ψₙₖ(r)=exp(ik·r)uₙₖ(r)，u(r+R)=u(r)|把平移本征关系除以 exp[ik·(r+R)]。除去带有平移相位的平面波因子后，剩余部分在每个原始平移下周期重复。|理想周期单粒子或有效单粒子模型，k 可限制在第一布里渊区。|crystal-translation,brillouin-zone,wavefunction|/Equimophysics/solid-state-physics.html
+energy-band|derived|能带色散|Eₙ=Eₙ(k)；Ĥₖuₙₖ=Eₙ(k)uₙₖ|固定晶体波矢 k，把 Bloch 形式代入定态方程。剥去 exp(ik·r) 后，动量变成 −iℏ∇+ℏk。解原胞内周期本征问题，随 k 追踪第 n 支本征值。|周期有效单粒子模型。带隙要比较相邻能带的全区极值。|bloch,stationary-state,quantum-operators,pde-boundary|/Equimophysics/solid-state-physics.html
+near-free-gap|derived|近自由电子的区边劈裂|在简并点 ΔE≈2‖Vᴳ‖|在一维布里渊区边界，自由电子 k 与 k−G 具有相同能量。周期势的 Vᴳ 和其共轭构成二能级矩阵的非对角元，对角化得 E₀±‖Vᴳ‖。|弱周期势、孤立近简并二态。此式给局部劈裂，完整带隙需核对各 k 处的极值。|energy-band,periodic-potential,spectral-theorem,brillouin-zone|/Equimophysics/solid-state-physics.html
+tight-binding|model|紧束缚跃迁与带宽|一维单轨道 E(k)=ε₀−2t cos(ka)|用局域轨道构造 Bloch 叠加。保留左右最近邻跃迁 −t，两个相位 e±ⁱᵏᵃ 的和给余弦色散。|单轨道、最近邻、正交基近似。多轨道和长程跃迁改变带形。|bloch,eigenvalue,euler|/promax/topics/ssh-edge-states.html
+brillouin-velocity|derived|能带群速度|v=(1/ℏ)∇ₖEₙ(k)|对同一能带中 k 接近的 Bloch 分量组成的窄波包，用定态频率 ω=Eₙ(k)/ℏ 求包络速度。|单带窄波包，能量色散局部可微。|energy-band,group-velocity,stationary-state,gradient|/Equimophysics/semiconductor-physics.html
+effective-mass|derived|带曲率与有效质量|一维 1/m*=ℏ⁻²d²E/dk²|在单带半经典近似中，力给出 ℏ dk/dt=F。将能带速度沿时间求导，得到 F 的系数由色散的二阶导决定。|多维使用带曲率 Hessian 给逆质量张量。曲率可为负，空穴常使用相应的正质量描述。|brillouin-velocity,chain-rule,tensor|/Equimophysics/semiconductor-physics.html
+k-state-count|derived|k 空间态计数|每自旋态占 ΔkₓΔkᵧΔk𝓏=(2π)³/V|令波函数在长方盒各方向做周期延拓。exp(ikᵢLᵢ)=1 给 Δkᵢ=2π/Lᵢ，网格间隔的乘积就是每态占据的 k 体积。|三维大体积极限，体积 V=LₓLᵧL𝓏。简并度另计。|crystal-translation,brillouin-zone,pde-boundary|/Equimophysics/solid-state-physics.html
+dos|def|态密度|g(E)=Σₖ δ(E−Eₖ)|统计每个能量区间的允许态数。连续极限中，用 k 空间网格计数，再用 E(k) 将状态分到相应能量窗口。|指定维数、体积及自旋简并约定。不同色散与维数给不同幂律。|energy-band,k-state-count,integral|/Equimophysics/solid-state-physics.html
+fermi-level|derived|Fermi 能级与填充|T=0：E<E𝒻 占满，E>E𝒻 空|把 Fermi–Dirac 分布取零温极限。总电子数由占据数乘态密度积分给出，反过来约束化学势。|热平衡、费米统计，零温阶跃是极限。有限温度能级附近被热展宽。|quantum-statistics,dos,limit|/Equimophysics/solid-state-physics.html
+pauli|law|Pauli 不相容原理|每个单粒子态至多一个同类费米子|交换两个全同费米子使多体态符号改变。如果两个单粒子态完全相同，反对称组合为零。|用于全同费米子。态标签应包含自旋等完整量子数。|hilbert-state,superposition,tensor-product|/Equimophysics/quantum-mechanics.html
+magnetic-moment|derived|自旋磁矩与 Zeeman 劈裂|H_Z=−μ·B；ΔE=gμᴮB（电子自旋双支）|磁矩在外磁场中的势能由方向投影决定。取量子化轴沿场，对上下自旋本征态求能量差。|弱外场的简单自旋 1/2 模型，忽略其他劈裂和相互作用。|spin,potential-energy,eigenvalue|/Equimophysics/atomic-physics.html
+cooper-gap|model|Cooper 配对与超导能隙|BCS 激发 Eₖ=√(ξₖ²+Δ²)|在 Fermi 面附近，某些相互作用使反向动量的电子形成配对关联。对平均场的二分量矩阵对角化得到有隙谱。|弱耦合常规 BCS 示意。并非所有超导的配对机制都能如此归因。|fermi-level,phonon,tensor-product,spectral-theorem|/Equimophysics/superconductivity.html
+meissner|derived|Meissner 排磁与穿透深度|B(x)=B₀e⁻ˣ⁄λᴸ|London 模型把超流电流与电磁响应联系，结合静态 Maxwell 方程得到 ∇²B=B/λᴸ²。半空间选择衰减解。|局域 London、平面边界、无涡旋理想情形。排磁区别于单纯零电阻。|cooper-gap,ampere-maxwell,magnetic-gauss,pde-boundary|/Equimophysics/superconductivity.html
+berry-phase|def|Berry 相位|γ=i∮⟨uₖ∣∇ₖuₖ⟩·dk（模 2π）|沿闭参数路径比较相邻归一态的相位。扣除动力学相位后，留下几何相位。周期哈密顿量的 k 可作参数。|非简并、绝热闭路径的简单写法，选择规范时要处理接缝。|bloch,inner-product,normalization,gradient|/Equimophysics/topological-matter.html
+ssh-model|model|SSH 链与体边对应|q(k)=t₁+t₂e⁻ⁱᵏᵃ；绕行数由 q(k) 围原点次数给出|两亚晶格链的非对角跃迁分为胞内与胞间项。随 k 扫过布里渊区，复平面轨迹可绕过原点。相应终止与对称条件下出现边界态。|手征对称、固定胞与边界约定。带隙闭合点的拓扑指标不可用通常方式定义。|tight-binding,berry-phase,complex-number,symmetry-group|/promax/topics/ssh-edge-states.html
+chern-number|derived|Berry 曲率与 Chern 数|C=(1/2π)∫ᴮᶻ Ωₙ(k)d²k|将局部 Berry 连接取旋度得到曲率，在整个二维布里渊区积分。不同规范片的边界相位绕转保证整数。|孤立有隙能带的写法，多带需对占据子空间处理。|berry-phase,stokes-theorem,reciprocal-lattice|/Equimophysics/topological-matter.html
+quantum-confinement|derived|量子限域能级间隔|ΔE∼ℏ²/(m*L²)|缩小尺寸提高边界允许的最小波数，抛物近似下动能按 k² 增长。用有效质量代替自由质量即可估算间隔量级。|理想盒或有效质量近似，真实势垒与低维相互作用会修正。|particle-in-box,effective-mass,wavelength|/Equimophysics/nanophysics.html
+two-dimensional-dos|derived|二维电子态密度|二维抛物带 g(E)∝常数|单个状态在 k 空间占据固定面积。k 半径内的态数正比 k²，而抛物能带 E−E𝚌∝k²，两者换元后对 E 求导为常数。|理想二维抛物带，各子带阈值可使态密度出现阶跃。|dos,quantum-confinement,derivative|/Equimophysics/2d-materials.html
+exciton|model|激子与束缚光谱|E 光学≈E 带隙−E 束缚|电子与空穴吸引可形成束缚态。从带间阈值减去激子束缚能得到吸收线相对于带隙的位置。|有效质量示意。低维材料的屏蔽与相互作用需具体求解。|energy-band,coulomb,quantum-confinement,photon-energy|/Equimophysics/2d-materials.html
+@devices|载流子、结与器件|rose
+carrier-density|derived|电子与空穴密度|n=∫导带 g𝚌(E)f(E)dE；p=∫价带 gᵥ(E)[1−f(E)]dE|把导带可用态乘被占据概率，把价带可用态乘未占据概率，分别对能量求积分。|热平衡，能带和态密度依材料。非平衡需要准 Fermi 能级或输运方程。|energy-band,dos,fermi-level,integral|/Equimophysics/semiconductor-physics.html
+intrinsic-carrier|derived|本征载流子与质量作用|np=nᵢ²；nᵢ≈√(N𝚌Nᵥ)e⁻ᴱᵍ⁄²ᵏᴮᵀ|在非简并近似下，电子和空穴密度分别是依赖 Fermi 能级的指数。两式相乘消去 Fermi 能级，令 n=p 得本征密度。|同温、平衡、非简并近似。强掺杂需完整 Fermi–Dirac 计算。|carrier-density,canonical,energy-band|/Equimophysics/semiconductor-physics.html
+doping|model|施主、受主与电中性|p+Nᴰ⁺=n+Nᴬ⁻|掺杂在能带中引入供电子或接收电子的能级。对均匀宏观体材料，在平衡时用正负电荷平衡约束浓度。|体区近似电中性。结耗尽层等空间电荷区需 Poisson 方程。|carrier-density,charge,electric-gauss|/Equimophysics/semiconductor-materials.html
+drift-diffusion|derived|载流子漂移与扩散电流|Jₙ=qμₙnE+qDₙ∇n；Jₚ=qμₚpE−qDₚ∇p|电子和空穴在场下按迁移率漂移，并沿浓度负梯度扩散。分别用带符号电荷乘粒子通量，得到两种电流符号。|低场连续介质近似，q 为正的基本电荷。高场速度饱和等需修正。|carrier-density,lorentz-force,diffusion-equation,charge|/Equimophysics/semiconductor-physics.html
+recombination|model|复合与发光效率|弱注入下 Δn(t)≈Δn₀e⁻ᵗ⁄τ|若过剩载流子的净复合率近似正比于 Δn，解 dΔn/dt=−Δn/τ 得指数衰减。辐射复合占比关系到发光效率。|单时间常数近似。缺陷、Auger 与辐射过程可并存且不同阶。|carrier-density,rc-response,atomic-transition|/Equimophysics/luminescence.html
+pn-junction|derived|PN 结、耗尽层与内建电势|Vᵦᵢ≈(kᴮT/q)ln(NᴬNᴰ/nᵢ²)|接触后扩散留下离化杂质，形成电场。平衡 Fermi 能级统一，用两侧的非简并载流子关系求电势落差。耗尽宽度由电荷分布和 Gauss 定律约束。|理想突变结、完全离化、非简并、热平衡近似。|doping,intrinsic-carrier,drift-diffusion,electric-gauss|/Equimophysics/semiconductor-physics.html
+diode|derived|二极管电流方程|I=Iₛ[e^(qV/kᴮT)−1]|偏置改变结边缘的少子浓度。解中性区稳态扩散复合方程，再把两侧少子通量相加。|理想扩散主导、低注入，忽略串联电阻与耗尽区复合。|pn-junction,drift-diffusion,recombination,canonical|/Equimophysics/semiconductor-devices.html
+mosfet|model|MOS 电容与沟道反型|长沟道小 Vᴰˢ：Iᴰ≈μCₒₓ(W/L)(Vᴳˢ−Vₜ)Vᴰˢ|栅电压通过氧化层电容调节表面电势，超过阈值形成反型电荷。以局部沟道电荷乘漂移速度构成电流。|长沟道、强反型、小漏端电压。短沟道与临界附近需不同模型。|capacitance,doping,drift-diffusion|/Equimophysics/semiconductor-devices.html
+device-switching|derived|CMOS 开关能量与功耗|P动态≈α Cᴸ Vᴰᴰ² f|充放负载电容产生能量消耗。将一次完整充放电消耗 CᴸVᴰᴰ² 乘平均发生速率 αf。|理想全摆幅开关近似。总功耗还含短路和静态漏电。|mosfet,capacitance,frequency,power|/Equimophysics/integrated-circuits.html
+analog-feedback|derived|负反馈与闭环增益|A闭=A/(1+Aβ)|输出反馈 βy 并从输入中减去，写 y=A(x−βy)，移项求 y/x。|频变复增益情形还需稳定性与相位裕度分析。|kirchhoff,superposition,rc-response|/Equimophysics/analog-electronics.html
+boolean-gate|model|逻辑门与噪声容限|反相器：y=¬x|把连续输出电压分成可判定的高低电平，并规定未定义范围。用实测传输曲线的区间定义可容许噪声。|逻辑真值表需要符合时序与电平约束。|mosfet,device-switching|/Equimophysics/digital-electronics.html
+thin-film-growth|model|薄膜沉积与成核|厚度≈平均生长速率×时间|从界面成核、扩散和并合描述材料沉积。进入近稳态后可用平均速率估算厚度。|界面反应、生长温度和浓度改变微结构，不能仅用厚度判断质量。|lattice-defects,transport-balance,measurement-model|/Equimophysics/materials-preparation.html
+lithography|model|光刻分辨率与工艺窗口|CD≈k₁λ/NA|衍射与数值孔径决定成像空间频率范围。k₁ 汇集照明、掩模与光刻胶等工艺因素。|经验标度。并非只缩短波长即可保证制程良率。|rayleigh,thin-film-growth,thin-lens|/Equimophysics/semiconductor-process.html
+@space|时空、引力与宇宙观测|blue
+einstein-postulates|law|相对性原理与真空光速不变|惯性系中 c 相同|狭义相对论以惯性系中物理规律相同及真空光速不变为出发点。由此改变时间与空间的坐标关系。|惯性参考系与局部平直时空。|newton-1,em-wave|/Equimophysics/relativity.html
+lorentz-transform|derived|Lorentz 变换|x′=γ(x−vt)；t′=γ(t−vx/c²)|用时空均匀性取线性变换，要求光线 x=±ct 仍满足 x′=±ct′。再用逆变换与相对性得到 γ=1/√(1−v²/c²)。|两个惯性系沿 x 轴匀速相对运动，原点在 t=0 重合。|einstein-postulates,vector-axioms|/Equimophysics/relativity.html
+spacetime-interval|derived|时空间隔与固有时|c²dτ²=c²dt²−dx²−dy²−dz²|把 Lorentz 变换代入二次型得到同一间隔。沿类时轨迹开方并积分得到钟自身经历的时间。|此处用 +−−− 符号约定，dτ 只对应类时世界线。|lorentz-transform,tensor,integral|/Equimophysics/relativity.html
+four-momentum|derived|四动量与质能关系|E²=p²c²+m²c⁴；E静=mc²|四速度由位置四矢量对固有时求导。乘静质量得四动量，不变量 pᵐpₘ=m²c² 导出能量动量关系。|狭义相对论自由粒子。无质量粒子用 E=pc 及类光四动量，不能先定义其固有时速度。|spacetime-interval,momentum,tensor|/Equimophysics/relativity.html
+photon-momentum|derived|光子动量|pγ=h/λ₀|对无质量光子取 E=pc，将 E=hν 和 c=νλ₀ 代入得到动量大小。|真空单光子。介质中场与材料的动量分解需明确物理约定。|four-momentum,photon-energy,light-wavelength|/Equimophysics/atomic-physics.html
+equivalence-principle|law|等效原理|自由落体系局部恢复狭义相对论|在足够小的自由下落实验室，局域非引力实验近似像惯性实验室。潮汐效应显示引力场不能全局消去。|局域结论。有限尺度可测曲率和潮汐。|newton-2,universal-gravitation,einstein-postulates|/Equimophysics/relativity.html
+curvature|def|协变导数与时空曲率|∇ᵤv：考虑基底随位置的变化|用连接补足分量普通导数的坐标变换项。比较两个方向的协变导数次序可得到曲率算符。|在广义相对论通常使用度量相容、无挠 Levi-Civita 连接。|tensor,partial-derivative,commutator|/Equimophysics/relativity.html
+geodesic|derived|测地线与自由落体|d²xᵘ/dτ²+Γᵘₐᵦ(dxᵅ/dτ)(dxᵝ/dτ)=0|为有质量自由粒子取固有时作用量。对路径作变分，使速度协变导数为零，得到测地线方程。|测试粒子，忽略其自身场和非引力。光沿零测地线，用仿射参数。|equivalence-principle,spacetime-interval,curvature,variation|/Equimophysics/relativity.html
+einstein-field|law|Einstein 场方程|Gᵤᵥ+Λgᵤᵥ=(8πG/c⁴)Tᵤᵥ|选取由度量和曲率形成、协变散度为零的 Einstein 张量。以能量动量张量作为源。常系数由弱场牛顿极限标定，也可由 Einstein–Hilbert 作用量变分给出。|经典广义相对论的场方程。指定物质模型、初值和边界，极端量子区域需扩展。|curvature,equivalence-principle,universal-gravitation,variation|/Equimophysics/relativity.html
+schwarzschild|derived|Schwarzschild 半径|rₛ=2GM/c²|对球对称、静态真空场方程求解。用弱场质量 M 确定积分常数，度量系数 1−2GM/(rc²) 在 rₛ 为零，对应视界。|非旋转无电荷球对称真空解，坐标在视界处的发散不等于曲率发散。|einstein-field,geodesic|/Equimophysics/black-hole-physics.html
+gravitational-wave-strain|derived|引力波应变|h≈ΔL/L（应变定义）|在近平直时空写 g=η+h 并取线性阶，真空扰动可用波动方程描述。探测器比较两臂的差分长度或光学相位变化。|弱场扰动，仪器响应与波的偏振、方向和频率有关。|einstein-field,linear-wave-equation,taylor,michelson|/Equimophysics/relativity.html
+hydrostatic-balance|derived|静水与恒星压强平衡|dp/dr=−Gm(r)ρ(r)/r²|无宏观速度时，压力梯度平衡重力密度。球对称下，引力取决于半径 r 以内的质量。|Newton 场的球对称平衡。致密相对论星需相对论平衡方程。|euler-fluid,universal-gravitation,divergence-theorem|/Equimophysics/astrophysics.html
+redshift|def|红移|1+z=λ观测/λ发射|用已知谱线静止波长作基准。比较观测波长，得到红移 z。其原因可有宇宙膨胀、多普勒或引力效应。|确认谱线身份并校正仪器。不同红移机制的解释不能互换。|atomic-transition,light-wavelength,measurement-model|/Equimophysics/astrophysics.html
+friedmann|derived|Friedmann 方程与尺度因子|H²=8πGρ/3−kc²/a²+Λc²/3|将均匀各向同性的时空度量与理想流体源代入场方程，得到尺度因子 a(t) 的演化。这里 H=ȧ/a，ρ 为质量等效密度。|背景宇宙模型，ρ、压强和空间曲率的约定须一致。|einstein-field,symmetry-group,fluid-continuity|/Equimophysics/cosmology.html
+cosmological-redshift|derived|宇宙膨胀红移|1+z=a观测/a发射|沿同一路径比较两个相邻光波峰。共动距离固定，沿零测地线的 ∫c dt/a 相等，得到周期与尺度因子成比例。|均匀膨胀背景与共动源。局域本动和引力因素需另外估算。|redshift,friedmann,geodesic,integral|/Equimophysics/cosmology.html
+@nuclear|核结构、散射与等离子体|violet
+binding-energy|derived|核质量亏损与结合能|B=[Zmₚ+(A−Z)mₙ−m核]c²|按质能关系比较分离核子与束缚核的静质量。差值等于把核完全分离所需的能量。|公式用核质量，若用原子质量应一致处理电子质量和结合。|four-momentum,mechanical-energy|/Equimophysics/nuclear-physics.html
+decay|model|指数衰变与半衰期|N=N₀e⁻λᵗ；t₁⁄₂=ln2/λ|假设每个未衰变核在单位时间内的衰变概率恒定，期望数量满足 dN/dt=−λN。积分并令 N/N₀=1/2。|独立单一衰变道的总体平均。多母体或多阶段衰变另建模型。|probability-axioms,expectation,derivative,exponential-logarithm|/Equimophysics/nuclear-physics.html
+cross-section|def|散射截面与事件率|R=ℒσ|把单位入射通量产生的事件与有效面积联系。实验中瞬时亮度乘反应截面给事件率，效率和本底要另计。|指定能量、过程及接受区间。总截面和微分截面意义不同。|charge,measurement-model,dimensions|/Equimophysics/particle-physics.html
+rutherford|derived|Rutherford 散射|dσ/dΩ∝sin⁻⁴(θ/2)|经典库仑斥力下，用能量与角动量守恒关联偏心距 b 和散射角 θ。从入射环形面积换元为单位立体角得到角分布。|点样中心、重靶、非相对论弹性散射。有限核形状和屏蔽会改变分布。|cross-section,coulomb,angular-conservation,mechanical-energy|/Equimophysics/nuclear-physics.html
+reaction-q|derived|核反应 Q 值|Q=(Σm初−Σm末)c²|把总能量拆成静能和动能。由能量守恒，静能差等于动能和其他辐射可分配的能量。|含所有反应产物。阈能还由动量守恒与选择规则决定。|binding-energy,four-momentum,momentum-conservation|/Equimophysics/nuclear-physics.html
+pair-creation|derived|粒子产生的运动学阈值|质心系 √s≥Σm末c²|用初始总四动量的不变量计算质心总能量。阈点末态相对运动趋零，因此至少需要末态静质量能之和。|运动学允许不保证反应发生，还需满足守恒量与相互作用选择规则。|four-momentum,momentum-conservation|/Equimophysics/particle-physics.html
+debye-shielding|derived|Debye 屏蔽长度|λᴰ=√[ε₀kᴮT/(n₀q²)]（单响应组分）|用 Boltzmann 密度线性化电势对电荷分布的影响，代入 Poisson 方程得到带衰减长度的方程。|电势小、近热平衡，该式只计一种响应组分，其他组分可共同贡献屏蔽。|canonical,electric-gauss,taylor|/Equimophysics/plasma-physics.html
+cyclotron|derived|回旋频率与回旋半径|ω𝚌=‖q‖B/m；rᴸ=v⊥/ω𝚌|均匀磁场中，Lorentz 力垂直于横向速度并充当向心力，令 ‖q‖v⊥B=mv⊥²/r。|非相对论、均匀静态磁场。沿场速度不受此磁力改变。|lorentz-force,centripetal,newton-2|/Equimophysics/plasma-physics.html
+plasma-frequency|derived|等离子体频率|ωₚ²=nₑe²/(mₑε₀)|小幅位移造成电荷分离，Gauss 定律给位移正比回复场。将回复力代入牛顿方程，得到电子集体振荡。|冷电子流体、固定离子背景、线性静电近似。|electric-gauss,charge,fluid-continuity,harmonic-oscillator|/Equimophysics/plasma-physics.html
+fusion-balance|model|聚变反应率与能量平衡|R₁₂=n₁n₂⟨σv⟩（不同组分）|对粒子对的相对速度分布平均碰撞截面乘速度，再乘两组密度。用反应释能与各种输运损失比较系统能量收支。|取统计平均的均匀示意。同种组分计数需 1/2，功率平衡取决于实际等离子体。|cross-section,reaction-q,expectation,first-law,plasma-frequency|/Equimophysics/fusion-physics.html
+@frontier|量子场、规范与有效理论|violet
+field-modes|derived|场的正常模|φ(r,t)=Σ qₖ(t)uₖ(r)|对线性场的空间算符求本征模式。用正交性投影后，各系数满足独立演化方程，适当条件下表现为振子。|线性模型、良定边界及完备模式。相互作用一般把模式耦合。|normal-modes,orthogonal-projection,pde-boundary|/Equimophysics/quantum-field-theory.html
+field-quantization|model|自由场的模量子化|H=Σₖ ℏωₖ(a†ₖaₖ+1/2)|对自由玻色场的正常模施量子谐振子代数。产生与湮灭算符改变模式占据，建立粒子数的描述。|自由玻色场的示例。相互作用、费米场和真空能须另行处理。|field-modes,quantum-oscillator,commutator|/Equimophysics/quantum-field-theory.html
+propagator|def|Green 函数与传播子|L G(x,x′)=δ(x−x′)|用单位点源定义线性算符的逆核。对源做积分叠加，得到满足给定边界或因果条件的解。量子场的传播子有相应逆算符结构。|同一算符可有不同边界或时间规定的核，延迟传播子和 Feynman 传播子须区分。|pde-boundary,superposition,fourier-transform,field-modes|/Equimophysics/quantum-field-theory.html
+gauge-phase|derived|局域相位与协变导数|ψ′=eⁱᵠχψ；Dᵤ=∂ᵤ−iqAᵤ（自然单位）|普通导数作用于局域相位会多出 ∂χ。令 A′=A+∂χ，由额外项抵消得到 D′ψ′=eⁱᵠχDψ。|这里选择 Abelian U(1) 与 ℏ=1 的符号约定。非 Abelian 理论的 A 是 Lie 代数值。|wavefunction,symmetry-group,product-rule,euler|/Equimophysics/gauge-theory.html
+field-strength|derived|曲率形式的场强|[Dᵤ,Dᵥ]=−iqFᵤᵥ；Fᵤᵥ=∂ᵤAᵥ−∂ᵥAᵤ（U(1)）|对两个方向的最小耦合导数作对易。二阶偏导相消，剩下的反对称组合是场强，包含电场和磁场的张量表达。|上述展开用 Abelian 理论。非 Abelian 情形还含规范势对易项。|gauge-phase,commutator,tensor,electrodynamic-potential|/Equimophysics/gauge-theory.html
+renormalization|model|重整化群与有效耦合|β(g)=dg/dlnμ|调整分辨尺度 μ 并重新定义耦合，使低能描述保留同一组可观测预测。固定点对应 β=0，扰动决定哪些项在新尺度重要。|具体 β 函数依模型与方案。有效理论在其截止尺度以下使用。|field-quantization,dimensions,taylor,critical-scaling|/Equimophysics/quantum-field-theory.html
+conformal-scaling|derived|尺度维数与共形二点函数|⟨O(x)O(0)⟩∝1/‖x‖²Δ|平移和旋转约束相关函数只依赖距离。若标量算符在缩放下具有维数 Δ，缩放关系固定二点函数的幂律。|同维标量初级算符、欧氏平直空间的简例。尺度不变性并非在所有条件下自动推出共形不变。|symmetry-group,renormalization,expectation|/Equimophysics/conformal-field-theory.html
+topological-action|model|Chern–Simons 作用量|Abelian：S=(k/4π)∫ A∧dA|用微分形式把规范势与场强配对积分。作用量不显式依赖度量，提供描述部分有隙二维物态拓扑响应的有效框架。|三维时空。边界与大规范变换需单独处理，不能仅凭公式忽略边界自由度。|field-strength,stokes-theorem,chern-number|/Equimophysics/tqft.html
+string-worldsheet|model|弦世界面与振动模|Xᵘ=Xᵘ(τ,σ)|用两个参数描述弦扫过的世界面。在适当的规范和背景下，把坐标场展开为满足开弦或闭弦边界条件的振动模。|候选理论的简化示意，量子一致性、约束和背景条件不可省略。|variation,field-modes,conformal-scaling|/Equimophysics/string-theory.html
+planck-scale|derived|Planck 长度|ℓₚ=√(ℏG/c³)|令 ℏ、G、c 的幂次相乘后量纲为长度。比较 M、L、T 的指数即可解得这一尺度。|量纲推得候选尺度。它本身不证明时空离散，也不选择量子引力理论。|dimensions,universal-gravitation,einstein-postulates,photon-energy|/Equimophysics/quantum-gravity.html
+black-hole-entropy|law|黑洞温度与面积熵|Schwarzschild：Tₕ=ℏc³/(8πGMkᴮ)；S=kᴮA/(4ℓₚ²)|在经典黑洞背景上处理量子场，给出 Hawking 温度。结合能量变化与热力学关系，得到熵与视界面积成正比。|半经典近似、孤立非旋转黑洞的温度。微观熵解释依理论。|schwarzschild,field-quantization,planck-scale,first-law,entropy|/Equimophysics/black-hole-physics.html
+@applications|输运、生命、地球与仪器|jade
+transport-balance|derived|局部守恒与源项|∂ₜa+∇·Jₐ=sₐ|对控制体算内部变化、边界流量和内部产生项，用散度定理将边界积分转成局部通量散度。|量 a 与 Jₐ 的定义要一致。边界通量不能被源项替代。|fluid-continuity,divergence-theorem,first-law|/Equimophysics/fluid-mechanics.html
+finite-volume|derived|有限体积守恒离散|aᵢⁿ⁺¹=aᵢⁿ−(Δt/ΔVᵢ)Σ净流出+Δt sᵢ|对每个网格体积分局部守恒方程，以面通量近似边界积分。相邻格共享通量，在总和中相消。|数值通量、边界处理和时间步影响稳定性及精度。|transport-balance,divergence-theorem,euler-step,convergence-order|/Equimophysics/cfd.html
+brownian-motion|derived|布朗运动与 Einstein 关系|D=μkᴮT|热平衡时，场导致的漂移通量与扩散通量相抵消。代入平衡 Boltzmann 分布，可关联扩散率与迁移率。|近热平衡、线性响应、过阻尼的经典示意。主动驱动体系可破坏该关系。|diffusion-equation,canonical,transport-balance|/Equimophysics/biophysics.html
+membrane-potential|derived|离子平衡与 Nernst 电势|V内−V外=(kᴮT/zq)ln(c外/c内)|令膜两侧该离子的电化学势相等。浓度贡献 kᴮT ln c 与电势能差 zqΔV 抵消，解出电压。|膜对目标离子可透，平衡及理想稀溶液近似。多离子非平衡需其他模型。|canonical,electric-field,diffusion-equation,chemical-potential|/Equimophysics/biophysics.html
+chemical-potential|def|化学势|μ=(∂G/∂N)ₜ,ₚ|在恒温恒压下增加少量粒子，用 Gibbs 自由能变化率定义化学势。不同区域可交换粒子时，以双方化学势相等作为平衡条件。|多组分需对目标组分求偏导并固定其他组分。|free-energy,partial-derivative|/Equimophysics/statistical-mechanics.html
+radiative-transfer|model|辐射转移与光学深度|dIν/ds=−ανIν+jν；纯吸收 Iν=Iν₀e⁻τ|取光路小段。吸收损失与当前强度成正比，发射作为源项。无发射时积分衰减系数得光学深度 τ。|无散射耦合的简单形式。含散射时要对入射方向和频率适当积分。|photon-energy,light-frequency,transport-balance,exponential-logarithm|/Equimophysics/radiation-processes.html
+blackbody|derived|黑体谱与 Wien 移动|Bν=2hν³/[c²(eʰν⁄ᵏᴮᵀ−1)]|用电磁驻波数出真空腔的模式，再乘每模的 Bose 平均能量。把能量密度换为谱辐亮度。对指定谱变量求极大可得峰值关系。|热平衡黑体。按 ν 与按 λ 表示的谱峰位置应分别极大化，不能直接互换。|standing-wave,photon-energy,quantum-statistics,intensity|/Equimophysics/radiation-processes.html
+ultrasound-echo|derived|超声回波定位|d≈cₛΔt/2|在均匀近似下，脉冲到界面再返回的路径为 2d。将时延乘声速并除以二，估计界面深度。|直线路径、已知声速。组织与地层中的多路径和速度变化会产生误差。|acoustic-speed,measurement-model,phase-velocity|
+seismic-travel|model|地震波走时反演|t≈∫路径 ds/v(s)|在高频射线近似下，沿路径累积局部传播时间。用多组源与台站观测限制速度分布。|路径和速度可能耦合。反演常非唯一，需要正则化和独立约束。|stress,linear-wave-equation,integral,least-squares|
+geostrophic|derived|地转平衡|f k̂×v≈−∇ₕp/ρ；f=2Ωsinφ|在随地球转动的参考系加入 Coriolis 加速度。大尺度、低 Rossby 数时，水平压力梯度近似平衡旋转项。|远离赤道、忽略显著摩擦和随体加速度的近似。|navier-stokes,angular-velocity,orientation,hydrostatic-balance|
+radiative-balance|model|行星能量收支|σTₑ⁴≈(1−A)S₀/4|表面或有效辐射层向外发射能量。将吸收的太阳辐射截面积 πR² 除以全球辐射面积 4πR²，再与黑体辐射平衡。|稳态理想整体模型。Tₑ 是有效辐射温度，不能直接当作地表温度。|blackbody,first-law,intensity|

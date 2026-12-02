@@ -8,7 +8,7 @@
 - `learn.html`：单摆六环节路线，包含先修自测、推导、分层提示、小角度理想模型、CSV 拟合、迁移练习与反思。
 - `journal.html`：路线草稿、自评完成、手动重返日期、问题记录编辑/删除、JSON 备份恢复及 Markdown 导出。
 - `resources.html`：十个子站的精选目录，可搜索与筛选。Pro、Mini 当前链接到仓库。
-- `physics-map.html`：物理学综合思维导图。按学科浏览矩形主题，检索知识点，查看先修、共用方法与应用关系。关闭 JavaScript 时仍可展开各主题的关系列表。
+- `physics-map.html`：物理学综合思维导图。在同一张可缩放画布上查看全图、一个概念的直接连接与逐级推导依据。可按概念名和公式检索，文字索引也可独立使用。
 - `blueprint.html`：保留完整的终身学习建设理念和后续路线。
 
 本轮完成的是首条可用学习路线与网站基础功能；完整学科课程、跨站全文检索、统一账号同步与自动推荐尚未实现，页面如实标明。
@@ -33,17 +33,18 @@
 
 ## 验证
 
-导图主题与关系分别写在 `data/physics-topics.txt` 和 `data/physics-relations.txt`。修改后运行 `python3 tools/build_physics_map.py`，将生成的 `physics-map.html` 一并提交。`python3 tools/build_physics_map.py --check` 可核对已提交页面是否与数据一致。
+`data/physics-topics.txt` 收录概念的公式、推导、适用条件与直接依据。`data/physics-relations.txt` 补充依据说明、应用和类比。运行 `python3 tools/build_physics_map.py` 校验节点引用和推导环路，并重新生成 `physics-map.html`。
 
 ```sh
 node --test tests/core.test.mjs
+python3 tools/build_physics_map.py --check
 python3 tests/links.py
 python3 tests/browser.py
 ```
 
 核心测试使用 Node 标准库，验证比例关系、拟合结果、无效输入和记录保护。
 链接检查验证本地文件与锚点；存在相邻子站 checkout 时也验证跨站目标。
-浏览器测试使用 Python Playwright 和 `/usr/bin/chromium`（当前云环境已提供），自行启动临时 HTTP 服务。覆盖五个页面的桌面/手机布局、六步学习记录、诊断与拟合、备份恢复、搜索、无脚本阅读和保存失败提示。所有测试用临时浏览器上下文，不接触真实用户记录。
+浏览器测试使用 Python Playwright 和 `/usr/bin/chromium`，自行启动临时 HTTP 服务。覆盖六个页面的桌面和手机布局，以及导图的公式搜索、溯源、缩放、直达链接和文字索引。学习记录、诊断与拟合、备份恢复和保存失败提示也在临时浏览器上下文中验证。
 
 ## 部署
 
