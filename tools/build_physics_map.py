@@ -140,8 +140,8 @@ def render():
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="可缩放的物理学概念图，从公式、定义和公设追溯物理推导。">
   <title>物理学综合思维导图 · 一生的物理</title>
-  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/physics-map.css">
-  <script src="assets/physics-map.js" type="module"></script>
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/physics-map.css?v=2">
+  <script src="assets/physics-map.js?v=2" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -168,21 +168,30 @@ def render():
       <div class="map-starters" aria-label="从这些概念开始">{starts}</div>
       <div class="map-workspace">
         <section class="map-board" aria-labelledby="map-board-title">
-          <div class="map-board-head"><h2 id="map-board-title">概念画布</h2><p id="map-graph-status" role="status"></p><button type="button" id="map-open-formula" class="map-text-button">查看公式 ↓</button></div>
+          <div class="map-board-head">
+            <div><h2 id="map-board-title" tabindex="-1">概念图</h2><p id="map-graph-status" role="status"></p></div>
+            <div class="map-board-actions">
+              <button type="button" id="map-expand-catalog" class="map-text-button" aria-expanded="false" aria-controls="map-catalog" hidden>展开全部知识点</button>
+              <button type="button" id="map-all-zones" class="map-text-button" hidden>← 全部分区</button>
+              <label id="map-depth-control" hidden><span>展开依据</span><select id="map-depth"><option value="2">近两层</option><option value="4">近四层</option><option value="all">全部层级</option></select></label>
+              <button type="button" id="map-open-formula" class="map-text-button" hidden>查看公式 ↓</button>
+            </div>
+          </div>
+          <div id="map-catalog" hidden></div>
           <p class="map-sr" id="map-gestures">拖动画布移动。用加减按钮缩放。画布获焦时可用方向键移动、加减键缩放、0 键适配视图。选中概念可在说明区域浏览连接。</p>
-          <div class="map-viewport" id="map-viewport" role="region" aria-label="可拖动和缩放的矩形概念图" aria-describedby="map-gestures" tabindex="0">
+          <div class="map-viewport" id="map-viewport" role="region" aria-label="可拖动和缩放的概念图" aria-describedby="map-gestures" tabindex="0" hidden>
             <canvas id="map-edges" aria-hidden="true"></canvas><div id="map-world"></div>
           </div>
-          <div class="map-board-foot">
+          <div class="map-board-foot" id="map-board-foot" hidden>
             <div class="map-legend" aria-label="连线图例"><span class="basis">直接依据</span><span class="application">应用</span><span class="analogy">类比</span></div>
             <div class="map-zoom" role="group" aria-label="画布缩放"><button type="button" id="map-out" aria-label="缩小">−</button><output id="map-scale">100%</output><button type="button" id="map-in" aria-label="放大">+</button><button type="button" id="map-fit">适配</button></div>
           </div>
         </section>
-        <aside class="map-inspector" aria-labelledby="map-selected-title">
+        <aside class="map-inspector" id="map-details" aria-labelledby="map-selected-title" hidden>
           <div class="map-inspector-body" id="map-inspector"></div>
         </aside>
       </div>
-      <p class="map-hint">拖动画布，点矩形查看公式。「追溯依据」逐级展开公式用到的定义和结论，箭头由依据指向结果。物理定律或公设是独立前提，其入线说明表述用了哪些量。</p>
+      <p class="map-hint" id="map-hint" hidden></p>
     </section>
     <section class="map-index" id="map-index" aria-labelledby="map-index-title">
       <h2 id="map-index-title">文字索引</h2>

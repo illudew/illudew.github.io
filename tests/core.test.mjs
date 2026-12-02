@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {period,fitCSV} from '../assets/physics.mjs';
 import {emptyState,validateState,createStore,KEY} from '../assets/store.mjs';
+import {connectionsFor,directGraph,traceGraph,wireLayout,NODE_WIDTH,NODE_HEIGHT} from '../assets/physics-map-layout.mjs';
 const csv=readFileSync(new URL('../data/pendulum.csv',import.meta.url),'utf8');
 const memory=()=>{const data=new Map();return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};};
 test('period has correct length and gravity scaling',()=>{
@@ -49,4 +50,27 @@ test('backup validation rejects malicious keys and invalid records',()=>{
  assert.throws(()=>validateState({...next,entries:[...next.entries,...next.entries]}));
  assert.throws(()=>validateState({version:1,entries:[],lessons:{unknown:{note:'x'}}}));
  assert.throws(()=>validateState({version:1,entries:[],lessons:{observe:{note:'',complete:true,updated:null,due:null}}}));
+});
+
+test('map routes stay outside concept cards on desktop and mobile', () => {
+  const html = readFileSync(new URL('../physics-map.html', import.meta.url), 'utf8');
+  const {edges, nodes} = JSON.parse(html.match(/id="map-data">([^<]*)<\/script>/)[1]);
+  for (const id of Object.keys(nodes)) {
+    const direct = directGraph(id, connectionsFor(id, edges));
+    const trace = traceGraph(id, edges, Infinity);
+    for (const graph of [direct, trace]) for (const vertical of [false, true]) {
+      const {routes, positions} = wireLayout(graph, vertical);
+      assert.equal(routes.length, graph.links.length);
+      for (const {link, points} of routes) for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i];
+        const left = Math.min(a.x, b.x), right = Math.max(a.x, b.x);
+        const top = Math.min(a.y, b.y), bottom = Math.max(a.y, b.y);
+        for (const [other, box] of positions) {
+          const passesThrough = left < box.x + NODE_WIDTH && right > box.x &&
+            top < box.y + NODE_HEIGHT && bottom > box.y;
+          if (passesThrough) assert.fail(`${id}: ${link.from} → ${link.to} intersects ${other}`);
+        }
+      }
+    }
+  }
 });

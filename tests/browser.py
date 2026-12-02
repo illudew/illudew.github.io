@@ -43,7 +43,22 @@ try:
         page.goto(base + '/')
         page.get_by_role('link', name='探索物理导图').click()
         assert page.url.endswith('/physics-map.html')
+        catalog = json.loads(page.locator('#map-data').text_content())
+        assert page.locator('#map-catalog .map-area:visible').count() == len(catalog['zones'])
+        assert page.locator('#map-viewport').is_hidden()
+        page.locator('#map-expand-catalog').click()
+        assert page.locator('#map-catalog .map-node').count() == len(catalog['nodes'])
+        assert page.locator('#map-viewport').is_hidden()
+        page.locator('#map-expand-catalog').click()
+        page.locator('#map-catalog [data-zone="light"]').click()
+        assert page.locator('#map-catalog .map-node').count() == len(catalog['zones']['light']['nodes'])
+        page.locator('#map-catalog [data-select="light-wavelength"]').click()
         assert page.locator('#map-selected-title').inner_text() == '光的波长'
+        assert page.locator('#map-viewport').is_visible()
+        page.go_back()
+        page.locator('#map-catalog [data-zone="light"]').wait_for()
+        assert page.url.endswith('/physics-map.html')
+
         page.locator('#map-query').fill('傅里叶变换')
         assert page.locator('#map-results button').first.get_attribute('data-select') == 'fourier-transform'
         page.locator('#map-query').fill('L=r×p')
@@ -54,34 +69,40 @@ try:
         assert '叉积' in page.locator('#map-inspector .map-explanation').inner_text()
         page.locator('[data-mode="trace"]').click()
         assert page.locator('#map-world [data-select="vector-axioms"]').count() == 1
+        assert page.locator('#map-world [data-select="real-completeness"]').count() == 0
+        page.locator('#map-depth').select_option('all')
         assert page.locator('#map-world [data-select="real-completeness"]').count() == 1
         page.locator('[data-mode="all"]').click()
-        concept_count = len(json.loads(page.locator('#map-data').text_content())['nodes'])
-        assert page.locator('#map-world .map-node').count() == concept_count
-        assert page.locator('#map-world .map-area').count() == 14
-        page.wait_for_function('parseInt(document.querySelector("#map-scale").value) < 35')
-        overview_scale = int(page.locator('#map-scale').inner_text().rstrip('%'))
+        assert page.locator('#map-catalog .map-area:visible').count() == len(catalog['zones'])
         page.locator('#map-zone').select_option('solid')
-        page.wait_for_function('(scale) => parseInt(document.querySelector("#map-scale").value) > scale', arg=overview_scale)
-        zone_scale = int(page.locator('#map-scale').inner_text().rstrip('%'))
+        assert page.locator('#map-catalog .map-node').count() == len(catalog['zones']['solid']['nodes'])
+        page.locator('#map-all-zones').click()
+        assert page.locator('#map-catalog [data-zone="solid"]').is_visible()
+        page.locator('#map-catalog [data-zone="solid"]').click()
+        page.locator('#map-catalog [data-select="energy-band"]').click()
+        assert page.locator('#map-selected-title').inner_text() == '能带色散'
+        page.evaluate('() => new Promise(done => requestAnimationFrame(done))')
+        scale = int(page.locator('#map-scale').inner_text().rstrip('%'))
         page.locator('#map-in').click()
-        page.wait_for_function('(scale) => parseInt(document.querySelector("#map-scale").value) > scale', arg=zone_scale)
+        page.wait_for_function('(scale) => parseInt(document.querySelector("#map-scale").value) > scale', arg=scale)
         transform = page.locator('#map-world').evaluate('element => element.style.transform')
         page.locator('#map-viewport').press('ArrowRight')
         page.wait_for_function('(previous) => document.querySelector("#map-world").style.transform !== previous', arg=transform)
         page.go_back()
-        assert page.url.endswith('/physics-map.html')
-        assert page.locator('#map-selected-title').inner_text() == '光的波长'
+        assert page.url.endswith('#concept-angular-momentum')
+        assert page.locator('#map-selected-title').inner_text() == '角动量'
         page.set_viewport_size({'width': 390, 'height': 844})
         page.goto(base + '/physics-map.html#concept-wavefunction')
         assert page.locator('#map-selected-title').inner_text() == '波函数'
         page.locator('[data-mode="trace"]').click()
+        page.locator('#map-depth').select_option('2')
         assert page.locator('#map-world [data-select="hilbert-state"]').count() == 1
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         page.set_viewport_size({'width': 1440, 'height': 900})
         page.goto(base + '/physics-map.html#topic-solid-state-physics')
         assert '能带' in page.locator('#map-selected-title').inner_text()
         page.locator('[data-mode="trace"]').click()
+        page.locator('#map-depth').select_option('all')
         assert page.locator('#map-world [data-select="crystal-translation"]').count() == 1
         assert page.locator('#map-world [data-select="group-axioms"]').count() == 1
         plain_map = browser.new_context(java_script_enabled=False, reduced_motion='reduce')
@@ -91,7 +112,7 @@ try:
         fallback.locator('#concept-double-slit summary').click()
         assert fallback.locator('#concept-double-slit a[href="#concept-fringe-phase"]').is_visible()
         plain_map.close()
-        print('PASS: concept map formula search, tracing, all nodes, zone zoom, pan, history, deep links and no-JS reading')
+        print('PASS: map atlas, zone navigation, formula search, trace depth, zoom, pan, history and no-JS reading')
 
         page.goto(base + '/learn.html', wait_until='networkidle')
         assert '9.809277602' in page.locator('#fit-summary').inner_text()

@@ -1,4 +1,4 @@
-import { NODE_WIDTH, NODE_HEIGHT, overviewLayout, connectionsFor, traceLayers, directLayers, localLayout } from './physics-map-layout.mjs';
+import { NODE_WIDTH, NODE_HEIGHT, connectionsFor, traceGraph, directGraph, wireLayout } from './physics-map-layout.mjs?v=2';
 
 const get = id => document.getElementById(id);
 const {nodes, zones, edges, kinds} = JSON.parse(get('map-data').textContent);
@@ -8,9 +8,15 @@ const world = get('map-world');
 const canvas = get('map-edges');
 const ctx = canvas.getContext('2d');
 const inspector = get('map-inspector');
+const catalog = get('map-catalog');
+const workspace = app.querySelector('.map-workspace');
+const boardTitle = get('map-board-title');
+const status = get('map-graph-status');
 const search = get('map-query');
 const results = get('map-results');
 const zoneSelect = get('map-zone');
+const depthSelect = get('map-depth');
+const expandCatalog = get('map-expand-catalog');
 
 const aliases = [
   [/傅[里立]叶/g, 'fourier'], [/薛定谔/g, 'schrodinger'], [/布洛赫/g, 'bloch'],
@@ -32,18 +38,36 @@ const legacy = {
   'topic-scaling':'dimensions', 'topic-signals':'sampling',
   'topic-soft-matter':'brownian-motion', 'topic-transport':'diffusion-equation',
 };
-const colors = {basis:'#276fa4', application:'#247357', analogy:'#8150a9'};
+const colors = {basis:'#346e8a', application:'#368065', analogy:'#8966a1'};
+const atlasAreas = [
+  ['math', 3, '向量 · 导数 · Fourier 变换'],
+  ['motion', 3, '速度 · 力矩 · 角动量'],
+  ['waves', 3, '周期 · 频率 · 波长'],
+  ['light', 3, '折射 · 干涉 · 衍射'],
+  ['measure', 2, '采样 · 数值差分'],
+  ['thermal', 2, '熵 · 扩散'],
+  ['em', 2, '电场 · 电磁感应'],
+  ['quantum', 3, '波函数 · Born 规则 · 自旋'],
+  ['solid', 3, '晶格 · 声子 · 能带'],
+  ['applications', 3, '超声 · 布朗运动 · 地转平衡'],
+  ['devices', 2, 'PN 结 · 载流子'],
+  ['space', 2, '时空间隔 · 引力波'],
+  ['nuclear', 2, '半衰期 · 散射截面'],
+  ['frontier', 3, '场量子化 · 传播子 · 规范'],
+];
 for (const node of Object.values(nodes)) {
   const slug = node.href.match(/^\/Equimophysics\/([a-z0-9-]+)\.html$/)?.[1];
   if (slug) legacy[`topic-${slug}`] ??= node.id;
 }
-const overview = overviewLayout(Object.values(zones));
 const minScale = 0.06;
 const maxScale = 2.8;
 const startingConcept = 'light-wavelength';
-let selected = nodeFromHash() || startingConcept;
-let mode = 'direct';
-let layout, links;
+const initialConcept = nodeFromHash();
+let selected = initialConcept || startingConcept;
+let mode = initialConcept ? 'direct' : 'all';
+let expanded = false;
+let layout;
+let highlight = null;
 let camera = {x:0, y:0, scale:1};
 let viewport = {width:0, height:0};
 let vertical = false;
@@ -72,8 +96,10 @@ function nodeFromHash() {
 function selectNode(id, {focus = false, updateURL = true} = {}) {
   if (!Object.hasOwn(nodes, id)) return;
   selected = id;
+  if (mode === 'all') mode = 'direct';
+  zoneSelect.value = '';
   if (updateURL && location.hash !== `#concept-${id}`) history.pushState(null, '', `#concept-${id}`);
-  renderGraph(mode === 'all' ? 'selection' : 'fit');
+  renderView();
   renderInspector(focus);
 }
 
@@ -129,79 +155,153 @@ function connectionList(label, items, open, emptyText = '') {
   return group;
 }
 
-function renderGraph(where = 'fit') {
-  vertical = board.clientWidth < 605;
-  const relevant = connectionsFor(selected, edges);
-  if (mode === 'all') {
-    layout = overview;
-    links = edges;
-  } else if (mode === 'trace') {
-    layout = localLayout(traceLayers(selected, edges), vertical);
-    links = edges.filter(link => link.kind === 'basis' && layout.positions.has(link.from) && layout.positions.has(link.to));
-  } else {
-    layout = localLayout(directLayers(selected, relevant), vertical);
-    links = relevant;
+function conceptMarker(id) {
+  const node = nodes[id];
+  const marker = nodeButton(id, `map-node kind-${node.kind}`);
+  marker.style.setProperty('--zone', zones[node.zone].color);
+  marker.title = `${kinds[node.kind]} · ${node.title} · ${node.formula}`;
+  marker.replaceChildren(element('strong', '', node.title), element('span', '', node.formula));
+  return marker;
+}
+
+function renderCatalog() {
+  const zone = zones[zoneSelect.value];
+  catalog.className = zone ? 'map-zone-grid' : expanded ? 'map-expanded' : 'map-atlas';
+  catalog.replaceChildren();
+  if (zone) {
+    boardTitle.textContent = zone.title;
+    status.textContent = `${zone.nodes.length} 个知识点`;
+    catalog.append(...zone.nodes.map(conceptMarker));
+    return;
   }
+  boardTitle.textContent = '全图总览';
+  status.textContent = `${Object.keys(nodes).length} 个知识点 · ${expanded ? '按分区排列' : '选择分区查看'}`;
+  const configured = new Map(atlasAreas.map(area => [area[0], area]));
+  const areas = [...configured.keys(), ...Object.keys(zones).filter(id => !configured.has(id))];
+  for (const id of areas) {
+    if (!zones[id]) continue;
+    const {title, color, nodes:ids} = zones[id];
+    const [, span, examples] = configured.get(id) || [id, 3, ''];
+    if (expanded) {
+      const section = element('section', 'map-expanded-zone');
+      section.style.setProperty('--zone', color);
+      const heading = element('h3', '', title);
+      heading.append(element('small', '', `${ids.length} 个知识点`));
+      const cards = element('div', 'map-zone-grid');
+      cards.append(...ids.map(conceptMarker));
+      section.append(heading, cards);
+      catalog.append(section);
+      continue;
+    }
+    const button = element('button', 'map-area');
+    button.type = 'button';
+    button.dataset.zone = id;
+    button.style.setProperty('--zone', color);
+    button.style.setProperty('--span', span);
+    button.append(element('strong', '', title));
+    if (examples) button.append(element('span', 'map-area-examples', examples));
+    const meta = element('span', 'map-area-meta', `${ids.length} 个知识点`);
+    const arrow = element('span', 'map-area-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    meta.append(arrow);
+    button.append(meta);
+    catalog.append(button);
+  }
+}
+
+function renderView() {
+  const browsing = mode === 'all';
+  const tracing = mode === 'trace';
+  workspace.dataset.view = browsing ? 'browse' : mode;
+  catalog.hidden = !browsing;
+  board.hidden = browsing;
+  get('map-details').hidden = browsing;
+  get('map-board-foot').hidden = browsing;
+  expandCatalog.hidden = !browsing || Boolean(zoneSelect.value);
+  expandCatalog.textContent = expanded ? '收起为分区' : '展开全部知识点';
+  expandCatalog.setAttribute('aria-expanded', String(expanded));
+  get('map-all-zones').hidden = !browsing || !zoneSelect.value;
+  get('map-depth-control').hidden = !tracing;
+  get('map-open-formula').hidden = browsing;
+  const hint = get('map-hint');
+  hint.hidden = browsing;
+  hint.textContent = tracing
+    ? '箭头从依据指向结果。拖动画布浏览各层，指向一个知识点可突出它的连线。'
+    : '点开任一知识点可继续查看它的连接。拖动或双指缩放可浏览画布。';
+  for (const button of app.querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+  if (browsing) renderCatalog();
+  else renderWires();
+}
+
+function renderWires() {
+  vertical = board.clientWidth < 620;
+  const tracing = mode === 'trace';
+  const limit = depthSelect.value === 'all' ? Infinity : Number(depthSelect.value);
+  const graph = tracing
+    ? traceGraph(selected, edges, limit)
+    : directGraph(selected, connectionsFor(selected, edges));
+  layout = wireLayout(graph, vertical);
+  board.style.setProperty('--mobile-map-height', `${Math.min(560, Math.max(425, Math.ceil(layout.height * .76) + 26))}px`);
+  highlight = null;
   const contents = document.createDocumentFragment();
-  for (const area of layout.areas) {
-    const region = element('div', 'map-area');
-    region.style.cssText = `left:${area.x}px;top:${area.y}px;width:${area.width}px;height:${area.height}px;--zone:${area.zone.color}`;
-    region.append(element('div', 'map-area-title', area.zone.title));
-    contents.append(region);
+  for (const {title, x, y} of layout.titles) {
+    const heading = element('div', 'map-stage', title);
+    heading.style.cssText = `left:${x}px;top:${y}px`;
+    contents.append(heading);
   }
   for (const [id, position] of layout.positions) {
-    const node = nodes[id];
-    const marker = nodeButton(id, `map-node kind-${node.kind}`);
-    marker.style.cssText = `left:${position.x}px;top:${position.y}px;width:${NODE_WIDTH}px;height:${NODE_HEIGHT}px;--zone:${zones[node.zone].color}`;
+    const marker = conceptMarker(id);
+    marker.style.left = `${position.x}px`;
+    marker.style.top = `${position.y}px`;
     marker.setAttribute('aria-pressed', String(id === selected));
-    marker.tabIndex = id === selected || mode !== 'all' ? 0 : -1;
-    marker.title = `${kinds[node.kind]} · ${node.title} · ${node.formula}`;
-    marker.replaceChildren(element('strong', '', node.title), element('span', '', node.formula));
     contents.append(marker);
   }
   world.replaceChildren(contents);
-  for (const modeButton of app.querySelectorAll('[data-mode]')) {
-    modeButton.setAttribute('aria-pressed', String(modeButton.dataset.mode === mode));
-  }
-  get('map-graph-status').textContent = `${layout.positions.size} 个知识点 · ${links.length} 条连接`;
-  if (where === 'fit') fit();
-  else if (where === 'selection') centerOnNode();
-  else scheduleDraw();
+  world.style.setProperty('--node-width', `${NODE_WIDTH}px`);
+  world.style.setProperty('--node-height', `${NODE_HEIGHT}px`);
+  boardTitle.textContent = tracing ? '推导与依据' : '直接相连';
+  status.textContent = `${layout.positions.size} 个知识点 · ${graph.links.length} 条连接${graph.hasMore ? ' · 可继续展开' : ''}`;
+  fit(true);
 }
 
 function dimensions() {
   return {width:board.clientWidth, height:board.clientHeight};
 }
 
-function fit(box = layout, limit = 1.25) {
+function fit(keepReadable = false) {
   viewport = dimensions();
-  const padding = 26;
-  const scale = Math.max(minScale, Math.min(limit,
-    (viewport.width - padding * 2) / box.width, (viewport.height - padding * 2) / box.height));
-  camera = {
-    x: (viewport.width - box.width * scale) / 2 - (box.x || 0) * scale,
-    y: (viewport.height - box.height * scale) / 2 - (box.y || 0) * scale,
-    scale,
-  };
-  scheduleDraw();
-}
-
-function centerOnNode() {
-  const position = layout.positions.get(selected);
-  const scale = Math.max(camera.scale, 0.85);
-  viewport = dimensions();
-  camera = {
-    x:viewport.width / 2 - (position.x + NODE_WIDTH / 2) * scale,
-    y:viewport.height / 2 - (position.y + NODE_HEIGHT / 2) * scale,
-    scale,
-  };
+  const padding = vertical ? 12 : 25;
+  const scale = Math.max(minScale, Math.min(1.18,
+    (viewport.width - padding * 2) / layout.width, (viewport.height - padding * 2) / layout.height));
+  const shortTrace = mode === 'trace' && depthSelect.value === '2';
+  const readable = vertical ? .76 : shortTrace ? .64 : .72;
+  if (keepReadable && scale < readable) {
+    const anchor = layout.positions.get(selected);
+    const width = layout.width * readable, height = layout.height * readable;
+    const alignedX = mode === 'trace' && !vertical ? viewport.width - 38 - NODE_WIDTH * readable / 2 : viewport.width / 2;
+    const alignedY = mode === 'trace' && vertical ? viewport.height - 28 - NODE_HEIGHT * readable / 2 : viewport.height / 2;
+    const offsetX = alignedX - (anchor.x + NODE_WIDTH / 2) * readable;
+    const offsetY = alignedY - (anchor.y + NODE_HEIGHT / 2) * readable;
+    camera = {
+      x:width <= viewport.width ? (viewport.width - width) / 2
+        : Math.min(padding, Math.max(viewport.width - width - padding, offsetX)),
+      y:height <= viewport.height ? (viewport.height - height) / 2
+        : Math.min(padding, Math.max(viewport.height - height - padding, offsetY)),
+      scale:readable,
+    };
+  } else {
+    camera = {x:(viewport.width - layout.width * scale) / 2, y:(viewport.height - layout.height * scale) / 2, scale};
+  }
   scheduleDraw();
 }
 
 function changeMode(next) {
   zoneSelect.value = '';
   mode = next;
-  renderGraph();
+  expanded = false;
+  renderView();
 }
 
 function scheduleDraw() {
@@ -213,10 +313,9 @@ function scheduleDraw() {
 }
 
 function paintCamera() {
+  if (board.hidden) return;
   world.style.transform = `translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`;
-  world.classList.toggle('map-overview', mode === 'all' && camera.scale < 0.39);
-  world.classList.toggle('map-compact', camera.scale < 0.64);
-  world.style.setProperty('--area-title-size', `${Math.max(20, Math.min(55, 11 / camera.scale))}px`);
+  world.classList.toggle('map-compact', camera.scale < 0.71);
   get('map-scale').value = `${Math.round(camera.scale * 100)}%`;
   if (!ctx) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -226,45 +325,47 @@ function paintCamera() {
   if (canvas.height !== height) canvas.height = height;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width / dpr, height / dpr);
-  const connected = [];
-  for (const link of links) {
-    if (link.from === selected || link.to === selected) connected.push(link);
-    else drawEdge(link, false);
+  const focus = highlight || selected;
+  const related = [];
+  for (const route of layout.routes) {
+    if (route.link.from === focus || route.link.to === focus) related.push(route);
+    else drawRoute(route, false);
   }
-  connected.forEach(link => drawEdge(link, true));
-  ctx.globalAlpha = 1;
+  related.forEach(route => drawRoute(route, true));
 }
 
-function drawEdge(link, highlighted) {
-  const from = layout.positions.get(link.from);
-  const to = layout.positions.get(link.to);
-  if (!from || !to) return;
-  const s = camera.scale;
-  const w = NODE_WIDTH * s, h = NODE_HEIGHT * s;
-  const x1 = camera.x + from.x * s + w / 2, x2 = camera.x + to.x * s + w / 2;
-  const y1 = camera.y + from.y * s + h / 2, y2 = camera.y + to.y * s + h / 2;
-  if (Math.max(x1, x2) + w < 0 || Math.min(x1, x2) - w > viewport.width ||
-      Math.max(y1, y2) + h < 0 || Math.min(y1, y2) - h > viewport.height) return;
-  const horizontal = mode !== 'all' && !vertical ? true : Math.abs(x2 - x1) > Math.abs(y2 - y1) * 1.1;
-  const sign = Math.sign(horizontal ? x2 - x1 : y2 - y1) || 1;
-  const start = {x:x1 + (horizontal ? sign * w / 2 : 0), y:y1 + (horizontal ? 0 : sign * h / 2)};
-  const end = {x:x2 - (horizontal ? sign * w / 2 : 0), y:y2 - (horizontal ? 0 : sign * h / 2)};
-  const bend = Math.min(90, Math.max(8, Math.abs(horizontal ? end.x - start.x : end.y - start.y) * 0.48)) * sign;
-  const color = colors[link.kind];
-  ctx.globalAlpha = highlighted ? 0.92 : mode === 'all' ? (s < 0.39 ? 0.12 : 0.23) : 0.5;
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = highlighted ? 1.9 : 1.2;
+function drawRoute({link, points}, emphasized) {
+  const path = points
+    .filter((point, i) => i === 0 || point.x !== points[i - 1].x || point.y !== points[i - 1].y)
+    .map(point => ({x:camera.x + point.x * camera.scale, y:camera.y + point.y * camera.scale}));
+  if (path.every(p => p.x < 0) || path.every(p => p.x > viewport.width) ||
+      path.every(p => p.y < 0) || path.every(p => p.y > viewport.height)) return;
+  ctx.strokeStyle = emphasized ? colors[link.kind] : highlight ? '#cad6d5' : '#8fa7ae';
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.lineWidth = emphasized ? 1.8 : 1.25;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
   ctx.setLineDash(link.kind === 'application' ? [6, 4] : link.kind === 'analogy' ? [2, 4] : []);
   ctx.beginPath();
-  ctx.moveTo(start.x, start.y);
-  ctx.bezierCurveTo(start.x + (horizontal ? bend : 0), start.y + (horizontal ? 0 : bend),
-    end.x - (horizontal ? bend : 0), end.y - (horizontal ? 0 : bend), end.x, end.y);
+  ctx.moveTo(path[0].x, path[0].y);
+  for (let i = 1; i < path.length - 1; i++) {
+    const prev = path[i - 1], corner = path[i], next = path[i + 1];
+    const before = Math.hypot(prev.x - corner.x, prev.y - corner.y);
+    const after = Math.hypot(next.x - corner.x, next.y - corner.y);
+    const radius = Math.min(9, before / 2, after / 2);
+    ctx.lineTo(corner.x + (prev.x - corner.x) * radius / before, corner.y + (prev.y - corner.y) * radius / before);
+    ctx.quadraticCurveTo(corner.x, corner.y,
+      corner.x + (next.x - corner.x) * radius / after, corner.y + (next.y - corner.y) * radius / after);
+  }
+  const end = path.at(-1);
+  ctx.lineTo(end.x, end.y);
   ctx.stroke();
-  if (mode !== 'all' || s > 0.39 || highlighted) {
-    const head = highlighted ? 6 : 4;
-    const dx = horizontal ? head * sign : 0;
-    const dy = horizontal ? 0 : head * sign;
+  if (emphasized || camera.scale > .49) {
+    const last = path.at(-2);
+    const length = Math.hypot(end.x - last.x, end.y - last.y);
+    const head = Math.min(emphasized ? 6.8 : 5, length);
+    const dx = (end.x - last.x) * head / length;
+    const dy = (end.y - last.y) * head / length;
     ctx.beginPath();
     ctx.moveTo(end.x, end.y);
     ctx.lineTo(end.x - dx + dy * 0.6, end.y - dy - dx * 0.6);
@@ -347,6 +448,38 @@ board.addEventListener('keydown', event => {
   event.preventDefault();
 });
 
+world.addEventListener('pointerover', event => {
+  const id = event.target.closest('[data-select]')?.dataset.select;
+  if (mode === 'trace' && id && id !== highlight) {
+    highlight = id;
+    scheduleDraw();
+  }
+});
+world.addEventListener('pointerout', event => {
+  if (highlight && event.relatedTarget?.closest?.('[data-select]')?.dataset.select !== highlight) {
+    highlight = null;
+    scheduleDraw();
+  }
+});
+world.addEventListener('focusin', event => {
+  const id = event.target.dataset.select;
+  const position = layout.positions.get(id);
+  if (!position) return;
+  const {scale, x, y} = camera;
+  const left = x + position.x * scale, top = y + position.y * scale;
+  const right = left + NODE_WIDTH * scale, bottom = top + NODE_HEIGHT * scale;
+  camera.x += Math.max(8 - left, 0) - Math.max(right - viewport.width + 8, 0);
+  camera.y += Math.max(8 - top, 0) - Math.max(bottom - viewport.height + 8, 0);
+  highlight = mode === 'trace' && id !== selected ? id : null;
+  scheduleDraw();
+});
+world.addEventListener('focusout', () => {
+  if (highlight) {
+    highlight = null;
+    scheduleDraw();
+  }
+});
+
 function normalize(text) {
   let value = text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '');
   for (const [pattern, alias] of aliases) value = value.replace(pattern, alias);
@@ -383,12 +516,22 @@ function findNodes() {
 }
 
 app.addEventListener('click', event => {
+  const area = event.target.closest('[data-zone]');
+  if (area) {
+    zoneSelect.value = area.dataset.zone;
+    renderView();
+    boardTitle.focus({preventScroll:true});
+    boardTitle.scrollIntoView({block:'nearest', behavior:'instant'});
+    return;
+  }
   const button = event.target.closest('[data-select]');
   if (button) {
     if (board.contains(button) && performance.now() < suppressClickUntil) return;
-    const focusNode = board.contains(button) && document.activeElement === button;
+    const focusNode = button.matches('.map-node') && document.activeElement === button;
+    const fromCatalog = catalog.contains(button);
     results.hidden = true;
     selectNode(button.dataset.select, {focus:inspector.contains(button)});
+    if (fromCatalog) boardTitle.scrollIntoView({block:'nearest', behavior:'instant'});
     if (focusNode) world.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
     return;
   }
@@ -408,28 +551,41 @@ results.addEventListener('keydown', event => {
   if (event.key === 'Escape') {search.focus();results.hidden = true;}
 });
 zoneSelect.addEventListener('change', () => {
-  const area = overview.areas.find(item => item.zone.id === zoneSelect.value);
-  if (!area) return;
   mode = 'all';
-  renderGraph('keep');
-  fit(area);
+  renderView();
 });
+depthSelect.addEventListener('change', renderWires);
+expandCatalog.onclick = () => {
+  expanded = !expanded;
+  renderView();
+};
+get('map-all-zones').onclick = () => {
+  changeMode('all');
+  boardTitle.focus({preventScroll:true});
+};
 get('map-in').onclick = () => zoom(1.25);
 get('map-out').onclick = () => zoom(0.8);
 get('map-fit').onclick = () => fit();
 get('map-open-formula').onclick = () => get('map-selected-title').focus();
 window.addEventListener('popstate', () => {
-  const id = location.hash ? nodeFromHash() : startingConcept;
-  if (id && id !== selected) selectNode(id, {updateURL:false});
+  if (!location.hash) {
+    selected = startingConcept;
+    changeMode('all');
+    renderInspector();
+    return;
+  }
+  const id = nodeFromHash();
+  if (id && (id !== selected || mode === 'all')) selectNode(id, {updateURL:false});
 });
 
 app.hidden = false;
-renderGraph();
+renderView();
 renderInspector();
 new ResizeObserver(() => {
+  if (board.hidden) return;
   const size = dimensions();
   if (size.width === viewport.width && size.height === viewport.height) return;
-  if (mode !== 'all' && (size.width < 605) !== vertical) renderGraph();
-  else fit();
+  if ((size.width < 620) !== vertical) renderWires();
+  else fit(true);
 }).observe(board);
-if (nodeFromHash()) requestAnimationFrame(() => app.scrollIntoView({block:'start',behavior:'instant'}));
+if (initialConcept) requestAnimationFrame(() => app.scrollIntoView({block:'start',behavior:'instant'}));
