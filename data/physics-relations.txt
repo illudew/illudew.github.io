@@ -1,6 +1,6 @@
 # 起点|终点|类别（application 应用；analogy 类比；basis 补充直接依据说明）|说明
-small-angle-pendulum|least-squares|application|改写 T²=(4π²/g)ℓ，可用不同摆长的周期数据拟合斜率，检查残差与小角近似。
-small-angle-pendulum|uncertainty-propagation|application|由 g=4π²ℓ/T² 计算导数，周期的相对标准不确定度在一阶传播中带系数 2。
+small-angle-pendulum|least-squares|application|改写 $T^2=\frac{4\pi^2}{g}\ell$，可用不同摆长的周期数据拟合斜率，检查残差与小角近似。
+small-angle-pendulum|uncertainty-propagation|application|由 $g=\frac{4\pi^2\ell}{T^2}$ 计算导数，周期的相对标准不确定度在一阶传播中带系数 2。
 harmonic-oscillator|rlc-response|analogy|机械位移与电荷分别满足二阶线性方程。弹簧刚度、质量和阻尼对应 1/C、L 和 R。
 resonance|analog-feedback|analogy|两者都可用频域响应描述峰值与相位，但闭环稳定性还由反馈路径决定。
 angular-conservation|circular-orbit|application|反平方中心力对中心的力矩为零。保持角动量可解释运动局限于轨道平面。
@@ -9,7 +9,7 @@ noether|mechanical-energy|application|作用量时间平移不变时有相应能
 centripetal|cyclotron|basis|带电粒子的横向速度不断改变方向。磁力提供向心加速度而不改变横向速率。
 standing-wave|particle-in-box|basis|固定端弦和无限深势阱分别用零位移和零波函数求允许波数。两者的频率或能量与波数的关系不同。
 phase-velocity|brillouin-velocity|analogy|单色相位速度 ω/k 与波包包络速度 dω/dk 不同。Bloch 带电子的传播用后者。
-light-wavelength|photon-energy|application|在真空把 ν=c/λ₀ 代入 E=hν，得到 E=hc/λ₀，可在谱线波长与能量差之间换算。
+light-wavelength|photon-energy|application|在真空把 $\nu=\frac c{\lambda_0}$ 代入 $E=h\nu$，得到 $E=\frac{hc}{\lambda_0}$，可在谱线波长与能量差之间换算。
 interference|quantum-interference|analogy|光学场与量子概率幅在取模平方时都出现交叉项。量子实验按 Born 规则解释探测概率。
 double-slit-envelope|structure-factor|analogy|多个缝的相对位置影响相干和，晶胞内多个基元的相对位置也决定衍射强弱。
 grating|radiative-transfer|application|用光栅由角度区分波长，可测吸收线或发射线，再与沿光路的辐射转移模型对比。
@@ -19,7 +19,7 @@ frequency-bin|atomic-transition|application|分析谱线时，采样栅格会影
 aliasing|phonon-dispersion|analogy|离散采样中 f 与 f+mfₛ 等价，格点位移中 k 与 k+2πm/a 的相位也相同。
 fourier-transform|uncertainty-quantum|application|位置波包与动量分布由 Fourier 变换关联。空间局域越强，通常需要更宽的波数范围，严谨下界由不确定关系给出。
 optical-path|berry-phase|analogy|两者都能进入干涉相位差。光程相位来自动力学传播，Berry 相位来自沿参数路径的态变化。
-measurement-model|photoelectric|basis|遏止电压需区分仪器偏移和样品接触电势，才可用斜率估计 h/e。
+measurement-model|photoelectric|basis|遏止电压需区分仪器偏移和样品接触电势，才可用斜率估计 $h/e$。
 photon-momentum|pair-creation|application|光子的能量和动量一起进入反应阈值。只满足总能量不能保证四动量守恒。
 quantum-tunneling|mosfet|application|栅介质很薄时，势垒隧穿可产生漏电。近似衰减随厚度和势垒参数改变。
 quantum-oscillator|atomic-transition|application|振子模式给等间能级。离子阱实验中载波旁的边带反映内部跃迁与运动量子数的联合改变。

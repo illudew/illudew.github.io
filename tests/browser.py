@@ -65,7 +65,8 @@ try:
         page.locator('#map-results [data-select="angular-momentum"]').click()
         assert page.url.endswith('#concept-angular-momentum')
         assert page.locator('#map-selected-title').inner_text() == '角动量'
-        assert page.locator('#map-inspector .map-formula').inner_text() == 'L=r×p'
+        assert page.locator('#map-inspector .map-formula math annotation').text_content() == r'\mathbf L=\mathbf r\times\mathbf p'
+        assert page.locator('#map-world [data-select="angular-momentum"] math').count() == 1
         assert '叉积' in page.locator('#map-inspector .map-explanation').inner_text()
         page.locator('[data-mode="trace"]').click()
         assert page.locator('#map-world [data-select="vector-axioms"]').count() == 1
@@ -109,6 +110,8 @@ try:
         fallback = plain_map.new_page()
         fallback.goto(base + '/physics-map.html')
         fallback.locator('#index-light > summary').click()
+        assert fallback.locator('#concept-double-slit .map-formula math').count() == 2
+        assert fallback.locator('#concept-double-slit .concept-proof math').count() >= 1
         fallback.locator('#concept-double-slit summary').click()
         assert fallback.locator('#concept-double-slit a[href="#concept-fringe-phase"]').is_visible()
         plain_map.close()

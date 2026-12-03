@@ -80,6 +80,13 @@ function element(tag, className, content) {
   return node;
 }
 
+function conceptMarkup(id, selector, tag, className) {
+  const source = get(`concept-${id}`).querySelector(selector);
+  const result = element(tag, className);
+  result.append(...Array.from(source.childNodes, child => child.cloneNode(true)));
+  return result;
+}
+
 function nodeButton(id, className, label = nodes[id].title) {
   const button = element('button', className, label);
   button.type = 'button';
@@ -109,12 +116,12 @@ function renderInspector(focus = false) {
   heading.id = 'map-selected-title';
   heading.tabIndex = -1;
   const kind = element('p', `map-node-type kind-${node.kind}`, kinds[node.kind]);
-  const formula = element('p', 'map-formula', node.formula);
+  const formula = conceptMarkup(selected, '.map-formula', 'p', 'map-formula');
   const proofLabel = node.kind === 'axiom' ? '公理内容' : node.kind === 'law' ? '物理前提与表述' : '定义或推导';
   const proof = element('section', 'map-explanation');
-  proof.append(element('h3', '', proofLabel), element('p', '', node.proof));
+  proof.append(element('h3', '', proofLabel), conceptMarkup(selected, '.concept-proof', 'p'));
   const scope = element('section', 'map-condition');
-  scope.append(element('h3', '', '适用条件'), element('p', '', node.scope));
+  scope.append(element('h3', '', '适用条件'), conceptMarkup(selected, '.concept-scope', 'p'));
   const context = connectionsFor(selected, edges);
   const parents = context.filter(link => link.to === selected && link.kind === 'basis');
   const results = context.filter(link => link.from === selected && link.kind === 'basis');
@@ -148,7 +155,11 @@ function connectionList(label, items, open, emptyText = '') {
     const row = document.createElement('li');
     const label = element('span', `map-edge-type ${link.kind}`, `${incoming ? '←' : '→'} ${link.label}`);
     row.append(label, nodeButton(id, 'map-text-button'));
-    if (link.note) row.append(element('p', 'hint', link.note));
+    if (link.note) {
+      const note = element('p', 'hint');
+      note.innerHTML = link.note_html;
+      row.append(note);
+    }
     list.append(row);
   }
   group.append(list);
@@ -159,8 +170,8 @@ function conceptMarker(id) {
   const node = nodes[id];
   const marker = nodeButton(id, `map-node kind-${node.kind}`);
   marker.style.setProperty('--zone', zones[node.zone].color);
-  marker.title = `${kinds[node.kind]} · ${node.title} · ${node.formula}`;
-  marker.replaceChildren(element('strong', '', node.title), element('span', '', node.formula));
+  marker.title = `${kinds[node.kind]} · ${node.title}`;
+  marker.replaceChildren(element('strong', '', node.title), conceptMarkup(id, '.map-formula', 'span', 'map-preview-formula'));
   return marker;
 }
 
@@ -488,13 +499,14 @@ function normalize(text) {
 const searchable = Object.values(nodes).map(node => ({
   node, title:normalize(node.title).replace(/\s+/g, ''),
   formula:normalize(node.formula).replace(/\s+/g, ''),
+  latex:normalize(node.latex).replace(/\s+/g, ''),
   text:normalize(`${node.title} ${node.formula} ${node.proof} ${node.id.replaceAll('-', ' ')}`),
 }));
 
 function searchRank(entry, query) {
   if (entry.title === query || entry.formula === query) return 3;
   if (entry.title.includes(query)) return 2;
-  return Number(entry.formula.includes(query));
+  return Number(entry.formula.includes(query) || entry.latex.includes(query));
 }
 
 function findNodes() {
@@ -510,7 +522,7 @@ function findNodes() {
   results.append(element('p', 'hint', matches.length ? `找到 ${matches.length} 个知识点` : '没有匹配的知识点'));
   for (const {node} of matches) {
     const row = nodeButton(node.id, 'map-search-result');
-    row.replaceChildren(element('strong', '', node.title), element('span', '', node.formula));
+    row.replaceChildren(element('strong', '', node.title), conceptMarkup(node.id, '.map-formula', 'span', 'map-preview-formula'));
     results.append(row);
   }
 }

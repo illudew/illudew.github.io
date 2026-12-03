@@ -1,0 +1,318 @@
+# 概念 ID|LaTeX（用分号分隔同一节点的各条公式）
+real-completeness|\varnothing\ne A\subset\mathbb R,\ A\text{ 有上界}\ \Rightarrow\ \sup A\in\mathbb R
+vector-axioms|a(u+v)=au+av
+group-axioms|a(bc)=(ab)c;ea=ae=a;aa^{-1}=a^{-1}a=e
+distributive-law|a(b+c)=ab+ac
+inner-product|\lVert v\rVert^2=\langle v,v\rangle
+orientation|\mathbf a\times\mathbf b=\lVert\mathbf a\rVert\lVert\mathbf b\rVert\sin\theta\,\hat{\mathbf n}
+angles|\theta=\frac{s}{r};\sin^2\theta+\cos^2\theta=1
+complex-number|i^2=-1;z^*=a-ib
+limit|\lim_{x\to a}f(x)=L
+derivative|f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+product-rule|(uv)'=u'v+uv'
+chain-rule|\frac{dF(x(t))}{dt}=F'(x)\frac{dx}{dt}
+integral|\int_a^b f(x)\,dx=\lim_{\max_i\Delta x_i\to0}\sum_i f(x_i^*)\Delta x_i
+fundamental-calculus|\int_a^b F'(x)\,dx=F(b)-F(a)
+integration-by-parts|\int_a^b uv'\,dx=[uv]_a^b-\int_a^b u'v\,dx
+taylor|f(x+h)=f(x)+f'(x)h+O(h^2)
+euler|e^{i\theta}=\cos\theta+i\sin\theta
+trig-addition|\cos A+\cos B=2\cos\frac{A+B}{2}\cos\frac{A-B}{2}
+small-angle|\sin\theta\approx\theta;\tan\theta\approx\theta;1-\cos\theta\approx\frac{\theta^2}{2}
+finite-geometric-series|\sum_{j=0}^{N-1}q^j=\frac{1-q^N}{1-q}
+cauchy-schwarz|\vert \langle a,b\rangle\vert ^2\le\langle a,a\rangle\langle b,b\rangle
+partial-derivative|\frac{\partial f}{\partial x_j}\quad\text{（固定其余坐标）}
+total-differential|df=\sum_j\frac{\partial f}{\partial x_j}\,dx_j
+gradient|\nabla f=(\partial_x f,\partial_y f,\partial_z f);D_{\mathbf n}f=\mathbf n\cdot\nabla f
+divergence|\nabla\cdot\mathbf A=\partial_x A_x+\partial_y A_y+\partial_z A_z
+curl|[\nabla\times\mathbf A]_z=\partial_x A_y-\partial_y A_x
+laplacian|\nabla^2 f=\nabla\cdot(\nabla f)=\partial_x^2 f+\partial_y^2 f+\partial_z^2 f
+curl-identity|\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A
+divergence-theorem|\oint_{\partial V}\mathbf A\cdot d\mathbf S=\int_V\nabla\cdot\mathbf A\,dV
+stokes-theorem|\oint_{\partial S}\mathbf A\cdot d\mathbf l=\int_S(\nabla\times\mathbf A)\cdot d\mathbf S
+orthogonal-projection|c_n=\frac{\langle u_n,f\rangle}{\langle u_n,u_n\rangle}
+eigenvalue|Av=\lambda v,\quad v\ne0
+spectral-theorem|A=A^\dagger\ \Rightarrow\ A=U\Lambda U^\dagger
+fourier-series|f(x)=\sum_n c_n e^{i2\pi nx/L}
+fourier-transform|F(k)=\int f(x)e^{-ikx}\,dx
+variation|\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0
+pde-boundary|\text{方程}+\text{定义域}+\text{初值或边界条件}
+symmetry-group|T_1\circ T_2\in G;T^{-1}\in G
+rotation-representation|D(g_1g_2)=D(g_1)D(g_2)
+tensor|v'^{i}=\frac{\partial x'^{i}}{\partial x^j}v^j
+probability-axioms|P(A)\ge0;P(\Omega)=1;P\!\left(\bigcup_i A_i\right)=\sum_i P(A_i)\quad\text{（两两互斥）}
+expectation|\mathbb E[X]=\sum_i p_i x_i;\operatorname{Var}(X)=\mathbb E[(X-\mathbb E[X])^2]
+exponential-logarithm|\dot y=ay\ \Rightarrow\ y=y_0e^{at};\ln e^x=x
+dimensions|[v]=LT^{-1};[\hbar]=ML^2T^{-1}
+measurement-model|y=F(x)+b+\varepsilon
+sample-mean-error|\operatorname{SE}(\bar x)=\frac{s}{\sqrt n}
+uncertainty-propagation|u^2(y)\approx J\Sigma J^{\mathsf T}
+residual|e_i=y_i-\hat y_i
+least-squares|\hat a=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}
+sampling|x_n=x(n\Delta t);f_s=\frac1{\Delta t}
+aliasing|e^{i2\pi fn\Delta t}=e^{i2\pi(f+mf_s)n\Delta t},\quad m\in\mathbb Z
+frequency-bin|\Delta f=\frac{f_s}{N}=\frac1{N\Delta t}
+finite-difference|f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+euler-step|y_{n+1}=y_n+h f(t_n,y_n)
+diffusion-stability|r=\frac{\alpha\Delta t}{\Delta x^2}\le\frac12
+convergence-order|p\approx\log_2\!\left(\frac{E_h}{E_{h/2}}\right)
+monte-carlo|\operatorname{SE}\approx\frac{s}{\sqrt N}
+position|\Delta\mathbf r=\mathbf r(t_2)-\mathbf r(t_1)
+average-velocity|\overline{\mathbf v}=\frac{\mathbf r(t_2)-\mathbf r(t_1)}{t_2-t_1}
+velocity|\mathbf v=\frac{d\mathbf r}{dt}
+speed|\lVert\mathbf v\rVert=\frac{ds}{dt}
+acceleration|\mathbf a=\frac{d\mathbf v}{dt}=\frac{d^2\mathbf r}{dt^2}
+uniform-acceleration|\mathbf v=\mathbf v_0+\mathbf a t;\mathbf r=\mathbf r_0+\mathbf v_0t+\frac{\mathbf a t^2}{2}
+mass|[m]=M
+momentum|\mathbf p=m\mathbf v
+newton-1|\mathbf F_{\text{合}}=0\ \Rightarrow\ \mathbf v=\text{常矢量（惯性系）}
+newton-2|\sum\mathbf F=\frac{d\mathbf p}{dt};\sum\mathbf F=m\mathbf a\quad\text{（质量固定）}
+newton-3|\mathbf F_{12}=-\mathbf F_{21}
+impulse|\mathbf J=\int\mathbf F\,dt=\Delta\mathbf p
+momentum-conservation|\frac{d\mathbf P}{dt}=\sum\mathbf F_{\text{外}}
+force-work|W=\int_{\mathbf r_1}^{\mathbf r_2}\mathbf F\cdot d\mathbf r
+kinetic-energy|K=\frac{mv^2}{2};W_{\text{合}}=\Delta K
+potential-energy|\mathbf F=-\nabla U;W=-\Delta U
+mechanical-energy|K+U=\text{常数}
+power|P=\frac{dW}{dt}=\mathbf F\cdot\mathbf v
+angular-velocity|\omega=\frac{d\theta}{dt}
+angular-acceleration|\alpha=\frac{d\omega}{dt}=\frac{d^2\theta}{dt^2}
+tangential-speed|\mathbf v=\boldsymbol\omega\times\mathbf r;v_t=r_\perp\omega
+tangential-acceleration|a_t=r\alpha
+centripetal|a_{\mathrm c}=\frac{v_t^2}{r}=r\omega^2
+torque|\boldsymbol\tau=\mathbf r\times\mathbf F
+angular-momentum|\mathbf L=\mathbf r\times\mathbf p
+axis-angular-momentum|L_z=mr_\perp v_t=mr_\perp^2\omega
+angular-momentum-rate|\frac{d\mathbf L}{dt}=\mathbf v\times\mathbf p+\mathbf r\times\frac{d\mathbf p}{dt}=\boldsymbol\tau
+angular-conservation|\sum\boldsymbol\tau_{\text{外}}=0\ \Rightarrow\ \mathbf L_{\text{总}}=\text{常矢量}
+inertia-tensor|I_{\text{轴}}=\sum_i m_i r_{i\perp}^2;\mathbf L=\mathbf I\cdot\boldsymbol\omega
+rotation-energy|K_{\text{转}}=\frac12\boldsymbol\omega\cdot\mathbf I\cdot\boldsymbol\omega
+universal-gravitation|\mathbf F=-\frac{GMm}{r^2}\hat{\mathbf r}
+circular-orbit|v=\sqrt{\frac{GM}{r}};T^2=\frac{4\pi^2r^3}{GM}
+action-principle|\delta S=0;S=\int L\,dt
+lagrangian-mechanics|\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}
+canonical-momentum|p_j=\frac{\partial L}{\partial\dot q_j};H=\sum_j p_j\dot q_j-L
+hamilton-equations|\dot q_j=\frac{\partial H}{\partial p_j};\dot p_j=-\frac{\partial H}{\partial q_j}
+noether|\text{连续作用量对称}\ \Rightarrow\ \text{守恒量}
+hooke|F\approx-kx
+harmonic-oscillator|\ddot x+\omega_0^2x=0;\omega_0=\sqrt{k/m};T=\frac{2\pi}{\omega_0}
+small-angle-pendulum|T\approx2\pi\sqrt{\frac{\ell}{g}}
+damped-oscillator|m\ddot x+b\dot x+kx=F_0\cos\omega t
+resonance|A(\omega)=\frac{F_0}{\sqrt{(k-m\omega^2)^2+(b\omega)^2}}
+normal-modes|K u=\omega^2M u
+period|T\ \text{（同一状态重复所需时间）}
+frequency|f=\frac1T\quad(\mathrm{Hz})
+angular-frequency|\omega=2\pi f=\frac{2\pi}{T}
+wavelength|\lambda\ \text{（沿传播方向的空间周期）}
+wave-number|k=\frac{2\pi}{\lambda}
+plane-wave|u=A\cos(kx-\omega t+\phi_0)
+phase-difference|\phi=kx-\omega t+\phi_0;\Delta\phi=\phi_2-\phi_1\pmod{2\pi}
+phase-velocity|v_p=\frac{\omega}{k}=f\lambda
+linear-wave-equation|\frac{\partial^2u}{\partial t^2}=c_0^2\frac{\partial^2u}{\partial x^2}
+dispersion|\omega^2=c_0^2k^2
+group-velocity|v_g=\frac{d\omega}{dk}
+superposition|L[u_1+u_2]=L[u_1]+L[u_2]
+standing-wave|u=2A\sin(kx)\cos(\omega t);k_n=\frac{n\pi}{L}
+acoustic-speed|c_s^2=\left(\frac{\partial p}{\partial\rho}\right)_s
+doppler|f'=f\frac{c_s+v_o}{c_s}\quad\text{（声源静止）}
+light-frequency|\nu=\frac1T;\omega=2\pi\nu
+interface-phase-match|\nu_{\text{入}}=\nu_{\text{反}}=\nu_{\text{透}};k_{\parallel,\text{入}}=k_{\parallel,\text{透}}
+light-wavelength|\lambda_0=\frac{c}{\nu};\lambda=\frac{\lambda_0}{n(\nu)}
+refractive-index|n(\nu)=\frac{c}{v_p(\nu)}
+optical-path|\mathrm{OPL}=\int n\,ds;\Delta\phi=\frac{2\pi}{\lambda_0}\Delta\mathrm{OPL}
+snell|n_1\sin\theta_1=n_2\sin\theta_2
+total-reflection|\sin\theta_c=\frac{n_2}{n_1},\quad n_1>n_2
+polarization|I=I_0\cos^2\theta
+intensity|I=\langle S\rangle;I\propto\lVert E_0\rVert^2
+interference|I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi
+fringe-phase|\text{明}\quad\Delta\mathrm{OPL}=m\lambda_0;\text{暗}\quad\Delta\mathrm{OPL}=(m+\tfrac12)\lambda_0
+coherence|V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}};\tau_c\approx\frac1{\Delta\nu}
+double-slit-path|\Delta\ell\approx d\sin\theta;\Delta\phi\approx\frac{2\pi d\sin\theta}{\lambda}
+double-slit|d\sin\theta=m\lambda;\Delta y\approx\frac{\lambda L}{d}
+reflection-phase|r=\frac{E_{\text{反}}}{E_{\text{入}}}=\frac{n_1-n_2}{n_1+n_2}
+thin-film|\Delta\mathrm{OPL}_{\text{传播}}=2nd\cos\theta_t
+michelson|\Delta\mathrm{OPL}=2\Delta x;N=\frac{2\Delta x}{\lambda_0}
+huygens|U(P)\sim\int_{\text{孔径}}U(Q)\frac{e^{ikr}}{r}\,dS
+fresnel-number|N_f=\frac{a^2}{\lambda z}
+fresnel-diffraction|U(x,z)\propto\int U_a(\xi)\exp\!\left[\frac{ik(x-\xi)^2}{2z}\right]d\xi
+fraunhofer|U(\theta)\propto\mathcal F\{U_a\}(k\sin\theta)
+rectangular-aperture|\int_{-a/2}^{a/2}\exp(-iqx)\,dx=a\operatorname{sinc}(qa/2)
+single-slit|I=I_0\left(\frac{\sin\beta}{\beta}\right)^2;a\sin\theta=m\lambda,\quad m\ne0
+double-slit-envelope|I\propto\operatorname{sinc}^2\!\left(\frac{\pi a\sin\theta}{\lambda}\right)\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)
+grating|d\sin\theta=m\lambda\quad\text{（正入射）}
+grating-intensity|\frac{I}{I_{\text{单}}}=\left[\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right]^2
+rayleigh|\theta_r\approx1.22\frac{\lambda}{D}
+bessel-mode|x^2y''+xy'+(x^2-m^2)y=0
+thin-lens|\frac1f=\frac1s+\frac1{s'}
+stimulated-emission|\text{净增益}\ \propto\ \text{受激发射率}-\text{吸收率}
+laser-cavity|2nL=m\lambda_0;\Delta\nu\approx\frac{c}{2nL}
+second-harmonic|P^{(2)}\propto\chi^{(2)}E^2;\cos^2\omega t=\frac{1+\cos(2\omega t)}2
+charge|\rho=\frac{dq}{dV};I=\int\mathbf J\cdot d\mathbf S
+coulomb|\mathbf F=\frac{q_1q_2}{4\pi\varepsilon_0r^2}\hat{\mathbf r}
+electric-field|\mathbf E=\frac{\mathbf F}{q};\mathbf E=-\nabla V\quad\text{（静电）}
+electric-gauss|\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0};\oint\mathbf E\cdot d\mathbf S=\frac{Q}{\varepsilon_0}
+magnetic-gauss|\nabla\cdot\mathbf B=0
+lorentz-force|\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)
+faraday|\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t};\varepsilon=-\frac{d\Phi_B}{dt}
+ampere-maxwell|\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}
+charge-conservation|\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0
+em-wave|\frac{\partial^2\mathbf E}{\partial t^2}=c^2\nabla^2\mathbf E;c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}
+dielectric-response|\mathbf D=\varepsilon_0\mathbf E+\mathbf P;\mathbf P=\varepsilon_0\chi\mathbf E
+em-boundary|\mathbf n\times(\mathbf E_2-\mathbf E_1)=0;\mathbf n\cdot(\mathbf D_2-\mathbf D_1)=\sigma_f
+electrodynamic-potential|\mathbf B=\nabla\times\mathbf A;\mathbf E=-\nabla V-\partial_t\mathbf A
+poynting|\mathbf S=\frac{\mathbf E\times\mathbf B}{\mu_0};\partial_t u+\nabla\cdot\mathbf S=-\mathbf J\cdot\mathbf E
+capacitance|C=\frac Q{\Delta V};U=\frac{Q^2}{2C}
+ohm-law|V=IR;R=\frac{\rho_e\ell}{A}
+kirchhoff|\sum_{\text{节点}} I=0;\sum_{\text{回路}} V=0
+inductance|\varepsilon=-L\frac{dI}{dt};U=\frac{LI^2}{2}
+rc-response|V_C(t)=V_0 e^{-t/(RC)};\tau=RC
+rlc-response|Z=R+i\left(\omega L-\frac1{\omega C}\right);\omega_0=\frac1{\sqrt{LC}}
+photon-energy|E_\gamma=h\nu=\hbar\omega
+photoelectric|eV_s=h\nu-\Phi
+de-broglie|\lambda=\frac h{\lVert\mathbf p\rVert};\mathbf p=\hbar\mathbf k
+hilbert-space|\lVert u-v\rVert=\sqrt{\langle u-v,u-v\rangle};\text{Cauchy 序列在空间内收敛}
+hilbert-state|\langle\psi,\psi\rangle=1;\lvert\psi\rangle\sim e^{i\alpha}\lvert\psi\rangle
+wavefunction|\psi(x,t)=\langle x\mid\psi(t)\rangle
+born-rule|P(x\in R)=\int_R\psi^*\psi\,dx;P(a_n)=\vert \langle u_n\mid\psi\rangle\vert ^2
+probability-density|\rho(x,t)=\psi^*\psi;dP=\rho(x,t)\,dx
+normalization|\int\psi^*\psi\,dx=1;N=\frac1{\sqrt{\int\phi^*\phi\,dx}}
+quantum-interference|\rho=\vert \psi_1\vert ^2+\vert \psi_2\vert ^2+2\operatorname{Re}(\psi_1^*\psi_2)
+bra-ket-expectation|\langle A\rangle=\langle\psi\mid\hat A\mid\psi\rangle
+quantum-operators|\hat x=x;\hat p=-i\hbar\frac{\partial}{\partial x}
+momentum-eigenwave|-i\hbar\partial_x u=pu\ \Rightarrow\ u\propto\exp(ipx/\hbar)
+momentum-space|\tilde\psi(p)=\frac1{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx
+commutator|[A,B]=AB-BA
+canonical-commutator|[\hat x,\hat p]\psi=i\hbar\psi
+robertson-bound|\Delta A\,\Delta B\ge\frac12\vert \langle[\hat A,\hat B]\rangle\vert
+uncertainty-quantum|\Delta x\,\Delta p\ge\frac{\hbar}{2}
+schrodinger|i\hbar\partial_t\psi=\hat H\psi;\hat H=-\frac{\hbar^2}{2m}\nabla^2+V
+stationary-state|\hat H u=Eu;\psi=u e^{-iEt/\hbar}
+probability-current|\partial_t\rho+\nabla\cdot\mathbf j=0;\mathbf j=\frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)
+unitary-evolution|U(t)=e^{-i\hat Ht/\hbar};U^\dagger U=I
+particle-in-box|E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},\quad n=1,2,\ldots
+quantum-tunneling|\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar};T\propto e^{-2\kappa a}
+quantum-oscillator|E_n=\hbar\omega(n+\tfrac12)
+quantum-angular-momentum|\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p};[\hat L_x,\hat L_y]=i\hbar\hat L_z
+spherical-harmonics|\hat L^2Y_{\ell m}=\hbar^2\ell(\ell+1)Y_{\ell m};\hat L_zY_{\ell m}=\hbar mY_{\ell m}
+spin|S_i=\frac{\hbar}{2}\sigma_i;S_z\ \text{本征值为}\ \pm\frac{\hbar}{2}
+hydrogen|E_n\approx-13.6\,\mathrm{eV}\frac{Z^2}{n^2}
+atomic-transition|h\nu=E_i-E_f\quad\text{（发射时）}
+molecular-spectrum|\Delta E\approx\hbar\sqrt{\frac{k}{\mu}}\quad\text{（振动）}
+tensor-product|\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B;\psi\ne a\otimes b\ \text{（纠缠态不可分解）}
+density-matrix|\rho=\sum_i p_i\lvert\psi_i\rangle\langle\psi_i\rvert;\rho_A=\operatorname{Tr}_B\rho_{AB}
+quantum-gate|U^\dagger U=I;\lvert\psi'\rangle=U\lvert\psi\rangle
+state-variables|pV=Nk_BT\quad\text{（理想气体）}
+first-law|dU=\delta Q-\delta W_{\text{出}}
+second-law|\Delta S_{\text{孤立}}\ge0
+entropy|dS=\frac{\delta Q_{\mathrm{rev}}}{T}
+carnot|\eta=1-\frac{T_c}{T_h}
+free-energy|F=U-TS;G=U+pV-TS
+boltzmann-entropy|S=k_B\ln\Omega
+canonical|p_i=\frac{e^{-\beta E_i}}{Z};Z=\sum_i e^{-\beta E_i};\beta=\frac1{k_BT}
+partition-observables|U=-\frac{\partial\ln Z}{\partial\beta};F=-k_BT\ln Z
+quantum-statistics|f(E)=\frac1{e^{\beta(E-\mu)}\pm1}\quad\text{（费米取正，玻色取负）}
+thermal-wavelength|\lambda_T=\frac h{\sqrt{2\pi mk_BT}}
+bose-condensation|n\lambda_T^3\approx 2.612\quad\text{（均匀三维理想气体）}
+phase-equilibrium|\frac{dP}{dT}=\frac{\Delta S}{\Delta V}=\frac{\Delta H}{T\Delta V}
+ising|H=-J\sum_{\langle i,j\rangle}s_i s_j-h\sum_i s_i;\quad s_i=\pm1
+critical-scaling|\xi\sim\vert T-T_c\vert ^{-\nu}
+scaling-example|\mathrm{Re}=\frac{\rho UL}{\mu}
+fluid-continuity|\partial_t\rho+\nabla\cdot(\rho\mathbf v)=0
+euler-fluid|\rho[\partial_t\mathbf v+(\mathbf v\cdot\nabla)\mathbf v]=-\nabla p+\rho\mathbf f
+bernoulli|p+\frac{\rho v^2}{2}+\rho gz=\text{常数}
+stress|\mathbf t=\boldsymbol\sigma\cdot\mathbf n;\sigma=E\varepsilon\quad\text{（一维）}
+navier-stokes|\rho D_t\mathbf v=-\nabla p+\mu\nabla^2\mathbf v+\rho\mathbf f
+diffusion-equation|\mathbf J=-D\nabla c;\partial_t c=D\nabla^2 c
+diffusion-scale|\langle x^2\rangle=2Dt\quad\text{（一维）}
+heat-flux|\mathbf q=-\kappa\nabla T;\alpha=\frac{\kappa}{\rho c_p}
+lattice|\mathbf R=n_1\mathbf a_1+n_2\mathbf a_2+n_3\mathbf a_3,\quad n_i\in\mathbb Z
+crystal-basis|\mathbf r_{j,R}=\mathbf R+\boldsymbol\tau_j;V_{\text{原胞}}=\vert \mathbf a_1\cdot(\mathbf a_2\times\mathbf a_3)\vert
+reciprocal-lattice|\mathbf a_i\cdot\mathbf b_j=2\pi\delta_{ij};\mathbf G=\sum_j h_j\mathbf b_j
+brillouin-zone|\lVert\mathbf k\rVert\le\lVert\mathbf k-\mathbf G\rVert\quad(\forall\mathbf G\ne0)
+plane-spacing|\mathbf G\cdot\mathbf r=2\pi j\ \Rightarrow\ d=\frac{2\pi}{\lVert\mathbf G\rVert}
+bragg|2d\sin\theta=m\lambda;\mathbf k'-\mathbf k=\mathbf G
+structure-factor|F(\mathbf G)=\sum_j f_j\exp(i\mathbf G\cdot\boldsymbol\tau_j)
+lattice-defects|\text{Burgers 矢量}\quad\mathbf b=\text{位错回路的闭合差}
+phonon-dispersion|\omega(k)=2\sqrt{\frac{\kappa}{m}}\left\vert \sin\frac{ka}{2}\right\vert
+phonon|E_n(k)=\hbar\omega(k)(n+\tfrac12)
+debye|C_V\propto T^3\quad\text{（三维、低温）}
+periodic-potential|V(\mathbf r+\mathbf R)=V(\mathbf r);V(\mathbf r)=\sum_{\mathbf G}V_{\mathbf G}e^{i\mathbf G\cdot\mathbf r}
+crystal-translation|T_{\mathbf R}\psi(\mathbf r)=\psi(\mathbf r+\mathbf R);T_{\mathbf R}\psi=e^{i\mathbf k\cdot\mathbf R}\psi
+bloch|\psi_{n\mathbf k}(\mathbf r)=e^{i\mathbf k\cdot\mathbf r}u_{n\mathbf k}(\mathbf r);u_{n\mathbf k}(\mathbf r+\mathbf R)=u_{n\mathbf k}(\mathbf r)
+energy-band|E_n=E_n(\mathbf k);\hat H_{\mathbf k}u_{n\mathbf k}=E_n(\mathbf k)u_{n\mathbf k}
+near-free-gap|\Delta E\approx2\vert V_{\mathbf G}\vert \quad\text{（简并点）}
+tight-binding|E(k)=\varepsilon_0-2t\cos(ka)\quad\text{（一维单轨道）}
+brillouin-velocity|\mathbf v=\frac1{\hbar}\nabla_{\mathbf k}E_n(\mathbf k)
+effective-mass|\frac1{m^*}=\frac1{\hbar^2}\frac{d^2 E}{dk^2}\quad\text{（一维）}
+k-state-count|\Delta k_x\Delta k_y\Delta k_z=\frac{(2\pi)^3}{V}\quad\text{（每自旋态）}
+dos|g(E)=\sum_{\mathbf k}\delta(E-E_{\mathbf k})
+fermi-level|T=0:\quad E<E_F\ \text{占满},\quad E>E_F\ \text{为空}
+pauli|n_i\in\{0,1\}\quad\text{（每个同类费米子单粒子态）}
+magnetic-moment|H_Z=-\boldsymbol\mu\cdot\mathbf B;\Delta E=g\mu_B B\quad\text{（电子自旋双支）}
+cooper-gap|E_{\mathbf k}=\sqrt{\xi_{\mathbf k}^2+\Delta^2}\quad\text{（BCS 激发）}
+meissner|B(x)=B_0 e^{-x/\lambda_L}
+berry-phase|\gamma=i\oint\langle u_{\mathbf k}\mid\nabla_{\mathbf k}u_{\mathbf k}\rangle\cdot d\mathbf k\pmod{2\pi}
+ssh-model|q(k)=t_1+t_2e^{-ika};\nu=\frac1{2\pi}\oint d\arg q
+chern-number|C=\frac1{2\pi}\int_{\mathrm{BZ}}\Omega_n(\mathbf k)\,d^2k
+quantum-confinement|\Delta E\sim\frac{\hbar^2}{m^*L^2}
+two-dimensional-dos|g(E)\propto\text{常数（二维抛物带）}
+exciton|E_{\text{光学}}\approx E_{\text{带隙}}-E_{\text{束缚}}
+carrier-density|n=\int_{\text{导带}}g_c(E)f(E)\,dE;p=\int_{\text{价带}}g_v(E)[1-f(E)]\,dE
+intrinsic-carrier|np=n_i^2;n_i\approx\sqrt{N_cN_v}\,e^{-E_g/(2k_BT)}
+doping|p+N_D^+=n+N_A^-
+drift-diffusion|\mathbf J_n=q\mu_n n\mathbf E+qD_n\nabla n;\mathbf J_p=q\mu_p p\mathbf E-qD_p\nabla p
+recombination|\Delta n(t)\approx\Delta n_0e^{-t/\tau}\quad\text{（弱注入）}
+pn-junction|V_{\mathrm{bi}}\approx\frac{k_BT}{q}\ln\!\left(\frac{N_AN_D}{n_i^2}\right)
+diode|I=I_s\left[e^{qV/(k_BT)}-1\right]
+mosfet|I_D\approx\mu C_{\mathrm{ox}}\frac WL(V_{GS}-V_t)V_{DS}\quad\text{（长沟道，小漏压）}
+device-switching|P_{\text{动态}}\approx \alpha C_L V_{DD}^2 f
+analog-feedback|A_{\text{闭}}=\frac A{1+A\beta}
+boolean-gate|y=\neg x\quad\text{（反相器）}
+thin-film-growth|\text{厚度}\approx\text{平均生长速率}\times\text{时间}
+lithography|\mathrm{CD}\approx\frac{k_1\lambda}{\mathrm{NA}}
+einstein-postulates|c=\text{惯性系间不变的真空光速}
+lorentz-transform|x'=\gamma(x-vt);t'=\gamma(t-vx/c^2)
+spacetime-interval|c^2d\tau^2=c^2dt^2-dx^2-dy^2-dz^2
+four-momentum|E^2=p^2c^2+m^2c^4;E_{\text{静}}=mc^2
+photon-momentum|p_\gamma=\frac h{\lambda_0}
+equivalence-principle|\text{自由落体系局部恢复狭义相对论}
+curvature|\nabla_u v\quad\text{（考虑基底随位置的变化）}
+geodesic|\frac{d^2x^\mu}{d\tau^2}+\Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau}=0
+einstein-field|G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
+schwarzschild|r_s=\frac{2GM}{c^2}
+gravitational-wave-strain|h\approx\frac{\Delta L}{L}\quad\text{（应变定义）}
+hydrostatic-balance|\frac{dp}{dr}=-\frac{Gm(r)\rho(r)}{r^2}
+redshift|1+z=\frac{\lambda_{\text{观测}}}{\lambda_{\text{发射}}}
+friedmann|H^2=\frac{8\pi G\rho}{3}-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}
+cosmological-redshift|1+z=\frac{a_{\text{观测}}}{a_{\text{发射}}}
+binding-energy|B=[Zm_p+(A-Z)m_n-m_{\text{核}}]c^2
+decay|N=N_0e^{-\lambda t};t_{1/2}=\frac{\ln2}{\lambda}
+cross-section|R=\mathcal L\sigma
+rutherford|\frac{d\sigma}{d\Omega}\propto\sin^{-4}\!\left(\frac\theta2\right)
+reaction-q|Q=\left(\sum m_{\text{初}}-\sum m_{\text{末}}\right)c^2
+pair-creation|\sqrt{s}\ge\sum m_{\text{末}}c^2\quad\text{（质心系）}
+debye-shielding|\lambda_D=\sqrt{\frac{\varepsilon_0 k_BT}{n_0 q^2}}\quad\text{（单响应组分）}
+cyclotron|\omega_c=\frac{\vert q\vert B}{m};r_L=\frac{v_\perp}{\omega_c}
+plasma-frequency|\omega_p^2=\frac{n_e e^2}{m_e\varepsilon_0}
+fusion-balance|R_{12}=n_1 n_2\langle\sigma v\rangle\quad\text{（不同组分）}
+field-modes|\phi(\mathbf r,t)=\sum_k q_k(t)u_k(\mathbf r)
+field-quantization|H=\sum_k\hbar\omega_k(a_k^\dagger a_k+\tfrac12)
+propagator|L G(x,x')=\delta(x-x')
+gauge-phase|\psi'=e^{iq\chi}\psi;D_\mu=\partial_\mu-iqA_\mu\quad\text{（自然单位）}
+field-strength|[D_\mu,D_\nu]=-iqF_{\mu\nu};F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\quad(U(1))
+renormalization|\beta(g)=\frac{dg}{d\ln\mu}
+conformal-scaling|\langle O(x)O(0)\rangle\propto\frac1{\lVert x\rVert^{2\Delta}}
+topological-action|S=\frac{k}{4\pi}\int A\wedge dA\quad\text{（Abelian）}
+string-worldsheet|X^\mu=X^\mu(\tau,\sigma)
+planck-scale|\ell_p=\sqrt{\frac{\hbar G}{c^3}}
+black-hole-entropy|T_H=\frac{\hbar c^3}{8\pi GMk_B};S=\frac{k_BA}{4\ell_p^2}\quad\text{（Schwarzschild）}
+transport-balance|\partial_t a+\nabla\cdot\mathbf J_a=s_a
+finite-volume|a_i^{n+1}=a_i^n-\frac{\Delta t}{\Delta V_i}\sum\text{净流出}+\Delta t\,s_i
+brownian-motion|D=\mu k_BT
+membrane-potential|V_{\text{内}}-V_{\text{外}}=\frac{k_BT}{zq}\ln\!\left(\frac{c_{\text{外}}}{c_{\text{内}}}\right)
+chemical-potential|\mu=\left(\frac{\partial G}{\partial N}\right)_{T,p}
+radiative-transfer|\frac{dI_\nu}{ds}=-\alpha_\nu I_\nu+j_\nu;I_\nu=I_{\nu,0} e^{-\tau}\quad\text{（纯吸收）}
+blackbody|B_\nu=\frac{2h\nu^3}{c^2(e^{h\nu/(k_BT)}-1)}
+ultrasound-echo|d\approx\frac{c_s\Delta t}{2}
+seismic-travel|t\approx\int_{\text{路径}}\frac{ds}{v(s)}
+geostrophic|f\hat{\mathbf k}\times\mathbf v\approx-\frac{\nabla_h p}{\rho};f=2\Omega\sin\phi
+radiative-balance|\sigma T_e^4\approx\frac{(1-A)S_0}{4}

@@ -33,7 +33,7 @@
 
 ## 验证
 
-`data/physics-topics.txt` 收录概念的公式、推导、适用条件与直接依据。`data/physics-relations.txt` 补充依据说明、应用和类比。运行 `python3 tools/build_physics_map.py` 校验节点引用和推导环路，并重新生成 `physics-map.html`。
+`data/physics-formulas.txt` 收录各节点的 LaTeX 公式。`data/physics-topics.txt` 和 `data/physics-relations.txt` 的说明文字可以用 `$...$` 标记行内公式。运行 `python3 tools/build_physics_map.py` 校验引用、推导环路和公式，然后重新生成 `physics-map.html`。生成时通过 Node 调用随仓库提供的 KaTeX 0.19.1，产出浏览器可直接读取的 MathML。
 
 ```sh
 node --test tests/core.test.mjs

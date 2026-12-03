@@ -7,6 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = {
@@ -97,7 +98,39 @@ def concept_link(node):
     return f'<a href="#concept-{node["id"]}">{escape(node["title"])}</a>'
 
 
-def render_index(zones, nodes, edges):
+INLINE_MATH = re.compile(r"\$([^$\n]+)\$")
+
+
+def read_formulas(nodes):
+    formulas = {}
+    for number, fields in rows("physics-formulas.txt"):
+        if len(fields) != 2 or fields[0] in formulas:
+            raise ValueError(f"physics-formulas.txt:{number}: expected a unique ID and its LaTeX")
+        formulas[fields[0]] = fields[1].split(";")
+    if formulas.keys() != nodes.keys() or any(not part.strip() for parts in formulas.values() for part in parts):
+        raise ValueError(f"Formula coverage error: {formulas.keys() ^ nodes.keys()}")
+    return formulas
+
+
+def render_math(formulas, nodes, edges):
+    expressions = {part for parts in formulas.values() for part in parts}
+    for node in nodes.values():
+        expressions.update(INLINE_MATH.findall(node["proof"]))
+        expressions.update(INLINE_MATH.findall(node["scope"]))
+    for edge in edges:
+        expressions.update(INLINE_MATH.findall(edge["note"]))
+    ordered = sorted(expressions)
+    result = subprocess.run(["node", ROOT / "tools" / "render_physics_math.cjs"],
+                            input=json.dumps(ordered), text=True, stdout=subprocess.PIPE, check=True)
+    return dict(zip(ordered, json.loads(result.stdout), strict=True))
+
+
+def render_prose(prose, math):
+    parts = INLINE_MATH.split(prose)
+    return "".join(math[part] if i % 2 else escape(part) for i, part in enumerate(parts))
+
+
+def render_index(zones, nodes, edges, formulas, math):
     neighbors = defaultdict(list)
     for edge in edges:
         neighbors[edge["from"]].append((edge["to"], "→", edge))
@@ -109,15 +142,16 @@ def render_index(zones, nodes, edges):
             node = nodes[node_id]
             refs = ''.join(
                 f'<li>{direction} {edge["label"]} · {concept_link(nodes[other])}'
-                f'{("。"+escape(edge["note"])) if edge["note"] else ""}</li>'
+                f'{("。"+edge["note_html"]) if edge["note"] else ""}</li>'
                 for other, direction, edge in neighbors[node_id]
             )
             reading = f'<a href="{escape(node["href"], quote=True)}">课程阅读 ↗</a>' if node["href"] else ""
+            formula = " ".join(f'<span class="map-equation">{math[part]}</span>' for part in formulas[node_id])
             articles.append(f'''<article id="concept-{node_id}" class="concept-record">
   <h4>{escape(node["title"])} <small>{KINDS[node["kind"]]}</small></h4>
-  <p class="map-formula">{escape(node["formula"])}</p>
-  <p>{escape(node["proof"])}</p>
-  <p class="hint">条件：{escape(node["scope"])}</p>
+  <p class="map-formula">{formula}</p>
+  <p class="concept-proof">{render_prose(node["proof"], math)}</p>
+  <p class="hint">条件：<span class="concept-scope">{render_prose(node["scope"], math)}</span></p>
   <details><summary>相连的概念</summary><ul>{refs}</ul></details>{reading}
 </article>''')
         sections.append(f'''<details id="index-{zone["id"]}">
@@ -129,6 +163,13 @@ def render_index(zones, nodes, edges):
 
 def render():
     zones, nodes, edges = read_catalog()
+    formulas = read_formulas(nodes)
+    math = render_math(formulas, nodes, edges)
+    for node_id, node in nodes.items():
+        node["latex"] = " ".join(formulas[node_id])
+    for edge in edges:
+        if edge["note"]:
+            edge["note_html"] = render_prose(edge["note"], math)
     catalog = json.dumps({"zones": zones, "nodes": nodes, "edges": edges, "kinds": KINDS},
                          ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     starts = ''.join(f'<button type="button" class="map-chip" data-select="{key}">{escape(nodes[key]["title"])}</button>'
@@ -140,8 +181,8 @@ def render():
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="可缩放的物理学概念图，从公式、定义和公设追溯物理推导。">
   <title>物理学综合思维导图 · 一生的物理</title>
-  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/physics-map.css?v=2">
-  <script src="assets/physics-map.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/physics-map.css?v=3">
+  <script src="assets/physics-map.js?v=3" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -196,7 +237,7 @@ def render():
     <section class="map-index" id="map-index" aria-labelledby="map-index-title">
       <h2 id="map-index-title">文字索引</h2>
       <p>按分区展开每个概念的公式、依据和适用条件。地图覆盖主干知识与代表性例子。</p>
-      {render_index(zones, nodes, edges)}
+      {render_index(zones, nodes, edges, formulas, math)}
     </section>
   </div>
 </main>
