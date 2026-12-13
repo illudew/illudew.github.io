@@ -41,7 +41,9 @@ try:
         print('PASS: six pages at mobile/desktop widths; fragment links and no overflow')
 
         page.goto(base + '/')
-        page.get_by_role('link', name='探索物理导图').click()
+        assert page.locator('main .portal-card').count() == 13
+        assert page.locator('main a[href="/global/"]').is_visible()
+        page.get_by_role('link', name='物理导图').click()
         assert page.url.endswith('/physics-map.html')
         catalog = json.loads(page.locator('#map-data').text_content())
         assert page.locator('#map-catalog .map-area:visible').count() == len(catalog['zones'])
@@ -151,9 +153,7 @@ try:
         assert '我能解释' in page.locator('#note-reflect').input_value()
         assert '已自评完成' in page.locator('#reflect [data-state]').inner_text()
         page.goto(base + '/')
-        assert '6 / 6' in page.locator('#resume-status').inner_text()
-        assert page.locator('#resume-link').get_attribute('href') == 'journal.html'
-        page.goto(base + '/journal.html')
+        page.get_by_role('link', name='我的问题簿').click()
         page.locator('#schedule-observe').select_option('3')
         assert page.locator('#review-list .review-row').count() == 6
         page.locator('#entry-title').fill('<img src=x onerror=alert(1)>')

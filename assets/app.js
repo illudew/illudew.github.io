@@ -14,17 +14,6 @@ const day=86400000;
 const when = date => date ? new Date(date).toLocaleString('zh-CN',{dateStyle:'medium',timeStyle:'short'}) : '尚未安排';
 const node = (tag,text,className) => { const el=document.createElement(tag); if(text!==undefined)el.textContent=text; if(className)el.className=className; return el; };
 
-if ($('#resume-link')) {
-  const records=store.get().lessons;
-  const completed=Object.keys(LESSONS).filter(id=>records[id]?.complete).length;
-  const next=Object.keys(LESSONS).find(id=>!records[id]?.complete);
-  if (completed || Object.values(records).some(v=>v.note)) {
-    $('#resume-link').href=next?`learn.html#${next}`:'journal.html';
-    $('#resume-link').textContent=next?`继续：${LESSONS[next]} →`:'整理记录与重返 →';
-    message('#resume-status',`${completed} / 6 个环节自评完成 · 记录保存在当前浏览器`);
-  }
-}
-
 $('#diagnostic')?.addEventListener('submit',event=>{
   event.preventDefault();
   const data=new FormData(event.currentTarget);
